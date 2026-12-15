@@ -1,6 +1,6 @@
 # What the Lean proof establishes
 
-This inventory concerns the 15 December 2026 development. The main endpoint is [WinterTheorem.lean](../Lean/WinterTheorem.lean). The formal statement is for a finite set \(S\) in a finite-dimensional real inner product space \(E\), with its Borel structure, and the hypothesis \(\operatorname{aff} S=E\). Let \(K=\operatorname{conv} S\), \(d=\dim E\). The definitions are
+This inventory concerns the 15 December 2026 development. The main endpoint is [WinterClassification.lean](../Lean/WinterClassification.lean). The formal statement is for a finite set \(S\) in a finite-dimensional real inner product space \(E\), with its Borel structure, and the hypothesis \(\operatorname{aff} S=E\). Let \(K=\operatorname{conv} S\), \(d=\dim E\). The definitions are
 
 * [W](../Lean/WinterBound.lean) is \((d!)^2\operatorname{vol}(K)\operatorname{vol}((K-K)^\circ)\) with Euclidean volume and the inner-product polar. See [Makai.polar](../Lean/WinterMakai.lean).
 * [flagCount](../Lean/WinterTheorem.lean) is the cardinality of Mathlib's maximal chains of the inclusion order of all nonempty [exposed faces](../Lean/WinterFlags.lean), with \(K\) included.
@@ -19,9 +19,9 @@ The theorems **flag_inequality**, **flag_equality_iff** and **flag_strict_iff** 
 | Global recursion | [WinterContent](../Lean/WinterContent.lean), [WinterChains](../Lean/WinterChains.lean), [WinterEquality](../Lean/WinterEquality.lean) | Derive the calibration from these volumes including the one-point case. Induct on vertex count and pass to all exposed faces. |
 | Euclidean identification | [WinterCap](../Lean/WinterCap.lean), [WinterMakai](../Lean/WinterMakai.lean), [WinterEuclidean](../Lean/WinterEuclidean.lean), [WinterBound](../Lean/WinterBound.lean) | The evaluation cone and the affine body have reciprocal changes of volume. Slice integration gives the stated \(W\). |
 
-## Remaining classification work
+## Scope
 
-The implication from extension to membership in the class of Hanner faces is a research target. The individual results on binary lifts, product slices, polar squares, exceptional two-block data and orientations have separate hypotheses. A full geometric induction must obtain these hypotheses from actual decompositions and handle the resulting branches. The main theorem above does not yet express this classification. The numerical-index note and graph gap proposal are separate mathematical investigations.
+The extension classification in WinterClassification is intrinsic and applies to every nonempty finite hull. Its proof is an induction by least counterexample. The order type in the final flag statements uses all nonempty convex extreme subsets, with the comparison to exposed faces proved in [WinterAllFaces](../Lean/WinterAllFaces.lean). The numerical-index note and graph gap proposal are separate mathematical investigations.
 
 All cited top-level theorems in WinterTheorem have been compiled locally with Lean 4.33.1. Their printed axiom lists consist of propext, Classical.choice and Quot.sound. The [checker](../Lean/Verify.ps1) produces a fresh build, per-module output and source hashes. The mathematical priority of the characterization and method is under [separate review](PriorityAudit.md).
 
@@ -41,6 +41,17 @@ The [53-module build of 0551d57](../Checks/0551d57/README.md) passed with zero w
 
 * [WinterDecompose](../Lean/WinterDecompose.lean) derives the central, product and join alternatives for a Hanner face from the geometric definition. [WinterMinimal](../Lean/WinterMinimal.lean) selects a counterexample of least intrinsic dimension if any exists, transferring it to a full-dimensional Euclidean realization. Descent permits lower-dimensional hulls in other ambient spaces.
 * [WinterMatchedProduct](../Lean/WinterMatchedProduct.lean) and [WinterCentralFacet](../Lean/WinterCentralFacet.lean) show that a counterexample of least dimension cannot have a centrally symmetric facet. The mechanism matches bottom and top vertices on all binary affine coordinates varying on the top.
-* [Winter.reduction](../Lean/WinterReduction.lean) gives two possibilities for every facet of a minimal counterexample. It is either a nontrivial product of Hanner faces or a join with centrally symmetric **whole body**. The reduction also gives existence of a facet. The join alternative still needs an application of the dual induction and the product alternative needs the two-layer analysis.
+* [Winter.reduction](../Lean/WinterReduction.lean) gives two possibilities for every facet of a minimal counterexample. It is either a nontrivial product of Hanner faces or a join with centrally symmetric **whole body**. The reduction also gives existence of a facet. The final steps are given below.
 * [WinterHannerPolar](../Lean/WinterHannerPolar.lean) proves relative polar closure. [WinterOpposite](../Lean/WinterOpposite.lean) gives a separation result for disjoint exposed faces. [WinterRigidity](../Lean/WinterRigidity.lean) treats the mixed-face matching condition from [the new note](MixedRigidity.md).
+
+
+## Closing the induction
+
+The [62-module build](../Checks/e74a690/README.md) predates the final steps.
+
+1. [WinterCentered](../Lean/WinterCentered.lean) and [WinterCentralJoin](../Lean/WinterCentralJoin.lean) handle the centered join case by polar induction on nonempty proper lower-dimensional configurations. [WinterOnlyProducts](../Lean/WinterOnlyProducts.lean) now produces a least counterexample whose facets are all noncentral products.
+2. [WinterProductChart](../Lean/WinterProductChart.lean) realizes a product facet as a full rectangle of vertices. [WinterNoProduct](../Lean/WinterNoProduct.lean) excludes products in either projection. [WinterWidthDrop](../Lean/WinterWidthDrop.lean), [WinterNoJoin](../Lean/WinterNoJoin.lean) and [WinterSyncCenter](../Lean/WinterSyncCenter.lean) force both projections to be centrally symmetric.
+3. [WinterSyncChart](../Lean/WinterSyncChart.lean) obtains both smaller Hanner faces and transports synchronized products through one common change of height. [WinterCenterChart](../Lean/WinterCenterChart.lean) normalizes each block into a centered Hanner polytope with a spanning supporting level.
+4. [WinterPolarChart](../Lean/WinterPolarChart.lean) constructs the product polar coordinates. [WinterDualTransfer](../Lean/WinterDualTransfer.lean) and [WinterPolarAudit](../Lean/WinterPolarAudit.lean) transfer the obstruction back to the original extension problem. Thus **rectangle_false** eliminates the remaining case.
+5. [WinterClassification](../Lean/WinterClassification.lean) proves **extension_iff_hannerFace**, **conjecture_3_ii**, **conjecture_3_i** and **strict_iff_not_hannerFace**. The last two equality formulas use the difference body in part (ii) and the ordinary polar with the factor \(2^d/(d!)^2\) in part (i). In the latter statement the center is the origin.
 
