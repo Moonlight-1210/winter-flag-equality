@@ -110,3 +110,7 @@ Banach 空间分支须区分三个已有结论和新问题。
 上表四篇还在正文中查找了 Mahler、Hanner、Winter 和 Makai，未见相应匹配。另查 [指定重心密度](https://arxiv.org/abs/2612.20133)、[整多面体的内部格点](https://arxiv.org/abs/2612.21284)、[Lipschitz 自由空间](https://arxiv.org/abs/2612.20322)、[紧扰动与分解反例](https://arxiv.org/abs/2612.19979)、[自反空间构造](https://arxiv.org/abs/2612.20780) 和 [弦图动态规划](https://arxiv.org/abs/2612.22162)等摘要。17 时 20 分再查第 7 节八个仓库，所见提交指针不变。检索范围内暂未发现同一 Winter 等号分类或同一延拓分类方法。此记录无法排除其余学科、未索引结果或异名论文。
 
 对高代价分类中分解部分的专门检索包括二层极体的直积识别、自由和、松弛矩阵的积等。应对照 [Aprile 等人的松弛矩阵分解](https://arxiv.org/abs/2106.12829)。本项目所需的更具体问题是，能否只检测一个刻面外的顶点是否落在共同的脊邻面内，就恢复全部自由和因子。
+
+## Absorbing angles and three-ball intersections
+
+[Martini, Swanepoel and de Wet, Proposition 2](https://arxiv.org/pdf/1108.5046#page=4) includes an implication from CL to Steiner antipodality. The [six-coordinate example](Steiner.md) tests it directly with unit vectors. This observation concerns the linked version. No claim about every published version or the absence of a correction is intended. [Lima, Theorems 5.1 and 5.4](https://doi.org/10.1007/BF02384471) treats the classical separation and CL obstructions. In particular an identity of the form $\sum_{i=1}^p y_i+x_1=x_2+\sum_{i=1}^p z_i$ for unit vertices with $p\ge2$ gives distance at most $2/p$ between the two means. When their minimal faces are disjoint, this suffices to violate the strict gap. We do not claim that CL argument as new. The general vertex intersection formula and the explicit absorbing family require separate priority checks.

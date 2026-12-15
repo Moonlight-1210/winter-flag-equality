@@ -10,6 +10,10 @@ characterize the nonempty faces of Hanner polytopes up to affine equivalence?
 
 ## Reading order
 
+* [Combined check](Checks/Combined/README.md) loads 277 modules in one process and reports axioms for fourteen key results.
+* [Absorbing angles](Manuscripts/Steiner.md) gives a five-dimensional CL-space with all normalized absorbing distances in $[1,2]$. [Special links](Manuscripts/SpecialLinks.md) recovers marked Hanner summands by common neighbors.
+* [Two scalar observations](Manuscripts/NumericalPair.md) bounds the optimal universal constant to within $2.5\cdot10^{-16}$. [Joint variation](Manuscripts/NumericalFamilyPath.md) treats the numerical index and rank-one index together.
+
 * [The equality classification](Lean/WinterClassification.lean) answers Conjecture 3(ii). Start with the [definition audit](Manuscripts/DefAudit.md) and [revised proof](Manuscripts/WinterRevision.md). The [priority audit](Manuscripts/PriorityAudit.md) separates related proofs and the claims under investigation.
 * [High extension cost](Manuscripts/HighCost.md) classifies minimal obstructions with a failed facet of cost at least three. The [Lean equivalence](Lean/WinterHighClassification.lean) uses the [one-facet free sum test](Manuscripts/RidgeCriterion.md). [Failed simplex facets](Manuscripts/SimplexObstructions.md) is a paper classification including cost two, with [finite tests](Checks/Simplex/README.md).
 * [Two numerical indices](Lean/NumericalFamilyPath.lean) vary over a set with nonempty interior while the extension and retraction profile on a prescribed nested family of faces stays fixed. [Two observations](Manuscripts/NumericalEnvelope.md) give a smaller upper bound on the optimal universal constant under simultaneous observation hypotheses.

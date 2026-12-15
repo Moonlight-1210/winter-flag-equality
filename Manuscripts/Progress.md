@@ -90,3 +90,10 @@
 [241 模块复核](../Checks/0f4efa4/README.md)增编 26 个模块，零警告，852 份公理报告。此后 [WinterHighClassification](../Lean/WinterHighClassification.lean) 已在本机通过。定理对任意有限生成集的实际凸包成立。必要性将各距离类的重建延拓到一个顶点划分，充分性允许任意有限多个块。$k\ge3$ 时有双向结论，$k=2$ 的构造方向仍然成立。判据采用仿射取值空间定义自由和，等价解释见[手稿第 8 节](HighCost.md)。
 
 [指数对](../Lean/NumericalFamilyPath.lean)在指定嵌套 Bauer 面的延拓与回缩阈值全部固定时可以有非空内部。可实现 $100000/205701\le n\le100000/205641$ 且 $n\le n_1\le4863/10000$ 的每一对。另一个[两观测量模型](../Lean/NumericalTwoStates.lean)给出普通指数 $(2000000/4233679,1]$ 上的实现，左端点开放。
+
+## 本轮交付与边界
+
+* [277 模块联合导入](../Checks/Combined/README.md)成功，14 个关键定理只用标准三公理。分类主线已有[从空目录重编的独立证据](../Checks/243682b/README.md)。联合导入复用了已有的编译产物。
+* [五维 CL 空间的吸收角](Steiner.md)给出预印本命题 2 末句的直接反例。Lean 证明数值指数为 1、吸收不等式及完整的距离区间。CL 性质和三点树的解释见纸面证明。Lima 的旧结果与逆向问题高度相关，优先权尚未确定。
+* [特殊单形的链接](SpecialLinks.md)给出真实暴露面与共同邻点识别式。[二观测量常数](NumericalPair.md)的两端间距小于 $2.5\cdot10^{-16}$，精确代数刻画仍是纸面候选。[有限秩压缩](NumericalCompression.md)已覆盖全部正整数秩界。
+* 单形障碍的全套集合系统分类、若干体积亏损公式和 Steiner 条件的完整分类未计入 Lean 完成项。关于结论与证明方法的新颖性，见[逐项查新记录](PriorityAudit.md)。
