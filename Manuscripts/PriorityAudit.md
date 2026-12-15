@@ -1,0 +1,61 @@
+# Winter 猜想 3(ii) 的独立查新记录
+
+2026 年 12 月 15 日，上海。重点查阅 12 月 12 日至 15 日可见的更新，并追溯更早的直接先例。下文的仓库时间取自 GitHub 提交元数据，按 UTC 列出。一次提交只能说明相应快照的状态，不能用作其中每条定理的首发日期。
+
+**最重要的发现是有一处完整的方法重合。** Lian 和 Xue 已经用相同的积分计算得到整块仿射函数体的体积。查到的材料中尚未发现对任意多面体的 Winter 等号分类，亦未见将每个棱面的限制像体积与递归亏损相等同的完整论证。后两点仍须作优先权与正确性的独立审查。
+
+## 1. 先分清四个问题
+
+设 \(\Phi(P)\) 为满旗数，\(d=\dim P\)，\(B_P=(P-P)^\circ\)，\(W(P)=(d!)^2|P|\,|B_P|\)。[Winter 的版本页](https://arxiv.org/abs/2610.09990)本次显示 v1，提交于 2026 年 10 月 7 日 12:51 UTC。[原文第 2 页](https://arxiv.org/pdf/2610.09990#page=2)已提出分类，原作者拥有猜想本身的优先权。
+
+| 目标 | 直接可核对的前作 | 与等号分类的关系 |
+|---|---|---|
+| \(W(P)\le\Phi(P)\) | [Winter，定理 1 及第 2、3 节](https://arxiv.org/pdf/2610.09990) | 上界已证。3(ii) 要求一般等号体恰为 Hanner 多面体及其非空面。 |
+| 中心对称 \(P\) 的 \(\Phi(P)\ge2^d d!\) | [KitaKen1，Lean 结论第 90–113 行](https://github.com/KitaKen1/funk-volume-kalai-flags/blob/4e019e44b33cd88169563bbda75e3aa1fc800f68/lean/FinalTheorems.lean#L90-L113)，[11 月 13 日快照](https://github.com/KitaKen1/funk-volume-kalai-flags/commit/4e019e44b33cd88169563bbda75e3aa1fc800f68) | 文件中的 kalaiFullFlags 给数值下界，symmetricFunkVolume 给 Funk 体积估计。另见[局部反阻塞多面体的结果](https://arxiv.org/abs/2507.22284)及[此前的 Funk 几何工作](https://msp.org/gt/2025/29-7/gt-v29-n7-p06-p.pdf#page=38)。 |
+| Mahler 体积积最小值及其等号体 | [OpenAI 数学合集第 087 项](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/overview.tex#L256) | 对称体的 Hanner 最小化结论可以帮助推导 Kalai 问题。一般体的 Mahler 最小化与 \(W(P)\) 的等号条件不同。 |
+| Hanner 截面或投影的非空面个数下界 | [Wu 和 Peng，Hexagon 11 月 30 日条目](https://hexagonmath.org/2611.01416v1)，[条目所列归档](https://doi.org/10.5281/zenodo.24647765) | \(3^{d-1}\) 计数对象为面，满旗则是一整条面链。所列代码仓库本次无法直接复查。 |
+
+**逻辑检验。** 对原点对称的 \(P\)，有 \(B_P=\tfrac12 P^\circ\)。若已知对称 Mahler 下界，则
+\[
+  2^d d!\ \le\ W(P)\ \le\ \Phi(P).
+\]
+因此若满旗数取最小值，两步均取等号。单独知道第二步取等号并不能靠这条链推出第一步取等号。把两个下界合用，依然需要额外的刚性论证才能从 Winter 等号推出 Hanner 分类。在一般情形中，3(ii) 还要求覆盖缺乏中心对称的面。
+
+## 2. 近期合集、作者和形式化项目
+
+| 核对对象与快照，UTC | 读到的具体内容 |
+|---|---|
+| [Winter 主页](https://martinwintermath.github.io/)及[12 月 11 日 20:10 更新](https://github.com/martinwintermath/martinwintermath.github.io/commit/289a9ecb49dfe570b38ff806270a07538066f1fb)，上海时间已是 12 日 | 主页介绍原不等式及其条件性推论。此次更新有关访问活动。 |
+| [Winter 的 Lean 项目页](https://martinwintermath.github.io/lean-polyhedra.html)所指向的 [Polyhedral，12 月 14 日 10:16](https://github.com/ooovi/Polyhedral/commit/6cf016e6f08ea9ae8135b4adab6c294ccaf64fd2) | 锥、对偶、面与齐次化。该提交以齐次化处理锥的 Krein–Milman 定理。这些是潜在可复用的基础。 |
+| [OpenAI math，12 月 12 日 17:28](https://github.com/openai/math/commit/0a7d702ba75db81ba09de7600adeefcd637588c1) | 按 Hanner、Winter、Kalai、Makai 和 flag number 核对[合集目录](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/overview.tex)。直接相关的是 087。另有 Kahn–Kalai 和 Toms–Winter 等异题命中。 |
+| Google DeepMind 的 [Formal Papers，12 月 11 日 15:53](https://github.com/google-deepmind/formal-papers/commit/6fbdced1be1cb1154052f19f5ca64052e32dc819)和 [Formal Conjectures，12 月 15 日 02:08](https://github.com/google-deepmind/formal-conjectures/commit/91804c04e56b45f7b1a8c398737b9df77a3118d8) | [MakaiVolume.lean](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Geometry/Convex/Polytope/MakaiVolume.lean#L322)含 Makai 体积、仿射不变性、单纯形与立方体计算及低维下界。[2026 年论文分库中的 Hanner 命中](https://github.com/google-deepmind/formal-papers-2026/blob/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2601.21594/README.md)为 \(L^p\) 空间的 Hanner 不等式。 |
+| [Meta Atlas Lean，12 月 15 日 03:26](https://github.com/facebookresearch/atlas-lean/commit/f1d9016b2422c310a858d35c27a9efb2085f1c94) | [HannerPolytope.lean](https://github.com/facebookresearch/atlas-lean/blob/f1d9016b2422c310a858d35c27a9efb2085f1c94/MathlibExt/Analysis/Convex/HannerPolytope.lean#L55)已有递归定义，可对照线性同构与两种和运算的约定。关联目录针对对称 Mahler。 |
+| [Toolbloxindex 公开合集，12 月 15 日 04:50](https://github.com/Toolbloxindex/solved-problems/commit/d6bea761c938ed8e11bbdd568392e6d3405d5e9d) | [直接引用 Winter 的证明稿](https://github.com/Toolbloxindex/solved-problems/blob/d6bea761c938ed8e11bbdd568392e6d3405d5e9d/research/faifman-funk-hanner-volume/PROOF.md#L3-L21)处理配对矩和小半径 Funk 比较，涉及至多八个顶点或棱面的三维对称体及相关组合。[该稿元数据](https://github.com/Toolbloxindex/solved-problems/blob/d6bea761c938ed8e11bbdd568392e6d3405d5e9d/research/faifman-funk-hanner-volume/metadata.json#L48-L50)列 12 月 8 日。 |
+
+另查阅 [Axiom](https://axiommath.ai/research/publications/)、[Google DeepMind](https://deepmind.google/research/publications/)、[Anthropic](https://www.anthropic.com/research) 和 [Hexagon](https://hexagonmath.org/) 的公开发布页。它们是选列或动态索引，允许作有限的排查。还有一项[按原文编号提取的研究问题](https://github.com/incrediblecrab/armchair-mathematics/blob/d7afed527db9eada78f99087ede3593d1c858804/results/arxiv-sweeps/extract/2610.09990v1.md)，可见文字给出测试方向，未提供完整证明。
+
+## 3. 哪些方法已有直接先例
+
+**整块函数体体积。** [Lian 与 Xue，10 月 25 日预印本，引理 2.1](https://arxiv.org/pdf/2610.34396#page=2)令 \(S(P)=\operatorname{conv}(\pm(1,P))\)。对 \(f(x)=c+u(x)\)，条件 \(0\le f\le1\) 等价于 \((2c-1,2u)\in S(P)^\circ\)。这个仿射变换的雅可比绝对值为 \(2^{d+1}\)。他们得到的第一个公式给出
+\[
+  2^{d+1}|E(P)|=|S(P)^\circ|
+  =\frac{2^{d+1}}{d+1}|B_P|.
+\]
+他们也沿常数坐标积分，再用齐次性。这覆盖了本项目该步的结论和证明。其论文以此处理 Makai 下界。它并未在该引理中给出各棱面限制像的体积。
+
+**对称分支。** [Lima 1978 年文献](https://www.numdam.org/article/AIF_1978__28_3_35_0.pdf#page=2)已回顾 Hanner 的面判据。[OpenAI 的中位点论证](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-symmetric-Mahler-conjecture-and-its-equality-cases-September-22-2026/build/sections/median.tex#L155)与[分类源码](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/Analysis/Mahler/Classification.lean)亦涉及中位点、三球性质与 Hanner 分类。旧稿中的经典等价条件应引用。新稿第 5 节以极体中的两个平行四边形和禁面完成归纳，这条具体推导应另行评价。
+
+**值得逐式比对的部分。** [修订稿](WinterRevision.md)第 2 节和 Winter 都按线性目标的最优顶点分区。Winter 继续作逐旗的三角剖分与行列式估计。修订稿将同一棱面所有可延拓仿射函数放在一起，通过端点唯一性计算限制像的体积，给出
+\[
+ \sum_{F\text{ 棱面}} W(F)-W(P)
+ = d((d-1)!)^2\sum_F |F|\,|E(F)\setminus \rho_F E(P)|.
+\]
+应将此等式、逐面保值域延拓与尖锐性的等价、二值延拓以及向非对称 Hanner 面的归纳合起来评估。普通投影公式、Fubini、顶点分区与二层多面体术语本身均已有先例。[双块统一排除论证](AuditDouble.md)是可单独核对的有限几何环节。
+
+**Banach 空间分支。** [Chica、Martín 和 Merí 的工作](https://www.ugr.es/~mmartins/Curriculum/Papers/pre-ChicaMartinMeri.pdf)已讨论秩一数值指数。该术语本身不能成为创新点。[数值指数稿](NumericalIndex.md)的具体孤立点与无原子测度耦合公式、[稳定集稿](StableGap.md)的定量界都应接受各自领域的进一步查新。本次以 Winter 为中心的检索不足以判定这两项的优先权。
+
+## 4. 可复查范围与缺口
+
+直接查阅的 arXiv 最新列表包括 [math.MG](https://arxiv.org/list/math.MG/recent)、[math.CO](https://arxiv.org/list/math.CO/recent)、[math.CO 续页](https://arxiv.org/list/math.CO/recent?skip=50&show=50) 和 [math.FA](https://arxiv.org/list/math.FA/recent)。**可见的最新公告日为 12 月 14 日星期一。** 即使一些代码库和 Hexagon 已有 15 日的项目，仍不能断言 15 日的 arXiv 公告已覆盖。另查原编号、题名及 Hanner polytopes and their faces、Winter Conjecture 3(ii)、Makai flag number、facet restriction、affine extension、Cauchy projection、numerical index hyperplanes 等组合。GitHub 代码检索主要覆盖已索引的默认分支。以上记录只读原文、源码及元数据，没有重跑外部项目，没有上传本地内容。
+
+**结论限度。** 目前可支持的说法是，在这些可见资料中尚未找到先行的完整 3(ii) 证明。索引延迟、其他术语、未公开工作和未检索的仓库都可能改变结论。文献排查不构成本项目证明正确性的依据。

@@ -12,9 +12,9 @@ characterize the nonempty faces of Hanner polytopes up to affine equivalence?
 
 * [Revised proof](Manuscripts/WinterRevision.md) develops the restriction-image formula, a symmetric induction using polar squares, a two-block obstruction and the two orientations.
 * [Original classification draft](Manuscripts/WinterComplete.md) and its companion notes [mahler](Manuscripts/mahler.md), [Hanner](Manuscripts/Hanner.md), [AffineExtension](Manuscripts/AffineExtension.md) and [Noncentral](Manuscripts/Noncentral.md) preserve the earlier approach. Their status comments refer to that earlier stage.
-* [Product-slice audit](Manuscripts/AuditMixed.md) and [two-block audit](Manuscripts/AuditDouble.md) include checks of weakenings and additional arguments.
+* [Product-slice audit](Manuscripts/AuditMixed.md), [two-block audit](Manuscripts/AuditDouble.md) and [orientation audit](Manuscripts/AuditSigns.md) include checks of weakenings and additional arguments.
 * [Stable-set defect](Manuscripts/StableGap.md) gives a proposed sharp positive gap for graphs. [Numerical index](Manuscripts/NumericalIndex.md) gives an exact formula for a class of real function spaces with finite interpolation.
-* [Literature and scope](Manuscripts/Search.md) distinguishes the statements of related public results.
+* [Literature and scope](Manuscripts/Search.md) and the [independent priority audit](Manuscripts/PriorityAudit.md) distinguish results, techniques and current limits of the search.
 
 ## Formal verification
 
@@ -26,6 +26,6 @@ The Lean source uses **Lean 4.33.1** and [mathlib at 0df444a](https://github.com
 
 The source checker compiles local imports in dependency order in a fresh directory, records source hashes and checks for proof escapes. The files include explicit axiom reports. Inspect the hypotheses of each theorem. A successful build checks the statements as written.
 
-The principal modules are WinterCloud and WinterFrame for affine vertex values, WinterShadow and WinterRecursion for projection volumes, WinterChart for quotient coordinates, WinterChains for recursion with a volume calibration, WinterDouble for the two-block obstruction, and WinterSigns, WinterPolar and WinterSlices for geometric steps. The full geometric induction, closure of the Hanner class and identification of the flag count with maximal chains still need a unified proof.
+The principal geometric results are [Winter.flag_inequality and Winter.flag_equality_iff](Lean/WinterTheorem.lean). For any finite spanning presentation of a real Euclidean polytope, the bound holds, and equality holds exactly when every affine function on a nonempty exposed face with values in $[0,1]$ extends to an affine function with the same bounds on the whole polytope. The flag count is the cardinality of the type of maximal chains of these faces. Redundant generators are permitted. The [verification inventory](Manuscripts/Verification.md) gives dependencies, conventions and outstanding work on the Hanner classification.
 
 These research drafts and Lean developments were prepared with AI assistance. Scope and attribution are provisional. No journal endorsement or external review is implied.

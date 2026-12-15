@@ -1,0 +1,26 @@
+# What the Lean proof establishes
+
+This inventory concerns the 15 December 2026 development. The main endpoint is [WinterTheorem.lean](../Lean/WinterTheorem.lean). The formal statement is for a finite set \(S\) in a finite-dimensional real inner product space \(E\), with its Borel structure, and the hypothesis \(\operatorname{aff} S=E\). Let \(K=\operatorname{conv} S\), \(d=\dim E\). The definitions are
+
+* [W](../Lean/WinterBound.lean) is \((d!)^2\operatorname{vol}(K)\operatorname{vol}((K-K)^\circ)\) with Euclidean volume and the inner-product polar. See [Makai.polar](../Lean/WinterMakai.lean).
+* [flagCount](../Lean/WinterTheorem.lean) is the cardinality of Mathlib's maximal chains of the inclusion order of all nonempty [exposed faces](../Lean/WinterFlags.lean), with \(K\) included.
+* [ExtendsEffects](../Lean/WinterFaces.lean) asks for every affine function on the intrinsic affine span of every nonempty exposed face, bounded between zero and one on that face, to have an ambient affine extension bounded between zero and one on \(K\).
+
+The theorems **flag_inequality**, **flag_equality_iff** and **flag_strict_iff** prove the upper bound, equality if and only if ExtendsEffects, and strict inequality if and only if this property fails. These statements require no extra conditions on faces, cone measures, restriction maps or sharpness. They cover dimension zero. For a lower-dimensional embedding in a larger space one must first use intrinsic coordinates. The exposed-face convention is explicit in the formal statements.
+
+## Dependency map
+
+| Step | Lean sources | What is discharged |
+|---|---|---|
+| From hull to vertex values | [WinterPolytope](../Lean/WinterPolytope.lean), [WinterFaces](../Lean/WinterFaces.lean), [WinterCloud](../Lean/WinterCloud.lean) | Extract extreme points, expose them, compare face orders and identify interval extension with lifting on the finite system. |
+| Geometric flag count | [WinterFlags](../Lean/WinterFlags.lean) | Order isomorphism to actual faces and equivalence of maximal chains with a disjoint union over the first facet. |
+| Local volume bound | [WinterShadow](../Lean/WinterShadow.lean), [WinterRecursion](../Lean/WinterRecursion.lean), [WinterFrame](../Lean/WinterFrame.lean), [WinterChart](../Lean/WinterChart.lean) | Projection by lower endpoints, null intersections, equality for restriction and changes of variables. |
+| Cone balance | [WinterPyramids](../Lean/WinterPyramids.lean), [WinterPyramidMeasure](../Lean/WinterPyramidMeasure.lean), [WinterDualMeasure](../Lean/WinterDualMeasure.lean), [WinterMeasure](../Lean/WinterMeasure.lean) | Cover by pyramids, null overlaps and individual tile volumes with dual normalization. |
+| Global recursion | [WinterContent](../Lean/WinterContent.lean), [WinterChains](../Lean/WinterChains.lean), [WinterEquality](../Lean/WinterEquality.lean) | Derive the calibration from these volumes including the one-point case. Induct on vertex count and pass to all exposed faces. |
+| Euclidean identification | [WinterCap](../Lean/WinterCap.lean), [WinterMakai](../Lean/WinterMakai.lean), [WinterEuclidean](../Lean/WinterEuclidean.lean), [WinterBound](../Lean/WinterBound.lean) | The evaluation cone and the affine body have reciprocal changes of volume. Slice integration gives the stated \(W\). |
+
+## Remaining classification work
+
+The implication from extension to membership in the class of Hanner faces is a research target. The individual results on binary lifts, product slices, polar squares, exceptional two-block data and orientations have separate hypotheses. A full geometric induction must obtain these hypotheses from actual decompositions and handle the resulting branches. The main theorem above does not yet express this classification. The numerical-index note and graph gap proposal are separate mathematical investigations.
+
+All cited top-level theorems in WinterTheorem have been compiled locally with Lean 4.33.1. Their printed axiom lists consist of propext, Classical.choice and Quot.sound. The [checker](../Lean/Verify.ps1) produces a fresh build, per-module output and source hashes. The mathematical priority of the characterization and method is under [separate review](PriorityAudit.md).
