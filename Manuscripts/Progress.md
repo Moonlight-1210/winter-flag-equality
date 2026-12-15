@@ -76,3 +76,11 @@
 [200 模块复核](../Checks/d304913/README.md)增编八个模块，零警告，739 份公理报告。[高代价分类](HighCost.md)第 4 节已改用避开固定顶点的刻面链，绕开了对底层 Hanner 结构的依赖。[WinterBottomCut](../Lean/WinterBottomCut.lean)证明顶层任一非平凡、满足脊条件的划分会诱导底层的联分解。[特殊单形](../Lean/WinterSpecialSimplex.lean)给出共同松弛中心的构造、唯一性与仿射无关性。[WinterFirstCenter](../Lean/WinterFirstCenter.lean)确定这种中心存在时失效刻面的精确延拓代价。
 
 [数值半径下界](NumericalEnvelope.md)在指定同时观测条件下给出 $25000/53021$ 的普适下界。观测可以有无穷多个，需满足正文中的闭包和算子范数条件。锐常数仍未确定。
+
+## 215 模块复核及单刻面判据
+
+[215 模块复核](../Checks/4d54705/README.md)编译 15 个模块，复用 200 个未变模块，零警告，786 份公理报告。
+
+* [单刻面自由和判据](RidgeCriterion.md)适用于任意二层多面体。图的连通分支恢复分块，给定划分后底层归属和中心唯一。非平凡分解推出所有刻面的两种延拓代价均等于特殊单形顶点数减一。[高代价定理](../Lean/WinterHighCost.lean)和[逐块分类](../Lean/WinterSharpBlocks.lean)已用于实际有限凸包。
+* [两观测量算子](../Lean/NumericalTwoRows.lean)给出了指定观测条件下通用锐常数的新上界 $2000000/4233679$。此例的具体算子半径已求出，尚未确定该空间数值指数是否等于上界。[共同指数的实现](../Lean/NumericalSquareStates.lean)在 $[100000/205701,50000/50001]$ 内的每个值都由秩一平方零算子取得，并保留指定面族的延拓与回缩性质。
+* [查新记录第 9 节](PriorityAudit.md)覆盖 12 月 15 日新列表四个分类的标题和选定正文。

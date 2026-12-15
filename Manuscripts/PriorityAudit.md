@@ -90,3 +90,23 @@ Banach 空间分支须区分三个已有结论和新问题。
 * [Fiorini、Fisikopoulos、Macchia，Two-Level Polytopes with a Prescribed Facet](https://vissarion.github.io/publications/2L-prescribed-facet-ISCO.pdf#page=3)对给定刻面的二层延拓发展了系统方法，并研究由与线段作积和取双棱锥逐次构建的 Hanner 刻面。指定刻面与二值坐标框架本身属于已有理论。本次关心的是所有非空真面均取等且延拓代价大于二时的整体分解。
 * 特殊单形是 Athanasiadis 提出的经典概念，定义及应用见 [de Wolff](https://arxiv.org/pdf/1009.6158#page=1) 和 [Ohsugi 命题 3.1](https://arxiv.org/pdf/1302.2899#page=9)。压缩格多面体的 Gorenstein 判据已有文献。本项目[高代价分类稿](HighCost.md)将共同松弛值与特殊单形联系起来，以配对两个层面的分解。这一具体分类仍须查新。
 * [单形刻面分类](SimplexObstructions.md)的图松弛半整数性、均匀集族的团结构及图枚举均不作为新工具主张。[枚举脚本](../Checks/Simplex/README.md)用于内部交叉验证，没有代替数学证明。
+
+## 9. 12 月 15 日新批次
+
+北京时间 17 时 23 分通过直接下载补齐网页缓存中尚未刷新的列表。取每页首日为 2026 年 12 月 15 日的 [math.MG](https://arxiv.org/list/math.MG/recent?show=2000)、[math.CO](https://arxiv.org/list/math.CO/recent?show=2000)、[math.FA](https://arxiv.org/list/math.FA/recent?show=2000) 和 [math.OC](https://arxiv.org/list/math.OC/recent?show=2000) 列表，分别取得 31、181、62、96 条，按 arXiv 编号去重共 352 条。这里只对标题进行全量筛选，对相关性较高的稿件另查摘要和正文。滚动列表会改变，复核当日编号集合时使用每类升序编号、每行一个、末尾保留换行的 UTF-8 文本，SHA-256 依次为
+
+* MG — efaf14a00a850f3eab00c127358297920c39398b07ef8f9020fa891bc1364a7e
+* CO — 1e348f8cd870b12f572f7d3ee4c5613abf48437654815db3f0a7426bd6b1b2fe
+* FA — c91f9dd7a303759fd63a0d9fb04cb424204bf3beab169a15600b00677a2a461f
+* OC — a96231dd053d832461a3e0b7399f9c41fb713c749bc5c02591b0574c33d4eb0b
+
+| 新稿 | 结论对照 | 方法对照或核查边界 |
+|---|---|---|
+| [Finite affine systems for flag vectors of polytopes](https://arxiv.org/pdf/2612.21555#page=2) | 固定高维时旗数仿射整数方程的可判定性 | 明确用到 Kalai 的旗形式卷积。本文以仿射函数的取值体和逐面延拓研究等号 |
+| [Hardness of deciding flag f-vectors of balanced polytopes](https://arxiv.org/pdf/2612.21494#page=2) | 平衡单纯多面体的旗向量和相关偏序结构的识别复杂度 | 将 DIVISOR 编码进旗向量 |
+| [Extremal facet counts for symmetric edge polytopes](https://arxiv.org/pdf/2612.21463#page=2) | 图对应多面体的刻面数极值与等号 | 极大割覆盖、连通划分等图论方法 |
+| [Simple uniform polytopes in every dimension](https://arxiv.org/pdf/2612.21008) | 简单均匀多面体按正交直积分解 | 有分解概念交集，假设与所分类的对象不同 |
+
+上表四篇还在正文中查找了 Mahler、Hanner、Winter 和 Makai，未见相应匹配。另查 [指定重心密度](https://arxiv.org/abs/2612.20133)、[整多面体的内部格点](https://arxiv.org/abs/2612.21284)、[Lipschitz 自由空间](https://arxiv.org/abs/2612.20322)、[紧扰动与分解反例](https://arxiv.org/abs/2612.19979)、[自反空间构造](https://arxiv.org/abs/2612.20780) 和 [弦图动态规划](https://arxiv.org/abs/2612.22162)等摘要。17 时 20 分再查第 7 节八个仓库，所见提交指针不变。检索范围内暂未发现同一 Winter 等号分类或同一延拓分类方法。此记录无法排除其余学科、未索引结果或异名论文。
+
+对高代价分类中分解部分的专门检索包括二层极体的直积识别、自由和、松弛矩阵的积等。应对照 [Aprile 等人的松弛矩阵分解](https://arxiv.org/abs/2106.12829)。本项目所需的更具体问题是，能否只检测一个刻面外的顶点是否落在共同的脊邻面内，就恢复全部自由和因子。
