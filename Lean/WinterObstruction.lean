@@ -163,6 +163,24 @@ theorem not_extends_squares (hi : LinearIndependent ℝ e)
   obtain ⟨_,h,_⟩ := squares_certificate hi hf
   exact h.not_extends
 
+/-- The two constants are sharp for the particular test function on
+the hull of the two parallelograms itself. -/
+theorem squares_optima (o : D) (hi : LinearIndependent ℝ e) :
+    let F := convexHull ℝ (rim o e : Set D)
+    ∃ u, Certificate (squares o e) F u ∧
+      IsLeast {t : ℝ | ∃ v ∈ affineSpace D, (∀ z ∈ F, v z = 2*u z-1) ∧
+        ∀ z ∈ squares o e, |v z| ≤ t} 2 ∧
+      IsLeast {ε : ℝ | ∃ v ∈ affineSpace D, (∀ z ∈ squares o e, v z ∈ Icc (0:ℝ) 1) ∧
+        ∀ z ∈ F, |v z - u z| ≤ ε} (1/4) := by
+  obtain ⟨u,h,hb⟩ := squares_certificate (o := o) (S := corners o e) hi (.refl _)
+  have hw : (fun z => 2*u z - 1) ∈ affineSpace D := by
+    obtain ⟨l,c,hl⟩ := h.affine
+    refine ⟨(2:ℝ) • l,2*c-1,?_⟩
+    intro z
+    simp [hl]
+    ring
+  exact ⟨u,h,h.optima hw (fun _ _ => rfl) hb⟩
+
 theorem not_extends_stabC4 : ¬ ExtendsEffects stabC4 :=
   not_extends_squares (S := corners 0 (Pi.basisFun ℝ (Fin 4))) (o := 0)
     (Pi.basisFun ℝ (Fin 4)).linearIndependent (.refl _)
@@ -190,6 +208,7 @@ theorem not_cover_image_stabC4 {f : (Fin 4 → ℝ) →ᵃ[ℝ] D} (hi : Functio
 #print axioms Certificate.error_bound
 #print axioms Certificate.norm_bound
 #print axioms Certificate.optima
+#print axioms squares_optima
 #print axioms not_extends_stabC4
 #print axioms not_extends_image_stabC4
 #print axioms not_cover_image_stabC4
