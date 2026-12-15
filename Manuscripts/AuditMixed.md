@@ -48,4 +48,9 @@ $u+Mv$ 在底层的范围严格长于顶层。再加一个高度倍数，使两�
 
 [StableGap.md](StableGap.md) 给出一族反例，针对把遗传性改为固定深度检查的弱化。特别在 $m=1$ 时，以 $t$ 为层高，底面是四边形底的棱锥乘线段，顶面是线段。原体本层满足极值对条件，底面各因子的对应投影也属于目标类，却存在一个混合子面不满足。故只对 $Q=K_i$ 检查障碍不够。
 
-[WinterSlices.lean](../Lean/WinterSlices.lean) 中，cut_layers 从实际凸包算截面，adim_cut 用方向空间秩证截面维数，adim_sync 给出纤维积的维数，lift_exposed 和 lift_facet 使用 Mathlib 的 IsExposed 证明暴露面和余维一的提升。它们不假设所求维数公式，且适用于任意有限维实向量空间中的混合凸集。全文归纳、遗传性、中心分类、棱脊与连接分解仍依赖纸面证明。
+[WinterSlices.lean](../Lean/WinterSlices.lean) 中，cut_layers 从实际凸包算截面，adim_cut 用方向空间秩证截面维数，adim_sync 给出纤维积的维数，lift_exposed 和 lift_facet 使用 Mathlib 的 IsExposed 证明暴露面和余维一的提升。它们不假设所求维数公式，且适用于任意有限维实向量空间中的混合凸集。机器证明还给出了更短的路线，见下节。
+## 6. 省去连接下降的办法
+
+[MixedRigidity.md](MixedRigidity.md) 把混合余维障碍化为一个独立的等价定理。沿包含固定混合面的面链，量 $\dim Q-\dim Q_0-1$ 非负、不增且初值为零。因此每个混合面的底层都是刻面。水平目标若在底层只有一个最大点，在顶层也只能有一个。将任意变化二值位加入目标，若这两个最大点取值不同，则可以精确调节系数，使顶层首次出现并列最大值，而底层最大点仍然唯一。该矛盾给出所有变化位的同时匹配，直接导出积或棱锥。
+
+机器证明从 [WinterRectangle.lean](../Lean/WinterRectangle.lean) 的一个张满支撑超平面的顶点矩形出发，经 [WinterRetract.lean](../Lean/WinterRetract.lean) 的仿射收缩、[WinterMixed.lean](../Lean/WinterMixed.lean) 的严格宽损分离、[WinterRigidity.lean](../Lean/WinterRigidity.lean) 的逐层余维和二值匹配，连接到 [WinterMatchedProduct.lean](../Lean/WinterMatchedProduct.lean) 的积拆分。假定存在维数最小反例，[WinterWidthDrop.lean](../Lean/WinterWidthDrop.lean) 排除严格宽损并推出两块的顶部都张满。[WinterNoJoin.lean](../Lean/WinterNoJoin.lean) 排除连接，[WinterNoProduct.lean](../Lean/WinterNoProduct.lean) 排除投影块为积，[WinterSyncCenter.lean](../Lean/WinterSyncCenter.lean) 推出各投影和全体的中心对称。[WinterCenterChart.lean](../Lean/WinterCenterChart.lean) 将每块改写成极体障碍所需的坐标。这里的连接下降和棱脊配对只是对旧稿的复核，实际证明无需依赖这些步骤。

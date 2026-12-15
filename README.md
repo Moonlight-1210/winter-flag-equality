@@ -10,6 +10,8 @@ characterize the nonempty faces of Hanner polytopes up to affine equivalence?
 
 ## Reading order
 
+* [Incidence criterion](Manuscripts/Incidence.md) gives a finite test using two global facets and one cover in the face lattice. The test and the exact local cost-two certificate are formalized in [WinterIncidence](Lean/WinterIncidence.lean) and [WinterForbidden](Lean/WinterForbidden.lean). [Quantitative bounds](Manuscripts/Quantitative.md) develops the dimension and defect estimates.
+* [Definition audit](Manuscripts/DefAudit.md) compares the original conjecture with the flag, Hanner and affine-equivalence definitions.
 * [Revised proof](Manuscripts/WinterRevision.md) develops the restriction-image formula, a symmetric induction using polar squares, a two-block obstruction and the two orientations.
 * [Original classification draft](Manuscripts/WinterComplete.md) and its companion notes [mahler](Manuscripts/mahler.md), [Hanner](Manuscripts/Hanner.md), [AffineExtension](Manuscripts/AffineExtension.md) and [Noncentral](Manuscripts/Noncentral.md) preserve the earlier approach. Their status comments refer to that earlier stage.
 * [Product-slice audit](Manuscripts/AuditMixed.md), [two-block audit](Manuscripts/AuditDouble.md) and [orientation audit](Manuscripts/AuditSigns.md) include checks of weakenings and additional arguments.
@@ -26,7 +28,7 @@ The Lean source uses **Lean 4.33.1** and [mathlib at 0df444a](https://github.com
 ./Lean/Verify.ps1 -Packages '/path/to/.lake/packages' -BuildRoot './build-check'
 ```
 
-See the [archived clean check of 53 modules](Checks/0551d57/README.md), including per-file hashes and printed axioms. The source checker compiles local imports in dependency order in a fresh directory, records source hashes and checks for proof escapes. The files include explicit axiom reports. Inspect the hypotheses of each theorem. A successful build checks the statements as written.
+See the [archived clean check of 62 modules](Checks/e74a690/README.md), including per-file hashes and printed axioms. The source checker compiles local imports in dependency order in a fresh directory, records source hashes and checks for proof escapes. The files include explicit axiom reports. Inspect the hypotheses of each theorem. A successful build checks the statements as written.
 
 The principal geometric results are [Winter.flag_inequality and Winter.flag_equality_iff](Lean/WinterTheorem.lean). For any finite spanning presentation of a real Euclidean polytope, the bound holds, and equality holds exactly when every affine function on a nonempty exposed face with values in $[0,1]$ extends to an affine function with the same bounds on the whole polytope. The flag count is the cardinality of the type of maximal chains of these faces. Redundant generators are permitted. Moreover [Winter.HannerFace.equality](Lean/WinterHannerFace.lean) proves sufficiency for affine copies of nonempty faces of Hanner polytopes, allowing a different ambient dimension. [Winter.reduction](Lean/WinterReduction.lean) reduces a possible failure of necessity to two facet configurations. [Winter.extension_iff_hannerFace](Lean/WinterClassification.lean) now eliminates both possibilities. [Winter.conjecture_3_ii](Lean/WinterClassification.lean) proves the equivalence for full-dimensional finite hulls, counting maximal chains of all nonempty convex extreme subsets. [WinterAllFaces](Lean/WinterAllFaces.lean) proves that this equals the exposed-face count. The [verification inventory](Manuscripts/Verification.md) gives dependencies and conventions.
 

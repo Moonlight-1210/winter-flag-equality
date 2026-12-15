@@ -53,7 +53,20 @@ Consequently either $K$ is a pyramid over the bottom, or it splits off a positiv
 
 The two-level hypothesis matters. For example, replace $A$ by a positive contraction of a full-dimensional $F$ about an interior point. Condition 3 still holds but 4 fails by volume comparison, since the top is full-dimensional and smaller than the bottom.
 
+## A wider formulation and related work
+
+The implication from 3 to 4 holds for every $K$ admitting an affine embedding with all vertices binary. Choose as bits the coordinate functions of such an embedding. The argument through $U\cap Z=0$ still applies, because the horizontal parts of the embedding coordinates span $E^*$. The rest has a short replacement when the bits do not define the body by inequalities.
+
+After the two shears, write $\pi_B,\pi_C$ for the projections to $U^*,Z^*$. Let $B=\pi_B F$ and $C=\pi_C F$. The matching argument places every $\pi_B x$ above the corresponding bottom vertex, and the entire top lies in the horizontal subspace $Z^*=0$. For a generic horizontal objective $(p,q)$, its unique bottom maximizer $(b,c)$ has matching top maximizer $(b,0)$. Indeed, the first-tie argument works with any such exposing objective. Hence $p$ has maximum $p(b)$ on both $B$ and $\pi_B A$. Taking $q=0$ by continuity shows $\pi_B A=B$. Also, for all $p,q$ and $r>0$, the support function of $F$ satisfies
+\[
+ h_F(p,q)=h_F(rp,q)+(1-r)h_B(p).
+\]
+To see this first choose $(p,q)$ with unique maximizers for both objectives $(p,q)$ and $(rp,q)$. At either maximizing vertex the value of $p$ is $h_B(p)$, by matching. Comparing these two vertices proves equality. Such pairs are dense, so continuity gives the identity without restrictions. Letting $r$ decrease to zero gives $h_F=h_{B\times C}$, as needed.
+
+This wider formulation is closely related to [Higashitani, Padrol and Sanyal, *Indecomposability of 0/1-polytopes*, Theorems 1.1 and 3.2](https://arxiv.org/pdf/2605.22594). Their deformation results give a second route. Normal fan refinement makes $A$ a summand of a positive multiple of $F$. In a binary realization of $F$, the deformation cone permits only independent scalings of the Cartesian factors. The coordinates of the two layers come from the same binary embedding, so each scaling is zero or one by coordinate widths. The exact first-tie proof supplies a direct argument using only binary values and affine objectives. The structural statement should therefore be viewed in light of this prior work. For a different approach to recognizing products from slack matrices see [Aprile et al., *Slack matrices, k-products, and 2-level polytopes*](https://arxiv.org/abs/2106.12829).
+
 ## Formal interfaces
 
 [WinterMixed.lean](../Lean/WinterMixed.lean) derives condition 1 from the width loss and effect extension in the synchronized body. [WinterRectangle.lean](../Lean/WinterRectangle.lean) derives the synchronization and binary tests in the actual ambient space. [WinterRetract.lean](../Lean/WinterRetract.lean) verifies the affine retraction principle and strict descent in dimension of both projected hulls.
 
+[WinterRigidity.lean](../Lean/WinterRigidity.lean) verifies the dimension descent, the unique top maximizer and the first-tie proof. [WinterMatchedProduct.lean](../Lean/WinterMatchedProduct.lean) uses the matching property in the sharp case to exhibit the geometric summands. [WinterWidthDrop.lean](../Lean/WinterWidthDrop.lean) discharges the strict-width-loss branch of the minimal-counterexample argument. The separate equivalence for arbitrary binary embeddings is proved on paper here.

@@ -59,3 +59,8 @@
 直接查阅的 arXiv 最新列表包括 [math.MG](https://arxiv.org/list/math.MG/recent)、[math.CO](https://arxiv.org/list/math.CO/recent)、[math.CO 续页](https://arxiv.org/list/math.CO/recent?skip=50&show=50) 和 [math.FA](https://arxiv.org/list/math.FA/recent)。**可见的最新公告日为 12 月 14 日星期一。** 即使一些代码库和 Hexagon 已有 15 日的项目，仍不能断言 15 日的 arXiv 公告已覆盖。另查原编号、题名及 Hanner polytopes and their faces、Winter Conjecture 3(ii)、Makai flag number、facet restriction、affine extension、Cauchy projection、numerical index hyperplanes 等组合。GitHub 代码检索主要覆盖已索引的默认分支。以上记录只读原文、源码及元数据，没有重跑外部项目，没有上传本地内容。
 
 **结论限度。** 目前可支持的说法是，在这些可见资料中尚未找到先行的完整 3(ii) 证明。索引延迟、其他术语、未公开工作和未检索的仓库都可能改变结论。文献排查不构成本项目证明正确性的依据。
+
+## 5. 分类证明完成后的复查
+
+再次查询原编号、题名、12 月 11 日以后的 Makai、Hanner、Winter、flag equality 组合以及 earlier work on vertex-facet incidence and slack matrices。三类 arXiv recent 页面此次仍只列至 12 月 14 日。需补充的前例是 [Higashitani、Padrol 和 Sanyal，定理 1.1、3.2](https://arxiv.org/pdf/2605.22594#page=4)，其中 0/1 多面体的闵可夫斯基加项可由直积分解和变形立方体描述。混合截面的某些几何刚性结论可以用该理论和法扇来解释。这限制了可以单独声称的新颖性，具体证明见 [MixedRigidity](MixedRigidity.md)。[Aprile 等](https://arxiv.org/abs/2106.12829)的二层松弛矩阵分解也与新的[关联判据](Incidence.md)有关。现有检索没有排除尚未索引的证明，特别是新发布的仓库。当前的 Lean 结果与原创性判断分开记录。
+

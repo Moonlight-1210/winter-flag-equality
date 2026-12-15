@@ -1,6 +1,6 @@
 # Restriction of affine functions and equality in the flag bound
 
-*Research draft for independent review, 15 December 2026. This is a proposed mathematical proof. The machine verification covers specified parts of the argument. See the accompanying verification inventory for its limits.*
+*Research draft for independent review, 15 December 2026. The main equivalence is proved in [WinterClassification](../Lean/WinterClassification.lean). The [verification inventory](Verification.md) describes the formal route. Some intermediate arguments in this draft are alternatives to the Lean proofs.*
 
 ## 1. Statement
 
@@ -175,5 +175,5 @@ This completes the simultaneous induction and the proposed proof. \(\square\)
 
 ## 9. Scope and further questions
 
-The argument uses ordinary finite-dimensional polytope theory, separation and change of variables. In particular the symmetric induction uses neither a lower volume-product bound nor a Banach-space classification. The new ingredients to audit include the exact restriction-image formula (1), the polar square argument, the uniform two-block obstruction and the vertical-pair argument in Section 8. Their mathematical priority remains to be checked independently. The companion files give local audits and more detailed formal statements. The manuscript as a whole has not yet been checked by Lean.
+The argument uses ordinary finite-dimensional polytope theory, separation and change of variables. In particular the symmetric induction uses neither a lower volume-product bound nor a Banach-space classification. The new ingredients to audit include the exact restriction-image formula (1), the polar square argument, the uniform two-block obstruction and the vertical-pair argument in Section 8. Their mathematical priority remains to be checked independently. The companion files give local audits and more detailed formal statements. The Lean proof of the main theorem uses the [matched product criterion](MatchedProducts.md) and [mixed-face rigidity](MixedRigidity.md) in place of parts of Sections 4–6. The [incidence criterion](Incidence.md) is an additional consequence.
 
