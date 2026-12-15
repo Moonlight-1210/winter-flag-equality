@@ -10,7 +10,10 @@ characterize the nonempty faces of Hanner polytopes up to affine equivalence?
 
 ## Reading order
 
-* [Extension bounds](Manuscripts/ExtensionDimension.md) gives the sharp dimension estimate and a second gap near the even-dimensional maximum. [Simultaneous constraints](Manuscripts/NumericalThreshold.md) treats numerical indices below one half and finite interpolation. The latter state-space construction is a paper proof.
+* [中文进展与复核入口](Manuscripts/Progress.md) separates formal statements from open questions. See also the [116-module incremental check](Checks/3f9e79e/README.md).
+* [WinterCircuit](Lean/WinterCircuit.lean) constructs two-level examples attaining the extension bound in every even dimension with only two more vertices than the dimension. [Simultaneous extension](Manuscripts/Simultaneous.md) compares the cost of separate extensions and a linear right inverse for simplex facets. [Thresholds on exposed simplexes](Manuscripts/ThresholdFaces.md) treats infinite-dimensional faces in the integral model.
+
+* [Extension bounds](Manuscripts/ExtensionDimension.md) gives the sharp dimension estimate and a second gap near the even-dimensional maximum. [Simultaneous constraints](Manuscripts/NumericalThreshold.md) treats numerical indices below one half and finite interpolation. The five-constraint integral example, including strict interpolation and bounds on its index, is now [formalized](Lean/NumericalMeanFive.lean). Its state-space interpretation is a paper proof.
 * [Incidence criterion](Manuscripts/Incidence.md) gives a finite test using two global facets and one cover in the face lattice. The test and the exact local cost-two certificate are formalized in [WinterIncidence](Lean/WinterIncidence.lean) and [WinterForbidden](Lean/WinterForbidden.lean). [WinterFlagGap](Lean/WinterFlagGap.lean) proves an absolute defect of at least $n!/3^n$ for all two-level $n$-polytopes outside the equality class. [Quantitative bounds](Manuscripts/Quantitative.md) also develops the extension norm estimates.
 * [Definition audit](Manuscripts/DefAudit.md) compares the original conjecture with the flag, Hanner and affine-equivalence definitions.
 * [Revised proof](Manuscripts/WinterRevision.md) develops the restriction-image formula, a symmetric induction using polar squares, a two-block obstruction and the two orientations.

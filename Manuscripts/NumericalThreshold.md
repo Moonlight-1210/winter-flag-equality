@@ -126,17 +126,26 @@ The extreme states are precisely evaluations. Every evaluation is exposed by the
 
 Each finite set of evaluations is linearly independent and its convex hull is exposed by prescribing 1 exactly there. Any nonempty finite-dimensional face $F$ equals $K_s\cap\operatorname{aff}F$: for a relative interior point of $F$, every point of that intersection can be continued through it a little way into $F$, so the face condition applies. Thus $F$ is compact and its extreme points are extreme in $K_s$. There are only finitely many by independence. This proves the assertion on all finite-dimensional faces, and interpolation extends their effects by rescaling.
 
-**Filling the interval.** The norm on the fixed vector space $Z$ varies continuously in $s$ in uniform multiplicative distance, since the differences of the isolated functionals are bounded by a constant times $|s-s'|$ on its unit ball. For completeness the numerical index is continuous in this distance. Write $b(T)=\sup_{\|x\|=\|\phi\|=\phi(x)=1}\phi(Tx)$. For $h>0$ and $\|T\|\le2$,
+**Filling the interval.** The norm on the fixed vector space $Z$ varies continuously in $s$ in uniform multiplicative distance, since the differences of the isolated functionals are bounded by a constant times $|s-s'|$ on its unit ball. For completeness here is a quantitative proof of continuity. Let $\|T\|=1$, $\|x\|=1$, $h>0$, $y=x+hTx$ and take a norming functional $\phi$ at $y$. Then
 $$
- b(T)\le(\|I+hT\|-1)/h\le b(T)+O(h)
+ \|y\|=\phi(x)+h\phi(Ty)-h^2\phi(T^2x)
+      \le 1+h\,v(T)\|y\|+h^2.
 $$
-uniformly over real Banach spaces. For the upper estimate, the right derivative of $\|e^{tT}x\|$ is at most $b(T)\|e^{tT}x\|$. This follows from the supporting functional formula for the directional derivative of the norm, or by taking a weak-star cluster point of norming functionals at positive increments. Integrate the inequality and use $\|e^{hT}-I-hT\|=O(h^2)$. Taking the maximum over $T$ and $-T$ gives uniform approximation to $v(T)$. For fixed $h$ equivalent norms approaching one another give uniformly close operator norms on bounded sets of operators. The normalization $\|T\|=1$ in the infimum changes by a factor tending uniformly to one. This proves continuity.
+Using $\|y\|\le 1+h$ and $v(T)\le 1$ gives
+$$
+  1+h\,v(T)\le \max_\pm\|I\pm hT\|\le 1+h\,v(T)+2h^2.
+$$
+For the lower bound use each norming pair at the input and choose the sign. If equivalent norms distort operator norms by factors between $1/A$ and $A$ with $A\ge1$, the lower bound in the second norm and the upper bound in the first show that
+$$
+   |n(X')-n(X)|\le A(A-1)/h+(A^2-1)+2A^2h.
+$$
+Indeed the same operator in the second norm has norm at least $1/A$. Normalize it there, take the infimum in the first norm and interchange the norms. Letting $A\to1$ and then $h\downarrow0$ proves continuity.
 
 Consequently these spaces realize every numerical index from $10/21$ to $1/(1+2\delta)$. For the remaining values below 1 use the scalar construction of [Section 3 of the first note](NumericalIndex.md) on $M\times J$ together with two of the isolated points, leaving the third as the scalar graph coordinate. The representing signed measure has no atoms and is supported on two interval copies. Its mass is one and its variation ranges over $(1,2]$. Ordinary continuous functions on $\Omega$ give index one. This proves Theorem 2 with the same boundary and finite-dimensional face data throughout.
 
 ## 5. Scope
 
-The lower bound concerns systems satisfying all three hypotheses of Theorem 1. We have no universal lower bound under finite interpolation alone. The sequence construction in Section 3 and the integral construction in Section 4 are different spaces. The former, including completeness, is formalized. For the latter the robust finite inequalities and the uniform numerical estimate are machine checked, while the interpolation, state-space and continuum arguments above are paper proofs.
+The lower bound concerns systems satisfying all three hypotheses of Theorem 1. We have no universal lower bound under finite interpolation alone. The sequence construction in Section 3 and the integral construction in Section 4 are different spaces. The former, including completeness, is formalized. For the latter the robust finite inequalities and uniform numerical estimate are machine checked. For the five-coordinate version below, [NumericalMeanFive](../Lean/NumericalMeanFive.lean) also proves completeness, inclusion of the constants, strict finite interpolation and the numerical bounds. The state-space interpretation is a paper proof.
 
 The relation of numerical index to rich subspaces of continuous functions, lushness and duality has been studied by [Boyko, Kadets, Martín and Werner](https://page.mi.fu-berlin.de/werner/preprints/miguelvovakostya.pdf) and [Kadets, Martín, Merí and Shepelska](https://www.ugr.es/~mmartins/Curriculum/Papers/2009-KadetsMartinMeriShepelska.pdf). Our comparison concerns exact finite interpolation including isolated points and a uniform bound under the specified simultaneous constraints. No priority claim is made for the perturbation or continuity principles. The novelty of the quantitative statements remains under review.
 

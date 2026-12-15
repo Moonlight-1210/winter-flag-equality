@@ -72,9 +72,16 @@ The [62-module build](../Checks/e74a690/README.md) predates the final steps.
 
 The [96-module build](../Checks/73bf4e0/README.md) covers the classification, incidence criterion and flag gap, with zero warnings and 407 axiom reports. The first attempt at an earlier classification snapshot stopped because a word in an English comment triggered the proof-escape scanner. The comment was rephrased and the entire 96-module archive was checked from scratch with the same scanner.
 
-The following results were checked separately with the same Lean and mathlib versions.
+The [116-module incremental check](../Checks/3f9e79e/README.md) covers the following additional results, with 95 unchanged modules, 21 rebuilt, zero warnings and 467 axiom reports.
 
 * [WinterIntrinsicBound](../Lean/WinterIntrinsicBound.lean) bounds the extension norm by $\max(1,\lfloor d/2\rfloor)$, with $d$ the actual affine dimension. [WinterEvenExtremal](../Lean/WinterEvenExtremal.lean) and [WinterHalfGap](../Lean/WinterHalfGap.lean) prove the extremal row criterion and the half-unit improvement when that criterion fails.
 * [NumericalAtomless](../Lean/NumericalAtomless.lean) proves the exact scalar formula for a measurable sign times a finite weakly regular Borel measure with null singletons on a compact Hausdorff space. The result applies to the closed graph of the integral on continuous functions, for total variation greater than one.
 * [NumericalImproved](../Lean/NumericalImproved.lean) proves the lower bound $9/20$ for simultaneous constraints. [NumericalThree](../Lean/NumericalThree.lean) and [NumericalFive](../Lean/NumericalFive.lean) produce actual real Banach spaces satisfying the hypotheses with indices at most $10/21$ and $28/59$, respectively. The exact $28/59$ value concerns the witness operator's numerical radius. The corresponding index bounds need no assumption of attainment.
+
+
+## Further modules
+
+* [WinterCircuit](../Lean/WinterCircuit.lean) proves spanning, the vertex set and its cardinality, two-levelness, the specified facet and its exact minimum extension bound $k$ for an explicit $2k$-dimensional convex hull. [WinterHamming](../Lean/WinterHamming.lean), [WinterSimultaneous](../Lean/WinterSimultaneous.lean) and [WinterLinearExtreme](../Lean/WinterLinearExtreme.lean) compare two kinds of extension from simplex facets.
+* [NumericalInterpolation](../Lean/NumericalInterpolation.lean) and [NumericalFamily](../Lean/NumericalFamily.lean) give strict finite interpolation and realize every numerical index $r\in[1/2,1)$ together with rank-one index $r$ on a scalar graph over the same unit interval.
+* [NumericalMean](../Lean/NumericalMean.lean) and [NumericalMeanGraph](../Lean/NumericalMeanGraph.lean) treat mean constraints and construct a Banach space with the graph norm. [NumericalMeanFive](../Lean/NumericalMeanFive.lean) proves strict finite interpolation and both bounds for the example on forty intervals with five isolated points. [NumericalFaceThreshold](../Lean/NumericalFaceThreshold.lean) proves an exact criterion for the single fixed-mean interpolation operator. The state-space arguments and positive unital threshold for the whole family in [ThresholdFaces](ThresholdFaces.md) are paper proofs.
 

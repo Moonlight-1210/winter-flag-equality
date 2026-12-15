@@ -22,7 +22,7 @@ def SmallPeaks (L : C(M,ℝ) →L[ℝ] Y) : Prop :=
     ∀ u : C(M,ℝ), (∀ y, 0 ≤ u y ∧ u y ≤ b y) → ‖L u‖ ≤ δ
 
 omit [CompactSpace M] in
-private theorem tilt_peak {L : C(M,ℝ) →L[ℝ] Y} (hl : SmallPeaks L)
+theorem tilt_peak {L : C(M,ℝ) →L[ℝ] Y} (hl : SmallPeaks L)
     (F : C(M,ℝ)) (p : M) {ε : ℝ} (hε : 0 < ε) :
     ∃ b : C(M,ℝ), b p = 1 ∧ ‖L b‖ ≤ ε/2 ∧ ∀ y,
       b y ∈ Icc (0:ℝ) 1 ∧ b y * |F y - F p| ≤ (1-b y)*ε := by
@@ -137,6 +137,3 @@ theorem base_estimate (T : X →L[ℝ] X) : ‖R.comp T‖ ≤ radius T := by
 #print axioms open_hull
 #print axioms base_estimate
 end Winter.Numerical
-
-
-
