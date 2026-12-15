@@ -72,3 +72,15 @@
 * [单个仿射关系的研究](CircuitRatio.md)用到 [Proschan 的集中度原理](https://doi.org/10.1214/aoms/1177699798)和 [Ball 的立方体截面上界](https://doi.org/10.1090/S0002-9939-1986-0840631-0)。二层单纯多面体的组合分类已有 [Grande 博士论文推论 2.3.8](https://d-nb.info/1080171061/34#page=51)。这些结果本身不计为新成果。
 * [同步延拓](Simultaneous.md)中 3-sun 的图论障碍见 [Ding、Zang 和 Zhao 第 2 页](https://arxiv.org/pdf/1608.04572#page=2)。[着色研究](Coloring.md)直接对照 [DeHaan 与 Friggstad 第 5 节](https://arxiv.org/pdf/2406.18835#page=14)的问题。检索了 2025–2026 的 MkCS、perfect graphs、minimum sum coloring、LP rounding、maximum k-colorable induced subgraph 和更早的 k-MCS 双准则算法。需要继续核查 13/20 保证和分裂图的最优松弛间隙。前作中的已有运算、图表示和选择算法均作单独引用。
 
+
+## 7. 北京时间 12 月 15 日 17 时前后的检查
+
+[原题页面](https://arxiv.org/abs/2610.09990)和 [math.MG](https://arxiv.org/list/math.MG/recent)、[math.CO](https://arxiv.org/list/math.CO/recent)、[math.FA](https://arxiv.org/list/math.FA/recent)的最新可见列表再次检查，列表的首日仍为 12 月 14 日。查了原编号、Makai volume、HannerFace、flag number 与 Mahler 的组合，以及从 12 月 11 日起的 GitHub 提交信息。逐一回查 [Winter 主页源文件](https://github.com/martinwintermath/martinwintermath.github.io/commit/289a9ecb49dfe570b38ff806270a07538066f1fb)、[Polyhedral](https://github.com/ooovi/Polyhedral/commit/6cf016e6f08ea9ae8135b4adab6c294ccaf64fd2)、[OpenAI](https://github.com/openai/math/commit/d8a83e95f2784780115951f4e26343f0de305676)、[Formal Papers](https://github.com/google-deepmind/formal-papers/commit/6fbdced1be1cb1154052f19f5ca64052e32dc819)、[Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/commit/91804c04e56b45f7b1a8c398737b9df77a3118d8)、[KitaKen1](https://github.com/KitaKen1/funk-volume-kalai-flags/commit/4e019e44b33cd88169563bbda75e3aa1fc800f68)、[Atlas Lean](https://github.com/facebookresearch/atlas-lean/commit/67f7475daa44a77645e8b705c28d924714b42353)及 [Toolbloxindex](https://github.com/Toolbloxindex/solved-problems/commit/dabfbef48b22639a4a765149ff775277c062d052)的提交指针，未见相对于以上记录的新版本。评价新颖性时剔除了本项目自己的命中。
+
+Banach 空间分支须区分三个已有结论和新问题。
+
+* [Boyko、Kadets、Martín、Werner，命题 2.5](https://arxiv.org/pdf/math/0509374#page=5)已经刻画有限余维函数子空间的 C-rich 条件，关键是约束测度的支撑是否避开孤立点。这里共同极端边界上的五个孤立点进入约束。不能把无孤立点时的结论直接移植过来，也不能把隔离点的作用本身当作新发现。
+* [Chica、Martín、Merí，第 2–3 页](https://www.ugr.es/~mmartins/Curriculum/Papers/pre-ChicaMartinMeri.pdf#page=3)已经讨论秩一数值指数、等价范数下的连续性以及普通数值指数、紧算子数值指数和秩一指数之间的严格不等式。需要查新的是在严格有限插值、全部有限维面均可仿射回缩等附加结构之下的具体结果，以及给定均值模型的有限维化和取到。一般的严格分离不作为创新点。
+* [极小失效刻面](FirstLinear.md)中 Hahn–Banach 保范延拓和正负分解是经典步骤。独立问题在于如何从双点证书得到对整个对层的控制、逐个延拓与线性右逆的相同整数代价和双层的联分解。[单形刻面亏损](SimplexLoss.md)使用经典均匀和的分布公式。两个离散亏损值及其几何实现仍待专门查新。
+
+这些检索只覆盖当时工具可以返回的资料，不能排除异名成果、未公开稿件、索引延迟或并行发现。

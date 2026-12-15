@@ -22,7 +22,7 @@
 
 * 对不属于等号类的二层 $d$ 维多面体，旗数减上述体积项至少为 $d!/3^d$。该下界没有声称最优。任意非空面上范数至多一的仿射函数可按 $\max(1,\lfloor d/2\rfloor)$ 延拓，见[内蕴维数上界](../Lean/WinterIntrinsicBound.lean)。[偶数维的取等构造](../Lean/WinterCircuit.lean)只需 $d+2$ 个顶点。单形刻面的[逐函数延拓与线性右逆](Simultaneous.md)分别由二值列的半直径和外接半径决定，都需与 1 取最大值。
 * [标量无原子图空间](../Lean/NumericalAtomless.lean)在总变差 $A>1$ 时，数值指数和秩一数值指数都等于 $\max(1/A,1-1/A)$。[区间构造](../Lean/NumericalFamily.lean)实现 $[1/2,1)$ 中每个值。
-* [五个观测量的积分构造](../Lean/NumericalMeanFive.lean)同时保常数、严格插值任意有限点数据，且数值指数在 $[9/20,28/59]$。尚未确定精确值。下界依赖[三个假设](NumericalThreshold.md)，不能直接推广到任意允许有限点插值的函数空间。[无穷维单形面的阈值稿](ThresholdFaces.md)对同一族中的仿射回缩和线性延拓作了区分，其中状态空间与正保单位回缩的连接仍是纸面证明。
+* [五个观测量的积分构造](../Lean/NumericalMeanFive.lean)同时保常数、严格插值任意有限点数据，且数值指数在 $[9/20,28/59]$。后续[精确值定理](../Lean/NumericalExactFive.lean)给出 $700000/1475007$。下界依赖[三个假设](NumericalThreshold.md)，不能直接推广到任意允许有限点插值的函数空间。[无穷维单形面的阈值稿](ThresholdFaces.md)对同一族中的仿射回缩和线性延拓作了区分，其中状态空间与保单位延拓的连接见[回缩定理](../Lean/NumericalRetraction.lean)。
 
 ## 查新结论的限度
 
@@ -50,4 +50,15 @@
 
 1. [极小障碍的最优线性延拓](FirstLinear.md)适用于任意失效刻面。在包含极小的非等号二层面 $Q$ 上，每张失效刻面 $F$ 的最优逐函数代价与最优同时线性代价相同，都是 $2$ 至 $\lfloor\dim Q/2\rfloor$ 间的整数。存在一个最优算子将 $F$ 上的非负输入延拓为对层上的非正值。[实际有限凸包推论](../Lean/WinterObstructionCost.lean)给出存在性及上下界。
 2. [局部单形定理](SimplexStar.md)已补实际坐标模型、回缩、数值指数一及整点均衡分解的 Lean 证明。体积部分仍是纸面证明。
-3. [真实仿射空间上的延拓谱](../Lean/NumericalProfile.lean)同时处理暴露面 $A(F)$ 的全部逐函数和线性延拓界。对一族无穷维实空间，[有限维判据](../Lean/NumericalCompression.lean)刻画数值指数和秩一数值指数，且底空间可变。[压缩论文](NumericalCompression.md)中闭参数域上的最小值存在性及代数性仍需区分纸面论证和形式证明。
+3. [真实仿射空间上的延拓谱](../Lean/NumericalProfile.lean)同时处理暴露面 $A(F)$ 的全部逐函数和线性延拓界。对一族无穷维实空间，[有限维判据](../Lean/NumericalCompression.lean)刻画数值指数和秩一数值指数，且底空间可变。[压缩论文](NumericalCompression.md)中的代数性使用纸面量词消去论证。
+
+## 176 模块归档及新增结果
+
+[增量复核](../Checks/b86dcc4/README.md)重编 34 个模块，复用 142 个未变模块，零警告，667 份公理报告。后续新增下列结果。
+
+* [双层联分解](../Lean/WinterBothJoins.lean)证明，当极小障碍的延拓代价大于二时，失效刻面和对层都分解为 Hanner 面的联。证明见[第 5 节](FirstLinear.md)。
+* [数值指数一与无界延拓代价](../Lean/WinterCircuitIndex.lean)同时实现在 $2k$ 维、$2k+2$ 个顶点的二层多面体上。
+* [五观测量模型](../Lean/NumericalExactFive.lean)的序列版本指数恰为 $28/59$，积分扰动版本在 $s=1$ 时恰为 $700000/1475007$，后者由满足 $T^3=0$ 的范数一算子达到。[一般均值模型](../Lean/NumericalAttainment.lean)的普通指数由秩不超过均值空间维数的算子达到，秩一指数也由秩一算子达到。[有限维面的回缩](../Lean/NumericalFiniteRetracts.lean)证明此前的共同极点边界实现还具有所有非空有限维面均为连续仿射回缩像的性质。
+* [单形刻面的局部亏损](SimplexLoss.md)给出首两个正值 $1/12$ 和 $2/15$，包括等号描述及达到这些数值的多面体。这是纸面证明。
+
+[加强实现定理](../Lean/NumericalSharpProfile.lean)已把共同极点边界及有限维面回缩实现扩充到 $[700000/1475007,1]$。在 $[700000/1475007,50000/50001]$，还可把同一嵌套族无穷维暴露 Bauer 单形面的全部逐个和线性延拓范数条件固定下来。这里不声称整个无穷维面格相同。

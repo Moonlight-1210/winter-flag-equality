@@ -182,3 +182,6 @@ The theorem **Five.strict_cost** excludes equality even with a separate extensio
 
 
 The more general result in [NumericalBudget](NumericalBudget.md) gives a full initial interval on which the numerical and rank-one indices can be calculated explicitly. [NumericalCompression](NumericalCompression.md) reduces both indices on the entire path to finite-dimensional tests.
+
+
+[NumericalProfile](../Lean/NumericalProfile.lean) proves the common profile on the full continuous affine function spaces via **Five.Threshold.realized_profile**, for every real cost bound. The theorem **Five.Threshold.separates_on_affine** gives the separation for an exposed face itself. [NumericalFiniteRetracts](../Lean/NumericalFiniteRetracts.lean) verifies that every nonempty finite-dimensional face in these examples admits a continuous affine retraction. The explicit homeomorphism with the space of probability measures in Section 3 is a paper argument.
