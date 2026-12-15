@@ -19,7 +19,7 @@ variable {E F : Type u}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- The two coordinate blocks admit simultaneous centered charts.
+/-- The two coordinate blocks have simultaneous centered charts.
 Their synchronized body has the extension property by transport, while
 its polar contains the two incompatible product configurations. -/
 theorem rectangle_false [Nontrivial E] [Nontrivial F]
