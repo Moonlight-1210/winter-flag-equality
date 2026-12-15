@@ -34,3 +34,13 @@ All cited top-level theorems in WinterTheorem have been compiled locally with Le
 
 A clean build from the Git archive of [b6a111a](https://github.com/Moonlight-1210/winter-flag-equality/commit/b6a111ab795bf35d7c0104111fe12c3157b5d773) passed for all 37 Lean files in that revision. This check predates the classification checkpoints above.
 
+
+## Minimal counterexamples
+
+The [53-module build of 0551d57](../Checks/0551d57/README.md) passed with zero warnings. Follow-up developments below extend this snapshot.
+
+* [WinterDecompose](../Lean/WinterDecompose.lean) derives the central, product and join alternatives for a Hanner face from the geometric definition. [WinterMinimal](../Lean/WinterMinimal.lean) selects a counterexample of least intrinsic dimension if any exists, transferring it to a full-dimensional Euclidean realization. Descent permits lower-dimensional hulls in other ambient spaces.
+* [WinterMatchedProduct](../Lean/WinterMatchedProduct.lean) and [WinterCentralFacet](../Lean/WinterCentralFacet.lean) show that a counterexample of least dimension cannot have a centrally symmetric facet. The mechanism matches bottom and top vertices on all binary affine coordinates varying on the top.
+* [Winter.reduction](../Lean/WinterReduction.lean) gives two possibilities for every facet of a minimal counterexample. It is either a nontrivial product of Hanner faces or a join with centrally symmetric **whole body**. The reduction also gives existence of a facet. The join alternative still needs an application of the dual induction and the product alternative needs the two-layer analysis.
+* [WinterHannerPolar](../Lean/WinterHannerPolar.lean) proves relative polar closure. [WinterOpposite](../Lean/WinterOpposite.lean) gives a separation result for disjoint exposed faces. [WinterRigidity](../Lean/WinterRigidity.lean) treats the mixed-face matching condition from [the new note](MixedRigidity.md).
+

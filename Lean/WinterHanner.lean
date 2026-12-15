@@ -154,7 +154,7 @@ theorem segment_central (p : E) : Central (convexHull ℝ ({p,-p} : Set E)) := b
   · exact hx'
   simpa using hx'
 
-private theorem exposed_add {R : Set E} (hf : IsExposed ℝ (P+Q) R) (hn : R.Nonempty) :
+theorem exposed_add {R : Set E} (hf : IsExposed ℝ (P+Q) R) (hn : R.Nonempty) :
     ∃ F G, IsExposed ℝ P F ∧ IsExposed ℝ Q G ∧ F.Nonempty ∧ G.Nonempty ∧ R = F + G := by
   obtain ⟨l,hl⟩ := hf hn
   let top (K : Set E) := {x ∈ K | ∀ y ∈ K, l y ≤ l x}
