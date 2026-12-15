@@ -156,3 +156,8 @@ The [five-coordinate version](../Lean/NumericalFive.lean) sharpens the upper end
 
 In Section 4 one can therefore use $|J|=20$, five isolated points and $\delta=1/100000$. All five functionals have value one on the order unit. The constant vector construction still realizes the enlarged cube, and on output constant functions all perturbations again cancel. The same paper proof realizes $[28/59,1]$ with a common extreme boundary consisting of forty interval copies and five isolated points.
 
+
+## 7. A direct path to the entire interval
+
+In the five-coordinate model replace the fixed $\delta$ in the graph equation by $s\delta$, retaining the factor $s$ on the original perturbation. At $s=0$ the extra constraints are redundant and the base estimate gives numerical index one. At every positive $s$ the strict margin on the intervals survives, and at $s=1$ the upper estimate is unchanged. By continuity the path realizes $[28/59,1)$ at positive parameters. Use the whole $C(\Omega)$ for the endpoint one. This avoids switching to the scalar example in the last step. [NumericalMeanPath](../Lean/NumericalMeanPath.lean) and [NumericalBoundary](../Lean/NumericalBoundary.lean) prove the assertion for closed unital subspaces of the same real continuous-function space with strict finite interpolation. The fixed-perturbation path is retained for the [common extension profile](ThresholdFaces.md).
+

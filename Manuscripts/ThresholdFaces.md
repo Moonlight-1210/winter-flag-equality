@@ -1,6 +1,6 @@
 # Exact extension and retraction thresholds for exposed simplex faces
 
-*Research draft, 15 December 2026. This is a paper argument. It uses the mean construction in [NumericalThreshold.md](NumericalThreshold.md) and the numerical example in [NumericalFive.md](NumericalFive.md).*
+*Research draft, 15 December 2026. The thresholds for the concrete forty-interval graph are also formalized, as specified in Section 7. The proof uses the mean construction in [NumericalThreshold.md](NumericalThreshold.md) and the numerical example in [NumericalFive.md](NumericalFive.md).*
 
 ## 1. Statement
 
@@ -172,4 +172,8 @@ The graph norms on the fixed base space vary continuously in uniform multiplicat
 
 ## 7. Scope and related questions
 
-The distinction between extending individual affine functions and finding a positive simultaneous extension belongs to the classical theory of compact convex sets. See [*Extensions of continuous affine functions*](https://msp.org/pjm/1970/35-1/pjm-v35-n1-p03-s.pdf) and [*On Banach space valued extensions from split faces*](https://msp.org/pjm/1972/42-1/pjm-v42-n1-p01-p.pdf). The formulas here quantify the two thresholds in one family. No priority or general characterization is claimed. Sections 3–6 of this note are paper proofs.
+The distinction between extending individual affine functions and finding a positive simultaneous extension belongs to the classical theory of compact convex sets. See [*Extensions of continuous affine functions*](https://msp.org/pjm/1970/35-1/pjm-v35-n1-p03-s.pdf) and [*On Banach space valued extensions from split faces*](https://msp.org/pjm/1972/42-1/pjm-v42-n1-p01-p.pdf). The formulas here quantify the two thresholds in one family. No priority or general characterization is claimed. For the five-observation model with $k=2$ and $\delta=1/100000$, [NumericalFaceThreshold](../Lean/NumericalFaceThreshold.lean) proves linear interpolation with a prescribed mean and the strict obstruction. [NumericalThresholdGraph](../Lean/NumericalThresholdGraph.lean) proves the corresponding theorem for a general graph subject to explicit linear and dual certificates. [NumericalThresholdFive](../Lean/NumericalThresholdFive.lean) supplies both certificates in the actual space of forty interval functions with five isolated coordinates. In the notation of this paper the theorem **Five.interpolates_iff** states, for $K\ge1$, that a linear right inverse of norm at most $K$ exists precisely when
+\[
+                  50000/50001+p < (1-p)K.
+\]
+The theorem **Five.strict_cost** excludes equality even with a separate extension chosen for one fixed datum. In [NumericalRetractFive](../Lean/NumericalRetractFive.lean), **Five.retracts_iff** proves that a unital contraction exists at $s=0$ precisely when $p<1/400008$. In particular **Five.separated_thresholds** verifies that $p=1/200004$ admits a contractive linear extension but no unital contractive linear extension. These statements use continuous functions on the initial intervals with the usual supremum norm. Their interpretation as results on affine retractions of Bauer faces uses the paper argument in Sections 1 and 3. The general family indexed by $k$ and the rank-one calculation at $s=0$ are also given on paper.

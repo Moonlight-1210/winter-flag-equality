@@ -10,7 +10,10 @@ characterize the nonempty faces of Hanner polytopes up to affine equivalence?
 
 ## Reading order
 
-* [中文进展与复核入口](Manuscripts/Progress.md) separates formal statements from open questions. See also the [116-module incremental check](Checks/3f9e79e/README.md).
+* [One affine dependence](Manuscripts/CircuitRatio.md) gives an extremal and inverse theorem for polytopes with $d+2$ vertices, including a sequence where the relative deficit tends to zero but the extension constant tends to three. These ratio results are paper proofs.
+* [Coloring](Manuscripts/Coloring.md) follows the graph interpretation of simplex facets. It gives a $13/20$ rounding guarantee for maximum weight $k$-colorable induced subgraphs of perfect graphs. [WinterColorRound](Lean/WinterColorRound.lean) checks the rounding proof.
+* [NumericalBoundary](Lean/NumericalBoundary.lean) realizes every real numerical index in $[28/59,1]$ on closed unital subspaces of a common $C(\Omega)$ with strict finite interpolation. [NumericalRetractFive](Lean/NumericalRetractFive.lean) separates ordinary and unital contractive linear extension in the mean model.
+* [中文进展与复核入口](Manuscripts/Progress.md) separates formal statements from open questions. See also the [126-module incremental check](Checks/d3b9c4a/README.md).
 * [WinterCircuit](Lean/WinterCircuit.lean) constructs two-level examples attaining the extension bound in every even dimension with only two more vertices than the dimension. [Simultaneous extension](Manuscripts/Simultaneous.md) compares the cost of separate extensions and a linear right inverse for simplex facets. [Thresholds on exposed simplexes](Manuscripts/ThresholdFaces.md) treats infinite-dimensional faces in the integral model.
 
 * [Extension bounds](Manuscripts/ExtensionDimension.md) gives the sharp dimension estimate and a second gap near the even-dimensional maximum. [Simultaneous constraints](Manuscripts/NumericalThreshold.md) treats numerical indices below one half and finite interpolation. The five-constraint integral example, including strict interpolation and bounds on its index, is now [formalized](Lean/NumericalMeanFive.lean). Its state-space interpretation is a paper proof.
