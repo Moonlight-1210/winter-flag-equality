@@ -64,3 +64,11 @@
 
 再次查询原编号、题名、12 月 11 日以后的 Makai、Hanner、Winter、flag equality 组合以及 earlier work on vertex-facet incidence and slack matrices。三类 arXiv recent 页面此次仍只列至 12 月 14 日。需补充的前例是 [Higashitani、Padrol 和 Sanyal，定理 1.1、3.2](https://arxiv.org/pdf/2605.22594#page=4)，其中 0/1 多面体的闵可夫斯基加项可由直积分解和变形立方体描述。混合截面的某些几何刚性结论可以用该理论和法扇来解释。这限制了可以单独声称的新颖性，具体证明见 [MixedRigidity](MixedRigidity.md)。[Aprile 等](https://arxiv.org/abs/2106.12829)的二层松弛矩阵分解也与新的[关联判据](Incidence.md)有关。现有检索没有排除尚未索引的证明，特别是新发布的仓库。当前的 Lean 结果与原创性判断分开记录。
 
+
+## 6. 12 月 15 日 16 时 30 分左右复查
+
+* OpenAI 数学仓库北京时间 15 时 46 分的[目录更新](https://github.com/openai/math/commit/d8a83e95f2784780115951f4e26343f0de305676)已纳入。本次比较了[前版 CONTENTS.md](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/CONTENTS.md)与[新版 CONTENTS.md](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/CONTENTS.md)，也对比了两版 overview.tex。由 379 个结果族、748 篇稿件增至 380 个结果族、752 篇稿件。四个新增题目都在第 385 项，涉及 Beal 猜想及相关数论问题。[第 087 项](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/overview.tex#L258)的目录文字未变。GitHub 普通文件差分最多只返回本次变更的前 300 项，未逐行核查全部 Lean 差分。
+* Winter 主页和 Polyhedral 的可见最新提交与前查一致。另比对 [Atlas Lean 新提交](https://github.com/facebookresearch/atlas-lean/commit/67f7475daa44a77645e8b705c28d924714b42353)和 [Toolbloxindex 新提交](https://github.com/Toolbloxindex/solved-problems/commit/dabfbef48b22639a4a765149ff775277c062d052)相对于前述快照的文件名变化，未发现直接相关的新增文件。GitHub 提交信息检索不能覆盖未索引的代码。arXiv 三个 recent 列表在北京时间 16 时 11 分可见的最新公告仍为 14 日。
+* [单个仿射关系的研究](CircuitRatio.md)用到 [Proschan 的集中度原理](https://doi.org/10.1214/aoms/1177699798)和 [Ball 的立方体截面上界](https://doi.org/10.1090/S0002-9939-1986-0840631-0)。二层单纯多面体的组合分类已有 [Grande 博士论文推论 2.3.8](https://d-nb.info/1080171061/34#page=51)。这些结果本身不计为新成果。
+* [同步延拓](Simultaneous.md)中 3-sun 的图论障碍见 [Ding、Zang 和 Zhao 第 2 页](https://arxiv.org/pdf/1608.04572#page=2)。[着色研究](Coloring.md)直接对照 [DeHaan 与 Friggstad 第 5 节](https://arxiv.org/pdf/2406.18835#page=14)的问题。检索了 2025–2026 的 MkCS、perfect graphs、minimum sum coloring、LP rounding、maximum k-colorable induced subgraph 和更早的 k-MCS 双准则算法。需要继续核查 13/20 保证和分裂图的最优松弛间隙。前作中的已有运算、图表示和选择算法均作单独引用。
+

@@ -90,3 +90,6 @@ The [126-module incremental run](../Checks/d3b9c4a/README.md) covers the above m
 
 Newer additions include [NumericalContinuity](../Lean/NumericalContinuity.lean), [NumericalMeanPath](../Lean/NumericalMeanPath.lean) and [NumericalBoundary](../Lean/NumericalBoundary.lean) for the continuum of exact indices, plus [NumericalThresholdGraph](../Lean/NumericalThresholdGraph.lean), [NumericalThresholdFive](../Lean/NumericalThresholdFive.lean) and [NumericalRetractFive](../Lean/NumericalRetractFive.lean) for strict thresholds on the explicit mean system. [WinterSunColumns](../Lean/WinterSunColumns.lean) verifies the binary distances of the 3-sun example. [WinterColorEstimate](../Lean/WinterColorEstimate.lean), [WinterColorGraph](../Lean/WinterColorGraph.lean) and [WinterColorRound](../Lean/WinterColorRound.lean) prove the finite perfect graph rounding bound.
 
+
+The [136-module incremental check](../Checks/87ce36a/README.md) had zero warnings and 545 axiom reports. The next set of files includes the state-space results [NumericalMilman](../Lean/NumericalMilman.lean) and [NumericalStates](../Lean/NumericalStates.lean), and the [actual 3-sun hull and separation theorem](../Lean/WinterSunGap.lean) for the two extension costs.
+

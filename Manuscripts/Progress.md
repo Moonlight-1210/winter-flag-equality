@@ -35,3 +35,5 @@
 1. [单一仿射关系](CircuitRatio.md)给出恰有 $d+2$ 个顶点的极值与逆定理。非棱锥的极值构型为线段和 $(d-1)$ 维单形在重心处的自由和。其相对亏损趋零而最坏延拓代价趋于三。密度和渐近论证为纸面证明。
 2. [图论分支](Coloring.md)从[同步延拓的图表示](Simultaneous.md)出发。在完美图上，最大权 $k$ 可着色诱导子图有 $13/20$ 近似保证，超过 [DeHaan 与 Friggstad 第 5 节](https://arxiv.org/pdf/2406.18835#page=14)提出的起步目标。Lean 验证可行向量到整数解的[取整定理](../Lean/WinterColorRound.lean)。运行时间证明引用经典算法。分裂图松弛间隙的准确上确界和二色的改进界为纸面证明。
 3. [数值指数连续族](../Lean/NumericalBoundary.lean)实现闭区间 $[28/59,1]$，使用同一紧空间上的闭线性子空间，均保常数且严格插值任意有限数据。另一个固定扰动族在 $s=0$ 时，[普通收缩线性延拓](../Lean/NumericalThresholdFive.lean)与[保常数收缩线性延拓](../Lean/NumericalRetractFive.lean)存在的条件分别为 $p<1/100002$ 和 $p<1/400008$。等号均排除。这里的 Lean 对象是函数空间及其限制算子。
+
+[136 模块归档增量复核](../Checks/87ce36a/README.md)通过，零警告，545 份显式公理报告。后续 [Winter.Sun.separation](../Lean/WinterSunGap.lean) 已在具体 12 维、26 顶点的二层多面体上实现同一个单形刻面的两种最优延拓代价 $4$ 与 $9/2$。[状态空间](../Lean/NumericalStates.lean)已证明严格插值模型的极点同胚、线性独立和每个有限极点集张成暴露面。

@@ -104,7 +104,7 @@ A bipartite induced subgraph uses at most two types. One type allows all \(N\) i
 \[
        \frac{\Lambda}{\lambda}=\frac{N+2w}{N+w}\longrightarrow\frac65 .
 \]
-For this graph encoding the ratio is always at most \(4/3\). Sample two independent stable sets from a distribution with marginals \(p=t/2\) for an optimal fractional vector. Their union is bipartite and its expected size is \(\sum_i(2p_i-p_i^2)\ge(3/2)\sum_i p_i=3\Lambda/4\). These bounds do not identify the best ratio.
+An elementary bound for this graph encoding is \(4/3\). Sample two independent stable sets from a distribution with marginals \(p=t/2\) for an optimal fractional vector. Their union is bipartite and its expected size is \(\sum_i(2p_i-p_i^2)\ge(3/2)\sum_i p_i=3\Lambda/4\). See [the graph rounding note](Coloring.md) for stronger bounds.
 
 ## Relation to earlier work
 
@@ -116,4 +116,8 @@ The marginal argument uses arbitrary distributions on stable sets. The stable-se
 
 ## Formal scope
 
-[WinterHamming](../Lean/WinterHamming.lean) constructs the binary barycentric lifts and proves the first formula for each real threshold. [WinterSimultaneous](../Lean/WinterSimultaneous.lean) defines linear right inverses on all vertex data of the simplex and proves the second formula in the same threshold form. [WinterLinearExtreme](../Lean/WinterLinearExtreme.lean) proves the common extremal criterion. It uses [WinterCartesian](../Lean/WinterCartesian.lean) to realize any normalized evaluation taking binary values on every binary affine coordinate. Its averaging argument formalizes strict improvement. The explicit fraction \(1/|H|\) and the graph arguments above are paper results. The issue of priority for the extremal implication and graph realization is separate.
+[WinterHamming](../Lean/WinterHamming.lean) constructs the binary barycentric lifts and proves the first formula for each real threshold. [WinterSimultaneous](../Lean/WinterSimultaneous.lean) defines linear right inverses on all vertex data of the simplex and proves the second formula in the same threshold form. [WinterLinearExtreme](../Lean/WinterLinearExtreme.lean) proves the common extremal criterion. It uses [WinterCartesian](../Lean/WinterCartesian.lean) to realize any normalized evaluation taking binary values on every binary affine coordinate. Its averaging argument formalizes strict improvement.
+
+[WinterSunGap](../Lean/WinterSunGap.lean) proves **Winter.Sun.separation** for the concrete 12-dimensional example. Its coordinates are the binary barycentric lifts \((z_i,h+a_i-z_i)_i\). This affine change is invertible, since the sum of the twelve new coordinates is \(1+5h\), and each pair sums to \(h+a_i\). [WinterSunHull](../Lean/WinterSunHull.lean) takes the actual hull of the twelve unit vectors and fourteen columns, identifies all the vertices and verifies the specified facet. [WinterSunSlack](../Lean/WinterSunSlack.lean) and [WinterSunTwoLevel](../Lean/WinterSunTwoLevel.lean) prove two-levelness by finding a binary supporting row for each facet. [WinterSunColumns](../Lean/WinterSunColumns.lean) proves diameter eight and radius \(9/2\) exactly. A radius certificate uses the four stable sets consisting of all three leaves or one core vertex and its mate, each with probability \(1/4\). A center realizing the upper bound puts zero on core coordinates, \(1/4\) on leaf coordinates and complementary values on their paired coordinates.
+
+The explicit fraction \(1/|H|\), the general graph construction and the asymptotic examples remain paper results. The issue of priority for the extremal implication and graph realization is separate.
