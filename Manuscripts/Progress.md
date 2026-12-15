@@ -70,3 +70,9 @@
 * [高代价分类](HighCost.md)给出纸面定理。若二层多面体不取等而所有非空真面均取等，并有一个刻面的延拓代价为整数 $k\ge3$，则整个多面体是至少两个 Hanner 面在各自 $k+1$ 顶点特殊单形的重心处的自由和。逆命题也成立，且此时所有刻面的两种代价均为 $k$。[共脊刻面的交叠引理](../Lean/WinterRidgeOverlap.lean)已经形式化，完整分类尚需形式化。
 * [指定失效单形刻面的分类](SimplexObstructions.md)同时处理 $k=2$ 和更高代价。精确枚举找出原候选中 $K_{2,3}$ 的反例，现已修正，并纳入部分半整松弛可经整体缩放为二值松弛的非二部图。[测试](../Checks/Simplex/README.md)包含 4 到 7 个顶点的全部无标号图、8 顶点以内的带二部划分图和若干三元集族。
 * [保常数的锐界](UnitalStar.md)把非保常数线性截面的最优范数和 Minkowski 不对称度联系起来，给出有容差时的最坏情形。[秩分离](NumericalSeparation.md)中两种五观测量模型的普通指数均由秩二算子取到，秩一指数严格较大。
+
+## 200 模块复核及后续进展
+
+[200 模块复核](../Checks/d304913/README.md)增编八个模块，零警告，739 份公理报告。[高代价分类](HighCost.md)第 4 节已改用避开固定顶点的刻面链，绕开了对底层 Hanner 结构的依赖。[WinterBottomCut](../Lean/WinterBottomCut.lean)证明顶层任一非平凡、满足脊条件的划分会诱导底层的联分解。[特殊单形](../Lean/WinterSpecialSimplex.lean)给出共同松弛中心的构造、唯一性与仿射无关性。[WinterFirstCenter](../Lean/WinterFirstCenter.lean)确定这种中心存在时失效刻面的精确延拓代价。
+
+[数值半径下界](NumericalEnvelope.md)在指定同时观测条件下给出 $25000/53021$ 的普适下界。观测可以有无穷多个，需满足正文中的闭包和算子范数条件。锐常数仍未确定。

@@ -25,6 +25,12 @@ $$
 $$
 using five observations. The five-observation integral model has index exactly $\alpha$.
 
+The recursive [envelope estimate](NumericalEnvelope.md) strengthens the lower bound under the same three hypotheses. Combining the two improvements, the infimum over these systems lies in
+$$
+     \left[\frac{25000}{53021},\,\frac{700000}{1475007}\right].
+$$
+[NumericalGrid](../Lean/NumericalGrid.lean) proves the lower estimate, using a certificate of twenty rational quadratic inequalities. Section 2 retains the shorter argument giving $9/20$.
+
 **Theorem 2.** There is a compact metrizable convex set $K$ such that every nonempty finite set of extreme points spans an exposed simplex face, these are all the nonempty finite-dimensional faces, and every affine effect on any of them extends to a continuous affine effect on $K$. Yet $9/20\le n(A(K))\le10/21$. Here $A(K)$ carries the supremum norm. The topology of the extreme boundary, the poset of finite-dimensional faces, their affine types and the extension property can all be kept fixed while the numerical index varies through $[10/21,1]$. The stronger result in Section 7 realizes every value in $[\alpha,1]$ with these properties and with affine retractions onto every nonempty finite-dimensional face.
 
 ## 2. The coordinate estimate
