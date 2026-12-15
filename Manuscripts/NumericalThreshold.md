@@ -19,9 +19,13 @@ Assume $X\ne0$. Let $R:X\to Z$ be bounded and $q_i$ continuous scalar functional
 $$
                    [9/20,\ 10/21].
 $$
-Three constraints suffice for the upper bound. A norm-one operator of rank two whose cube vanishes witnesses the upper estimate. In particular the minimum $1/2$ in the scalar atomless example of [the first note](NumericalIndex.md) does not extend to this class. Section 6 lowers the upper bound to $28/59$ using five observations.
+Three constraints suffice for the upper bound. A norm-one operator of rank two whose cube vanishes witnesses the upper estimate. In particular the minimum $1/2$ in the scalar atomless example of [the first note](NumericalIndex.md) does not extend to this class. Section 6 lowers the upper bound to
+$$
+           \alpha=\frac{700000}{1475007}=\left(\frac{59}{28}+\frac{1}{100000}\right)^{-1}
+$$
+using five observations. The five-observation integral model has index exactly $\alpha$.
 
-**Theorem 2.** There is a compact metrizable convex set $K$ such that every nonempty finite set of extreme points spans an exposed simplex face, these are all the nonempty finite-dimensional faces, and every affine effect on any of them extends to a continuous affine effect on $K$. Yet $9/20\le n(A(K))\le10/21$. Here $A(K)$ carries the supremum norm. The topology of the extreme boundary, the poset of finite-dimensional faces, their affine types and the extension property can all be kept fixed while the numerical index varies through $[10/21,1]$. The stronger result in Section 7 realizes every value in $[28/59,1]$ with these properties.
+**Theorem 2.** There is a compact metrizable convex set $K$ such that every nonempty finite set of extreme points spans an exposed simplex face, these are all the nonempty finite-dimensional faces, and every affine effect on any of them extends to a continuous affine effect on $K$. Yet $9/20\le n(A(K))\le10/21$. Here $A(K)$ carries the supremum norm. The topology of the extreme boundary, the poset of finite-dimensional faces, their affine types and the extension property can all be kept fixed while the numerical index varies through $[10/21,1]$. The stronger result in Section 7 realizes every value in $[\alpha,1]$ with these properties and with affine retractions onto every nonempty finite-dimensional face.
 
 ## 2. The coordinate estimate
 
@@ -164,18 +168,36 @@ The relation of numerical index to rich subspaces of continuous functions, lushn
 
 ## 6. Five constraints
 
-The [five-coordinate version](../Lean/NumericalFive.lean) sharpens the upper endpoint to $28/59$. Take the same construction with $\ell_\infty^5$, $r=28/59$, $A=59/28$ and two pairs of rows with $(B,C)=(58/33,29/40),(15/11,14/15)$. The second scalar coordinate maps to the cube in direction $(0,-1,1,-1,1)$, multiplied by $r$. The verified tolerance is $1/50000$. The numerical radius of the displayed sequence operator equals $r$ since taking the constant input $(1,0,0)$ also forces this lower bound by the base estimate. Equality of the **space index** with $r$ is open here.
+The [five-coordinate version](../Lean/NumericalFive.lean) sharpens the upper endpoint to $28/59$. Take the same construction with $\ell_\infty^5$, $r=28/59$, $A=59/28$ and two pairs of rows with $(B,C)=(58/33,29/40),(15/11,14/15)$. The second scalar coordinate maps to the cube in direction $\xi=(0,-1,1,-1,1)$, multiplied by $r$. The verified tolerance is $\eta=1/50000$. The numerical radius of the displayed sequence operator equals $r$ since taking the constant input $(1,0,0)$ also forces this lower bound by the base estimate. In fact the sequence space has index exactly $r$. For every operator $T$ its base output norm is bounded by $v(T)$ and all row norms on $Y$ are at most $A$, giving $\|T\|\le A v(T)$.
 
 In Section 4 one can therefore use $|J|=20$, five isolated points and $\delta=1/100000$. All five functionals have value one on the order unit. The constant vector construction still realizes the enlarged cube, and on output constant functions all perturbations again cancel. [NumericalMeanFive](../Lean/NumericalMeanFive.lean) verifies completeness, constants, interpolation and the index bounds for the resulting integral model.
+
+**Exact index of the integral model at $s=1$.** Every row on $Y\oplus_\infty Y$ has norm at most $A+\delta$. Indeed on the first copy its norm is the largest of the two absolute scalar coefficients and $1+\delta$, and on the second it has norm $\delta$. Again the base estimate gives $n(X_1)\ge\alpha$. To attain this lower bound, let $(a,b,w)$ be the first mean vector, and let $e_0$ denote the first cube unit vector. Use the following two output vectors, constant in the interval variable,
+$$
+       (0,\alpha a,\alpha b\xi),\qquad
+       (0,0,\alpha b\xi-\alpha a e_0).
+$$
+Their maximum norm is at most $\alpha$ on the graph ball. The new isolated output at $0$ is exactly $a$, while the others equal the former outputs multiplied by $\alpha A<1$. Thus the operator has norm one, as seen by taking both inputs equal to $(1,0,0)$. Its cube vanishes.
+
+At active nonzero rows the robust bound gives $\alpha A r=\alpha$. If the zeroth row is active, the tolerance bounds for the unperturbed rows give, with $x=|a|$, $y=|b|$,
+$$
+ x\le (A-1)y+\eta,\qquad (1+C_1)x+(1+B_1)y\le 2+\eta.
+$$
+Eliminating $y$ yields
+$$
+ x\le \frac{(A-1)(2+\eta)+(1+B_1)\eta}{(A-1)(1+C_1)+(1+B_1)}
+       <\alpha.
+$$
+The active-coordinate argument now gives numerical radius at most $\alpha$. These two exact index computations are verified in [NumericalExactFive](../Lean/NumericalExactFive.lean). The perturbation of the second output vector accounts for the difference between the indices of the integral and sequence models.
 
 
 ## 7. A direct path to the entire interval
 
-In the five-coordinate model replace the fixed $\delta$ in the graph equation by $s\delta$, retaining the factor $s$ on the original perturbation. At $s=0$ the extra constraints are redundant and the base estimate gives numerical index one. At every positive $s$ the strict margin on the intervals survives, and at $s=1$ the upper estimate is unchanged. By continuity the path realizes $[28/59,1)$ at positive parameters. Use the whole $C(\Omega)$ for the endpoint one. This avoids switching to the scalar example in the last step. [NumericalMeanPath](../Lean/NumericalMeanPath.lean) and [NumericalBoundary](../Lean/NumericalBoundary.lean) prove the assertion for closed unital subspaces of the same real continuous-function space with strict finite interpolation. The fixed-perturbation path is retained for the [common extension profile](ThresholdFaces.md).
+In the five-coordinate model replace the fixed $\delta$ in the graph equation by $s\delta$, retaining the factor $s$ on the original perturbation. At $s=0$ the extra constraints are redundant and the base estimate gives numerical index one. At every positive $s$ the strict margin on the intervals survives. At $s=1$ the new and old equations coincide, so Section 6 gives the exact index $\alpha$. By continuity the path realizes $[\alpha,1)$ at positive parameters. Use the whole $C(\Omega)$ for the endpoint one. The argument uses the continuous path of [NumericalMeanPath](../Lean/NumericalMeanPath.lean) and the common boundary of [NumericalBoundary](../Lean/NumericalBoundary.lean).
 
-**Realization theorem.** Let $\Omega$ be the disjoint union of forty closed unit intervals and five isolated points. For every $r\in[28/59,1]$ there is a compact metrizable convex set $K_r$ with $n(A(K_r))=r$. Its extreme boundary is homeomorphic to $\Omega$ and affinely independent. The map sending a finite subset of $\Omega$ to the convex hull of its evaluations is an order isomorphism onto the finite-dimensional faces, including the empty face. Every nonempty such face is an exposed simplex and a continuous affine retract. In particular every affine effect on it extends to a continuous affine effect on $K_r$.
+**Realization theorem.** Let $\Omega$ be the disjoint union of forty closed unit intervals and five isolated points. For every $r\in[\alpha,1]$ there is a compact metrizable convex set $K_r$ with $n(A(K_r))=r$. Its extreme boundary is homeomorphic to $\Omega$ and affinely independent. The map sending a finite subset of $\Omega$ to the convex hull of its evaluations is an order isomorphism onto the finite-dimensional faces, including the empty face. Every nonempty such face is an exposed simplex and a continuous affine retract. In particular every affine effect on it extends to a continuous affine effect on $K_r$.
 
-Apply the state-space construction of Section 4 to these closed unital subspaces. The identification of $A(K_r)$ and the finite-face classification are formalized in [NumericalRealization](../Lean/NumericalRealization.lean). The construction is existential in the parameter realizing the requested index. No equality $n(X_1)=28/59$ or classification of all possible numerical indices is asserted.
+Apply the state-space construction of Section 4 to these closed unital subspaces. The identification of $A(K_r)$ and the finite-face classification are formalized in [NumericalRealization](../Lean/NumericalRealization.lean). The construction is existential in the parameter realizing the requested index. The lower endpoint is exact for the example at $s=1$. Whether smaller values occur in the general class remains open here.
 
 **Simultaneous positive interpolation.** Here is a direct proof of the stronger retraction assertion. Fix a nonempty finite set $S\subset\Omega$ and a map $\rho:\Omega\to S$ fixing $S$ pointwise. No continuity of $\rho$ is needed. For each $a\in S$, let $v_{a,i}$ be one if $\rho(i)=a$ and zero otherwise, where $i$ runs through the isolated points. Write $d=s\delta>0$ and put $b=1/|S|$. Prescribe the following means for the function indexed by $a$ on all sign copies belonging to $i$,
 $$
@@ -190,5 +212,11 @@ $$
 $$
 These functions are nonnegative, sum to one, have the exact means and retain the prescribed values. Together with the isolated values they give a partition of unity $(f_a)_{a\in S}$ in the graph. For a state $p$ the formula $\sum_{a\in S}p(f_a)\delta_a$ defines a continuous affine retraction onto the desired simplex. For the full space at the endpoint one, use the partition from any positive graph parameter. For the fixed-perturbation path of Section 6 use $d=\delta$ for all $s$.
 
-[NumericalPartitions](../Lean/NumericalPartitions.lean) proves the partition argument for compact Hausdorff spaces with an outer regular probability measure having null singletons. The complete theorem is `Winter.Numerical.Five.realization_with_retractions` in [NumericalFiniteRetracts](../Lean/NumericalFiniteRetracts.lean). For the fixed-perturbation family, [NumericalProfile](../Lean/NumericalProfile.lean) additionally verifies the common extension costs of [ThresholdFaces](ThresholdFaces.md) for the full spaces of affine functions on the specified closed faces.
+[NumericalPartitions](../Lean/NumericalPartitions.lean) proves the partition argument for compact Hausdorff spaces with an outer regular probability measure having null singletons. [NumericalFiniteRetracts](../Lean/NumericalFiniteRetracts.lean) applies it to both paths. The complete theorem is `Winter.Numerical.Five.exact_realization_with_retractions` in [NumericalSharpProfile](../Lean/NumericalSharpProfile.lean).
+
+**Keeping infinite-dimensional extension costs fixed.** Retain the perturbation $\delta$ at every parameter, including zero. The initial index is now $50000/50001$ by [NumericalEndpoint](../Lean/NumericalEndpoint.lean), and the final index is again $\alpha$. The same intermediate value argument realizes every $r\in[\alpha,50000/50001]$. Throughout this interval the common profile in [ThresholdFaces](ThresholdFaces.md) holds. For the closed convex hull $F_p$ of the evaluations on the initial intervals of length $0<p<1$ and all isolated points, both individual and linear extension from $A(F_p)$ to $A(K_r)$ are possible with bound $k$ exactly when
+$$
+            1\le k,\qquad 50000/50001+p<(1-p)k .
+$$
+These strictly nested exposed faces are infinite-dimensional Bauer simplices. [NumericalProfile](../Lean/NumericalProfile.lean) proves the norm criterion on the full affine spaces. [NumericalBauer](../Lean/NumericalBauer.lean) and [NumericalBauerProfile](../Lean/NumericalBauerProfile.lean) provide affine homeomorphisms from the respective spaces of probability measures, and verify strict nesting and unbounded extension costs. The combined result is `Winter.Numerical.Five.Threshold.exact_realized_profile` in [NumericalSharpProfile](../Lean/NumericalSharpProfile.lean).
 

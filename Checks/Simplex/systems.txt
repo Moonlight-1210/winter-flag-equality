@@ -1,0 +1,9 @@
+graph 4 {'sharp': 1, 'minimal': 3}
+graph 5 {'sharp': 1, 'minimal': 2, 'lower': 3}
+graph 6 {'sharp': 1, 'minimal': 8, 'lower': 17}
+graph 7 {'sharp': 1, 'minimal': 9, 'lower': 44}
+graph 8 {'sharp': 1, 'minimal': 24, 'lower': 261}
+triple 6 {'stars': 1}
+triple 7 {'stars': 6, 'fractional': 8}
+triple 8 {'stars': 24, 'fractional': 80}
+triple 9 {'stars': 61, 'fractional': 72}

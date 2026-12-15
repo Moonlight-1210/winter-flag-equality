@@ -21,7 +21,7 @@ Consequently
                     \frac9{20}\le n(X)\le\frac{28}{59}
                           =0.47457627\ldots .
 \]
-The lower bound is the general [simultaneous-constraint estimate](../Lean/NumericalImproved.lean). The upper bound improves the analogous three-observation example with $10/21$. The exact index of the present space is undetermined.
+The lower bound is the general [simultaneous-constraint estimate](../Lean/NumericalImproved.lean). The upper bound improves the analogous three-observation example with $10/21$. The subsequent calculation in [NumericalSeparation](NumericalSeparation.md) gives the exact equality $n(X)=28/59$ and the strict rank-one separation. It also improves the mean example to $n(X_{\rm av})=700000/1475007$.
 
 ## 2. The finite-dimensional calculation
 
@@ -96,10 +96,10 @@ For a version admitting strict interpolation use two vector means $y_L,y_R$ of n
 \]
 The perturbation has size at most $1/50000$. The constant order unit with $a=b=0$ and every $w_i=1$ preserves all five equations. The original cube of admissible observations is strictly inside the image of the two mean balls. Indeed one can use $a=b=0$ and opposite cube vectors in the two means, giving a cube enlarged by the factor $1+1/50000$. Use the output constant $Uy_L$ on both components. The perturbation vanishes there, so the robust estimate of Section 2 gives the same radius bound. A constant input $e_a$ still yields norm one.
 
-The mean conditions can be imposed on scalar continuous functions only at the level of their integrals. Embed $Y$ in $\ell_\infty^{20}$ by the twenty functionals $\pm a\pm b+w_j$. Requiring the vector of averages to belong to this subspace leaves point values freely interpolable. The surrounding affine argument then gives the same upper bound in a system with simplex finite-dimensional faces. This further application depends on the paper proof of the interpolation step.
+The mean conditions can be imposed on scalar continuous functions only at the level of their integrals. Embed $Y$ in $\ell_\infty^{20}$ by the twenty functionals $\pm a\pm b+w_j$. Requiring the vector of averages to belong to this subspace leaves point values freely interpolable. The surrounding affine argument then gives the same upper bound in a system with simplex finite-dimensional faces. The interpolation and affine realization are proved in [NumericalMeanFive](../Lean/NumericalMeanFive.lean) and [NumericalRealization](../Lean/NumericalRealization.lean).
 
 ## 5. Related work and verification
 
 The convergent-sequence construction has antecedents. In [Boyko, Kadets, Martín and Werner, Examples 3.1 and 3.3](https://page.mi.fu-berlin.de/werner99/preprints/miguelvovakostya.pdf#page=6), restrictions on limits yield spaces with numerical index one whose dual has smaller index. Here scalar observations at the limit enter the norm, and the small numerical radius occurs on the original space. The five-coordinate inequality and the particular constants above were not identified in the search. This does not establish priority or optimality.
 
-The theorem named **Five.five_constraints** in [NumericalFive.lean](../Lean/NumericalFive.lean) supplies the Banach space and index interval. **Five.nilpotent_witness** gives the exact radius and vanishing third power. **Five.robust_active** verifies the error allowance. The parametric table, the rank statement and the mean construction are paper arguments.
+The theorem named **Five.five_constraints** in [NumericalFive.lean](../Lean/NumericalFive.lean) supplies the Banach space and index interval. **Five.nilpotent_witness** gives the exact radius and vanishing third power. **Five.robust_active** verifies the error allowance. The parametric table is a paper argument. [NumericalRankTwo](../Lean/NumericalRankTwo.lean) supplies the exact rank for the two minimizing operators.

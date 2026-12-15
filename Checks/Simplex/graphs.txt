@@ -1,0 +1,4 @@
+4 11 {'nonbip minimal': 3, 'bip minimal': 3}
+5 34 {'not two-level': 12, 'lower': 4, 'bip minimal': 2, 'nonbip minimal': 4}
+6 156 {'bip minimal': 7, 'not two-level': 91, 'nonbip minimal': 7, 'lower': 16}
+7 1044 {'not two-level': 817, 'nonbip minimal': 10, 'lower': 52, 'bip minimal': 8}

@@ -84,3 +84,9 @@ Banach 空间分支须区分三个已有结论和新问题。
 * [极小失效刻面](FirstLinear.md)中 Hahn–Banach 保范延拓和正负分解是经典步骤。独立问题在于如何从双点证书得到对整个对层的控制、逐个延拓与线性右逆的相同整数代价和双层的联分解。[单形刻面亏损](SimplexLoss.md)使用经典均匀和的分布公式。两个离散亏损值及其几何实现仍待专门查新。
 
 这些检索只覆盖当时工具可以返回的资料，不能排除异名成果、未公开稿件、索引延迟或并行发现。
+
+## 8. 专门检查特殊单形与指定刻面
+
+* [Fiorini、Fisikopoulos、Macchia，Two-Level Polytopes with a Prescribed Facet](https://vissarion.github.io/publications/2L-prescribed-facet-ISCO.pdf#page=3)对给定刻面的二层延拓发展了系统方法，并研究由与线段作积和取双棱锥逐次构建的 Hanner 刻面。指定刻面与二值坐标框架本身属于已有理论。本次关心的是所有非空真面均取等且延拓代价大于二时的整体分解。
+* 特殊单形是 Athanasiadis 提出的经典概念，定义及应用见 [de Wolff](https://arxiv.org/pdf/1009.6158#page=1) 和 [Ohsugi 命题 3.1](https://arxiv.org/pdf/1302.2899#page=9)。压缩格多面体的 Gorenstein 判据已有文献。本项目[高代价分类稿](HighCost.md)将共同松弛值与特殊单形联系起来，以配对两个层面的分解。这一具体分类仍须查新。
+* [单形刻面分类](SimplexObstructions.md)的图松弛半整数性、均匀集族的团结构及图枚举均不作为新工具主张。[枚举脚本](../Checks/Simplex/README.md)用于内部交叉验证，没有代替数学证明。

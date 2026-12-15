@@ -29,7 +29,7 @@ There is a family $(K_s)_{0\le s\le1}$ of compact metrizable convex sets with a 
 \]
   A contractive linear right inverse exists exactly for $p<\theta$. For every $p\ge\theta$ one sign-valued boundary datum has no extension attaining its infimum in (1).
 * For $p<\theta/m$, the face $F_{s,p}$ is an affine retract for every $s$. At $s=0$ this is the exact threshold, including failure at equality.
-* The numerical index of $A(K_0)$ is $\kappa$, and that of $A(K_1)$ lies in $[9/20,28/59]$. All indices in $[28/59,\kappa]$ occur as $s$ varies.
+* The numerical index of $A(K_0)$ is $\kappa$, and that of $A(K_1)$ is $(59/28+\delta)^{-1}$. All indices in $[(59/28+\delta)^{-1},\kappa]$ occur as $s$ varies.
 
 Thus the whole profile (1), including attainability, can stay fixed as the numerical index varies. In each example the extension costs on infinite-dimensional exposed simplex faces are unbounded. Also the ratio of the threshold for contractive linear extension to the threshold for affine retraction can be arbitrarily large.
 
@@ -50,7 +50,7 @@ The function space $X_s\subset C(\Omega)$ consists of these functions with isola
 \]
 It is closed and contains constants. Let $K_s$ be its state space, with the weak-star topology. It is compact metrizable. The canonical map $X_s\to A(K_s)$ is onto and isometric by the argument in [NumericalThreshold.md, Section 4](NumericalThreshold.md). In particular the norm on $A(K_s)$ is exactly the supremum over $\Omega$. We identify boundary points with their evaluations.
 
-The following proofs also apply to the three-observation version in that note, using its own coefficients and $\delta$. Only the numerical bound $28/59$ uses the five-observation version.
+The following proofs also apply to the three-observation version in that note, using its own coefficients and $\delta$. The numerical constants and the rank-one comparison in Section 6 below concern the five-observation version.
 
 ## 3. The exposed faces
 
@@ -154,7 +154,7 @@ This forces $p<\theta/m$. It includes the exclusion of equality and proves sharp
 
 ## 6. Numerical indices
 
-The arguments of [NumericalThreshold.md](NumericalThreshold.md) apply with the extra scalar coordinates unused in (2). On the enlarged space the $k$ coordinates are read through their integrals and the output uses only the first two. Dropping the unused coordinates is contractive, and the five-observation estimate applies to the remaining data with error at most $2\delta\le1/50000$. The base estimate uses a bump of integral zero on one interval copy and is unaffected by the number of other copies. The same cube and norm estimates give the lower bound $9/20$ and the upper bound $28/59$ at $s=1$.
+The arguments of [NumericalThreshold.md](NumericalThreshold.md) apply with the extra scalar coordinates unused in (2). On the enlarged space the $k$ coordinates are read through their integrals and the output uses only the first two. Dropping the unused coordinates is contractive, and the five-observation estimate applies to the remaining data with error at most $2\delta\le1/50000$. The base estimate uses a bump of integral zero on one interval copy and is unaffected by the number of other copies. The same cube and norm estimates give the lower bound $9/20$ and the upper bound $28/59$ at $s=1$. The sharper computation in [NumericalSeparation, Section 2](NumericalSeparation.md) gives the exact value $(59/28+\delta)^{-1}$. For smaller $\delta$ take the same corrected output with the corresponding value of the reciprocal. Its zeroth output stays equal to $a$, and the required active bound on $|a|$ only increases. In higher dimension the additional scalar coordinates enter only the input norm, so all estimates persist. This also gives a strict rank-one separation at $s=1$.
 
 Here the index at $s=0$ can be computed exactly. For any operator $T$ on $X_0$, the base estimate controls the norm of every interval output by $v(T)$. Formula (2) controls each isolated output by $(1+2\delta)v(T)$, so $n(X_0)\ge\kappa$.
 
@@ -184,4 +184,7 @@ The theorem **Five.strict_cost** excludes equality even with a separate extensio
 The more general result in [NumericalBudget](NumericalBudget.md) gives a full initial interval on which the numerical and rank-one indices can be calculated explicitly. [NumericalCompression](NumericalCompression.md) reduces both indices on the entire path to finite-dimensional tests.
 
 
-[NumericalProfile](../Lean/NumericalProfile.lean) proves the common profile on the full continuous affine function spaces via **Five.Threshold.realized_profile**, for every real cost bound. The theorem **Five.Threshold.separates_on_affine** gives the separation for an exposed face itself. [NumericalFiniteRetracts](../Lean/NumericalFiniteRetracts.lean) verifies that every nonempty finite-dimensional face in these examples admits a continuous affine retraction. The explicit homeomorphism with the space of probability measures in Section 3 is a paper argument.
+[NumericalProfile](../Lean/NumericalProfile.lean) proves the common profile on the full continuous affine function spaces via **Five.Threshold.realized_profile**, for every real cost bound. The theorem **Five.Threshold.separates_on_affine** gives the separation for an exposed face itself. [NumericalFiniteRetracts](../Lean/NumericalFiniteRetracts.lean) verifies that every nonempty finite-dimensional face in these examples admits a continuous affine retraction. The theorem **Five.Threshold.exact_realized_profile** in [NumericalSharpProfile](../Lean/NumericalSharpProfile.lean) gives the strengthened interval $[700000/1475007,50000/50001]$, including the probability-simplex representation, infinite dimension at positive lengths, strict nesting and unbounded extension costs in [NumericalBauerProfile](../Lean/NumericalBauerProfile.lean).
+
+
+The endpoint improvement and the rank-two minimum for $k=2$, $\delta=10^{-5}$ are formalized in [NumericalExactFive](../Lean/NumericalExactFive.lean) and [NumericalRankTwo](../Lean/NumericalRankTwo.lean).
