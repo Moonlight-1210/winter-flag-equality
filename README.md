@@ -8,6 +8,10 @@ $$
 $$
 characterize the nonempty faces of Hanner polytopes up to affine equivalence?
 
+## Research manuscript
+
+[**Equality in Winter's flag inequality and affine extension on polytopes**](JLMS/WinterEquality.pdf) is a 21-page working draft with a complete geometric argument, a worked example and a table linking the main results to Lean. See the [single-file LaTeX source](JLMS/WinterEquality.tex) and [reading guide](JLMS/README.md). The formal statements in the article are pinned to the clean [257-module check](Checks/cd16445/README.md).
+
 ## Reading order
 
 * [Clean build of 257 modules](Checks/cd16445/README.md) and [incremental verification of 280 modules](Checks/982fdc0/README.md) include source hashes and explicit axiom reports. The three marked-simplex modules were developed with Antigravity CLI using Gemini 4 Neon XHigh.
@@ -15,7 +19,7 @@ characterize the nonempty faces of Hanner polytopes up to affine equivalence?
 * [Absorbing angles](Manuscripts/Steiner.md) gives a five-dimensional CL-space with all normalized absorbing distances in $[1,2]$. [Special links](Manuscripts/SpecialLinks.md) recovers marked Hanner summands by common neighbors.
 * [Two scalar observations](Manuscripts/NumericalPair.md) bounds the optimal universal constant to within $2.5\cdot10^{-16}$. [Joint variation](Manuscripts/NumericalFamilyPath.md) treats the numerical index and rank-one index together.
 
-* [The equality classification](Lean/WinterClassification.lean) answers Conjecture 3(ii). Start with the [definition audit](Manuscripts/DefAudit.md) and [revised proof](Manuscripts/WinterRevision.md). The [priority audit](Manuscripts/PriorityAudit.md) separates related proofs and the claims under investigation.
+* [The equality classification](Lean/WinterClassification.lean) answers Conjecture 3(ii). Start with the [definition audit](Manuscripts/DefAudit.md) and [earlier proof outline](Manuscripts/WinterRevision.md). The [priority audit](Manuscripts/PriorityAudit.md) separates related proofs and the claims under investigation.
 * [High extension cost](Manuscripts/HighCost.md) classifies minimal obstructions with a failed facet of cost at least three. The [Lean equivalence](Lean/WinterHighClassification.lean) uses the [one-facet free sum test](Manuscripts/RidgeCriterion.md). [Failed simplex facets](Manuscripts/SimplexObstructions.md) has a [formal classification for cost at least three](Lean/NeonSimplexHighK.lean) and a paper argument for cost two, with [finite tests](Checks/Simplex/README.md).
 * [Two numerical indices](Lean/NumericalFamilyPath.lean) vary over a set with nonempty interior while the extension and retraction profile on a prescribed nested family of faces stays fixed. [Two observations](Manuscripts/NumericalEnvelope.md) give a smaller upper bound on the optimal universal constant under simultaneous observation hypotheses.
 * [Preserving constants](Manuscripts/UnitalStar.md) gives a sharp bound using Minkowski asymmetry. [Rank separation](Manuscripts/NumericalSeparation.md) exhibits numerical indices attained by rank two but not rank one.

@@ -114,3 +114,12 @@ Banach 空间分支须区分三个已有结论和新问题。
 ## Absorbing angles and three-ball intersections
 
 [Martini, Swanepoel and de Wet, Proposition 2](https://arxiv.org/pdf/1108.5046#page=4) includes an implication from CL to Steiner antipodality. The [six-coordinate example](Steiner.md) tests it directly with unit vectors. This observation concerns the linked version. No claim about every published version or the absence of a correction is intended. [Lima, Theorems 5.1 and 5.4](https://doi.org/10.1007/BF02384471) treats the classical separation and CL obstructions. In particular an identity of the form $\sum_{i=1}^p y_i+x_1=x_2+\sum_{i=1}^p z_i$ for unit vertices with $p\ge2$ gives distance at most $2/p$ between the two means. When their minimal faces are disjoint, this suffices to violate the strict gap. We do not claim that CL argument as new. The general vertex intersection formula and the explicit absorbing family require separate priority checks.
+
+## 主稿定稿前的增量复查，2026 年 12 月 15 日晚
+
+本轮针对 [Winter 原文第 2 页](https://arxiv.org/pdf/2610.09990#page=2) 提到的两个等号问题，组合检索了原编号、作者名、旗数、Makai 体积、Hanner 面、二层多面体与仿射函数延拓。复查所见结果没有给出可核实的、针对一般多面体的同一完整分类。这是检索结果的边界。不同术语、未被索引的材料和最新的未公开证明仍可能改变判断。白天的 352 条分类排查见第 9 节，晚间没有把同一批标题重新计为新检索。
+
+* [Faifman、Vernicos 与 Walsh 的猜想 10.1](https://doi.org/10.2140/gt.2025.29.3773)提出中心对称上界。Winter 给出上界与一般版本。主稿定理 1.1 和推论 1.2 的目标是刻画等号。
+* [Lian 与 Xue 的引理 2.1](https://arxiv.org/pdf/2610.34396#page=2)覆盖整个函数体的体积和积分法。主稿引理 2.1 已明确致谢。命题 2.2 逐刻面计算限制像，并借助端点唯一性、雅可比与棱锥体积求和。Winter 也按最优顶点分区。优先权比较应落到这几步的组合。
+* [Asimow 的延拓工作](https://msp.org/pjm/1970/35-1/pjm-v35-n1-p03-s.pdf)与 [Hanner 的交性质](https://doi.org/10.7146/math.scand.a-10456)属于既有背景。主稿第 5 节给出极体中两个平行四边形的直接归纳。对任意面逐级保持值域的条件、该构造及第 8、9 节的局部障碍仍需分别查新。
+* 18 时 43 分左右复核仓库最新提交。相对下午一轮，[Polyhedral](https://github.com/ooovi/Polyhedral/commit/91cd36092cb28abe719c30bfe74435950711e47c) 的最新提交说明为更新 mathlib，[Atlas Lean](https://github.com/facebookresearch/atlas-lean/commit/40cb3bbabcde055d74401926ce28e9521ea2a79a) 为文档重建。Winter 主页、OpenAI math、DeepMind 两库、Toolbloxindex 及 KitaKen1 的头提交未变化。这里只比较提交标识与摘要，没有据此推断整库不存在相关工作。PEIWEIWU-AYS 名下的 Hanner 截面仓库仍返回 404。

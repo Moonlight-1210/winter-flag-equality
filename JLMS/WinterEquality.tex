@@ -1,0 +1,1574 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,textwidth=145mm,textheight=222mm,centering,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,microtype,xcolor}
+\usepackage{tikz}
+\definecolor{ink}{RGB}{22,61,92}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdfauthor={},pdftitle={Equality in Winter's flag inequality and affine extension on polytopes}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\aff}{aff}
+\DeclareMathOperator{\lin}{span}
+\DeclareMathOperator{\osc}{osc}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\E}{\mathcal E}
+\newcommand{\A}{\mathcal A}
+\newcommand{\V}{\mathcal V}
+\newcommand{\res}{\rho}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\free}{\oplus_1}
+
+\newcommand{\DOI}[1]{\href{https://doi.org/#1}{\texttt{#1}}}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\leanrepo}{https://github.com/Moonlight-1210/winter-flag-equality/tree/cd16445000019e49a53b9ba05654f9c98b67c2fc}
+\newcommand{\leanfile}[1]{\href{https://github.com/Moonlight-1210/winter-flag-equality/blob/cd16445000019e49a53b9ba05654f9c98b67c2fc/Lean/#1.lean}{\texttt{#1}}}
+\title[Equality in Winter's flag inequality]{\Large Equality in Winter's flag inequality\\[3pt] and affine extension on polytopes}
+% Author metadata is reserved for the human authors of the submission.
+\setlength{\emergencystretch}{1.4em}
+\setcounter{tocdepth}{1}
+\begin{document}
+\begin{abstract}
+For a real $d$-polytope $P$, Winter bounded the product of the volume of
+$P$ and the volume of the polar of $P-P$ by the number of maximal flags
+divided by $(d!)^2$. We prove that equality holds precisely for
+affine copies of nonempty faces of Hanner polytopes. Among centrally
+symmetric polytopes this singles out the Hanner polytopes themselves,
+settling both of Winter's conjectures. The link between the volume product and
+this recursive class is a range-preserving extension property for affine
+functions on faces. We express the deficit as a sum of volumes lost
+under restriction to facets. We then classify the polytopes on which
+all these restrictions are onto. For two-level polytopes we give a
+finite incidence test involving a face, one of its facets and two facets
+of the original polytope. Failure of the test forces a deficit of at
+least $d!/3^d$ in the flag count.
+\end{abstract}
+\maketitle
+\markboth{Affine extension on polytopes}{Equality in Winter's flag inequality}
+\par\noindent\centerline{\small\itshape Research draft for review \enspace$\cdot$\enspace 15 December 2026}
+
+\section{Introduction}\label{s:intro}
+
+Choose a vertex of a polytope $P$, then an incident edge, then a
+two-dimensional face containing that edge, and continue up to $P$.
+The resulting maximal chain is a \emph{flag}. The number $\Phi(P)$
+of flags depends only on the face lattice.
+The volume product
+\[
+       |P|\, |(P-P)^\circ|
+\]
+can change when the vertices move while all incidences stay fixed.
+Here $|P|$ denotes volume in dimension $d=\dim P$, the set $P-P$ is
+the full difference body,
+and the polar is taken in the dual of the direction space of $\aff P$.
+We use dual volume elements in these two spaces. The product is therefore
+an affine invariant.
+
+Winter \cite[Theorem~1]{Winter} proved that
+\begin{equation}\label{e:winter}
+           W(P):=(d!)^2 |P|\, |(P-P)^\circ| \ \le\ \Phi(P).
+\end{equation}
+He asked which realizations attain equality. Even in the plane this
+question sees more than incidences. Every quadrilateral has eight flags,
+but we shall see that only parallelograms attain the bound.
+
+To see how a realization enters the problem, prescribe the values zero
+and one at the ends of an edge. Can an affine function take these
+values and stay in $[0,1]$ on the polygon? More generally, given a
+nonempty face $F$ of $P$, write $\A(F)$ for the real affine functions
+on $\aff F$ and set
+\[
+       \E(F)=\{f\in\A(F):0\le f\le 1\text{ on } F\}.
+\]
+We call these functions \emph{effects}. Write $\res_F$ for restriction
+from the current ambient polytope to $F$. The question is whether
+$\res_F\E(P)=\E(F)$. By translation and rescaling of the range, this is
+equivalent to extending every affine function on $F$ with exactly its
+original minimum and maximum.
+
+The polytopes in the answer are built from a centred segment by two
+operations. One is the Cartesian product. The other places two
+centred polytopes in complementary subspaces and takes their convex
+hull. In coordinates this \emph{free sum} is
+\[
+       K\free L=\conv\bigl((K\times\{0\})\cup(\{0\}\times L)\bigr).
+\]
+The resulting bodies, up to linear equivalence, are the
+\emph{Hanner polytopes}. We allow a point in dimension zero.
+Write $\HH$ for the affine copies of their nonempty faces, including
+the whole polytopes. Affine equivalences are taken on affine spans.
+The ambient Hanner polytope may have higher dimension. For example,
+a triangle occurs as a facet of an octahedron, so the answer extends
+beyond the centrally symmetric bodies.
+
+\begin{theorem}\label{t:main}
+For a nonempty real polytope $P$ the following conditions are equivalent.
+\begin{enumerate}
+\item[\textup{(i)}] $W(P)=\Phi(P)$.
+\item[\textup{(ii)}] Every effect on every nonempty face of $P$ extends
+to an effect on $P$.
+\item[\textup{(iii)}] $P\in\HH$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{t:symm}
+For an origin-symmetric $d$-polytope $P$,
+\[
+       |P|\,|P^\circ|\le \frac{2^d}{(d!)^2}\Phi(P),
+\]
+with equality if and only if $P$ is a Hanner polytope.
+\end{corollary}
+
+The equivalence of (i) and (iii) answers Conjecture~3(ii) of
+\cite{Winter}. The corollary answers part~(i). Indeed $P-P=2P$ in
+the corollary, and we prove the symmetric classification as part of
+the induction. No lower bound on a volume product is needed. The
+symmetric inequality appears as Conjecture~10.1 in the work of
+Faifman, Vernicos and Walsh on volume growth in Funk geometry
+\cite{FVW}. Winter proved it as a consequence of \eqref{e:winter}.
+
+\subsection{What equality measures}
+For each facet $F$ of $P$ consider the fraction of effects on $F$ that
+extend to $P$,
+\[
+     r(F,P)=\frac{|\res_F\E(P)|}{|\E(F)|}.
+\]
+The same Lebesgue measure on $\A(F)$ is used in the numerator and
+denominator. Our starting point is the exact identity
+\begin{equation}\label{e:rec-intro}
+          W(P)=\sum_{F\text{ facet of }P} r(F,P)W(F)
+          \qquad(d>0).
+\end{equation}
+The flag count satisfies the same recursion with all weights equal to
+one. In particular, the defect at the first step of the recursion is
+the sum of the missing fractions weighted by $W(F)$. A local loss is counted once for each saturated chain above the face. This explains why extension in all
+dimensions enters the classification.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,ink,line join=round,line cap=round]
+ \begin{scope}[shift={(0,0.32)}]
+ \fill[ink!5] (-2.35,0)--(2.35,0)--(1.175,2.0)--(-1.175,2.0)--cycle;
+ \draw[thick] (-2.35,0)--(2.35,0)--(1.175,2.0)--(-1.175,2.0)--cycle;
+ \draw[line width=1.35pt] (-1.175,2)--(1.175,2) node[midway,above] {$F$};
+ \foreach \x/\y in {-2.35/0,2.35/0,-1.175/2,1.175/2}
+    \fill (\x,\y) circle (1.6pt);
+ \node[above left] at (-1.175,2) {$a$};
+ \node[above right] at (1.175,2) {$b$};
+ \node[below] at (-2.35,0) {$c$};
+ \node[below] at (2.35,0) {$c+2(b-a)$};
+ \node at (0,.9) {$P$};
+ \end{scope}
+ \begin{scope}[shift={(4.40,0)},scale=2.8]
+ \fill[ink!18] (0,0)--(.5,0)--(1,.5)--(1,1)--(.5,1)--(0,.5)--cycle;
+ \draw[thick] (0,0) rectangle (1,1);
+ \draw (0,.5)--(.5,1) (.5,0)--(1,.5);
+ \draw[->] (0,0)--(1.18,0) node[right] {$a$};
+ \draw[->] (0,0)--(0,1.18) node[above] {$b$};
+ \node[below left] at (0,0) {$0$};
+ \node[below] at (1,0) {$1$};
+ \node[left] at (0,1) {$1$};
+ \node at (.5,.5) {$\tfrac34$};
+ \end{scope}
+\end{tikzpicture}
+\caption{Restriction to the short base of a trapezoid. The two bases
+have length ratio $1:2$. The shaded hexagon consists of the extendible
+pairs $(a,b)$ in the unit square. Each missing triangle has area $1/8$.}
+\label{fig:trap}
+\end{figure}
+
+\begin{example}\label{ex:trap}
+Take $P=\conv\{(-2,0),(2,0),(-1,1),(1,1)\}$ and prescribe values
+$a,b$ from left to right on the short base $F$.
+The difference on the long base must be $2(b-a)$. In particular the
+values $0,1$ cannot extend. Conversely the left value $c$ on the long
+base is free, so extension is possible exactly when $|a-b|\le1/2$.
+In endpoint coordinates the effect body of $F$ is the unit square.
+Figure~\ref{fig:trap} gives $r(F,P)=3/4$. Thus this single edge costs
+$(1-3/4)W(F)=1/2$ of a flag in the deficit, before any other edges
+are considered.
+\end{example}
+
+The extension property also gives a finite recognition criterion.
+Write $\V(Q)$ for the vertex set of $Q$. A polytope is \emph{two-level}
+if for each facet all vertices off the facet lie in a single parallel
+hyperplane. This is a condition on the realization.
+
+\begin{theorem}\label{t:inc}
+A polytope $P$ belongs to $\HH$ if and only if it is two-level and there
+are no faces $F\subset Q$ and facets $A,B$ of $P$ with $F$ a nonempty
+facet of $Q$ and
+\begin{align}
+   \V(F)&\subseteq \V(A)\cup\V(B),\notag\\
+   \V(Q)&\not\subseteq\V(F)\cup\V(A)\cup\V(B),\label{e:forbid}\\
+   \V(Q)\cap\V(A)\cap\V(B)&\not\subseteq \V(F).\notag
+\end{align}
+If a two-level $d$-polytope fails this test, then
+\begin{equation}\label{e:gap}
+                   \Phi(P)-W(P)\ge d!/3^d .
+\end{equation}
+\end{theorem}
+
+In the first line of \eqref{e:forbid} the two facets may cover different
+vertices of $F$. Replacing vertex sets by convex sets would change the
+test. For a prescribed two-level realization, the remaining conditions
+use only incidences. We make no assumption on the size of the face
+lattice, and do not claim optimality of \eqref{e:gap}.
+
+\subsection{Proof strategy and related work}
+Winter subdivides by optimizing vertices and estimates contributions
+along flags. We retain the partition by vertices and collect all
+restrictions to a fixed facet before taking a volume. Each extendible
+effect has a distinguished extension, obtained by moving in the normal
+direction until a vertex off the facet first reaches zero. Its Jacobian
+contributes the height in a pyramid formula. This proves
+\eqref{e:rec-intro}. The auxiliary calculation of the volume of the
+\emph{whole} effect body is the slicing calculation of Lian and Xue
+\cite[Lemma~2.1]{LX}, in different coordinates. We give the coordinate
+change in Section~\ref{s:volume}.
+
+Questions about extension subject to order constraints on compact
+convex sets go back, in particular, to Asimow \cite{Asimow}. Here the
+bounds are constants and the condition is imposed simultaneously on
+every face. We first deduce that the extreme effects take only the
+values zero and one on vertices. This puts the problem in the setting
+of binary slack matrices, for which we refer to Aprile et al.\
+\cite{Aprile}. In Section~\ref{s:test} we extract two rows of such a
+matrix whenever extension fails on a two-level polytope. The same
+two rows give the volume loss in \eqref{e:gap}.
+
+The geometric problem is to recover the construction of a Hanner face
+from these local restrictions. Hanner's work on intersections of
+translates \cite{Hanner} and the facial separation criterion recalled
+by Lima \cite[p.~35]{Lima} provide classical context for the symmetric
+case. We use a direct induction. A product facet gives several
+polytopes with a common height parameter. In the symmetric case two
+incompatible factors produce two squares in a face of the polar. In
+the general case the width lost in one factor controls the faces in
+every other factor. The remaining possibility is a join facet. Its
+upper vertices can be compared two at a time in affine evaluation
+coordinates. A four-point calculation is needed when the join has
+only two parts. Finally we treat the two possible orientations of the
+upper layer separately.
+
+\subsection*{Methodology and access to proofs}
+The project began with a preliminary manuscript and a partial Lean
+development supplied by the researcher who selected the problem. OpenAI
+Codex (GPT-6), including parallel agents, was used substantially in
+developing and testing the arguments, searching for counterexamples
+and related work, writing and checking Lean code, and drafting the
+exposition. This included the restriction formula, the geometric
+classification and the incidence and deficit arguments. A separate
+Antigravity CLI run with Gemini~4 Neon (model identifier
+\texttt{gemini-4-neon-xhigh}) worked on a further classification of
+failed simplex facets. Those files are outside the proof of the
+theorems here.
+
+\emph{Data access.} The proofs below use no numerical enumeration.
+The \href{\leanrepo}{versioned Lean~4 development} and its build
+instructions are publicly available. It verifies the main statements. Section~\ref{s:formal} explains its scope and the differences
+between the geometric and formal arguments. This draft is circulated
+for mathematical and bibliographic review.
+
+\section{Restrictions to facets and the flag deficit}\label{s:volume}
+
+All faces under consideration are nonempty unless the empty face is
+explicitly allowed. We include the polytope as a face of itself. Work in
+Euclidean coordinates on the affine span of each polytope. A point
+has volume one and one flag. On $\A(Q)$ use Lebesgue measure in the
+coordinates $(c,u)$ of $f(x)=c+u(x)$, with $u$ in the dual of the
+direction space of $Q$. Changing the origin acts by a shear in these
+coordinates and does not change this measure. The set $\E(Q)$ is a
+full-dimensional polytope. Indeed, testing the inequalities at vertices
+suffices, the values on an affine basis bound all coefficients, and
+the constant $1/2$ is an interior point.
+
+For a covector $u$ write
+\[
+     w_Q(u)=\max_{x\in Q}u(x)-\min_{x\in Q}u(x),\qquad
+     B_Q=\{u:w_Q(u)\le 1\}=(Q-Q)^\circ .
+\]
+The last equality follows by maximizing $u(x-y)$ over $Q\times Q$.
+
+\begin{lemma}\label{l:whole}
+For $k=\dim Q$ one has $|\E(Q)|=|B_Q|/(k+1)$.
+\end{lemma}
+\begin{proof}
+At a fixed $u$ the allowed constants lie between $-\min_Q u$ and
+$1-\max_Q u$. Integration in $c$ gives
+\[
+ |\E(Q)|=\int (1-w_Q(u))_+\,du
+      =\int_0^1|\{u:w_Q(u)\le t\}|\,dt
+      =|B_Q|\int_0^1t^k\,dt .
+\]
+The same calculation gives one at a point.
+\end{proof}
+
+For comparison with \cite[Lemma~2.1]{LX}, their symmetric body in one
+higher dimension is $S(Q)=\conv(\pm(\{1\}\times Q))$. The map
+$(c,u)\mapsto(2c-1,2u)$ takes $\E(Q)$ onto $S(Q)^\circ$ and multiplies
+volume by $2^{k+1}$. Thus the calculation in the lemma, including its
+method of proof, agrees with the polar-volume part of that result.
+
+\subsection{A lower endpoint in each fibre}
+
+Let $P$ have dimension $d>0$. For a facet $F$ let $p_F$ denote signed
+distance from $\aff F$, positive on the interior of $P$. In particular,
+$p_F$ is affine. For a vertex $v$ put
+\[
+      D_v=\{u\in B_P:u(v)=\min_P u\}.
+\]
+These sets cover $B_P$ and their pairwise intersections have zero
+$d$-volume. A tie between two vertices lies in a proper hyperplane.
+
+\begin{proposition}\label{p:jac}
+For every facet $F$,
+\begin{equation}\label{e:jac}
+          |\res_F\E(P)|=\sum_{v\in\V(P)}p_F(v)|D_v|.
+\end{equation}
+In particular,
+\begin{equation}\label{e:global}
+         \sum_{F\text{ facet of }P}|F|\,|\res_F\E(P)|
+                     =d|P|\,|B_P|.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Fix $g\in\res_F\E(P)$, and take any extending effect $f$. Every affine
+extension of $g$ is $f+s p_F$ for a unique scalar $s$. Set
+\[
+         b=\min_{v\in\V(P)\setminus\V(F)}\frac{f(v)}{p_F(v)} .
+\]
+Then $f-bp_F$ is still an effect. It cannot exceed one since $b\ge0$,
+and it is nonnegative at every vertex. It vanishes at a vertex outside
+$F$. Replacing $f$ by $f+s p_F$ changes $b$ by $s$, so the resulting
+extension depends only on $g$. It is the unique extending effect which
+vanishes at some vertex off $F$.
+
+For $v\notin F$ the map
+\[
+           T_v:D_v\longrightarrow\A(F),\qquad
+             u\longmapsto \bigl(u-u(v)\bigr)|_F
+\]
+records precisely these extensions with a zero at $v$. Choose an origin
+in $F$ and use tangential and inward unit normal coordinates. Writing
+$u=(y,s)$ and $v=(v_\parallel,p_F(v))$ gives
+\[
+        T_v(y,s)=\bigl(-y(v_\parallel)-s p_F(v),\,y\bigr).
+\]
+The absolute determinant is $p_F(v)$. The images cover
+$\res_F\E(P)$ by the endpoint construction. If a point belongs to the
+images for $v$ and $w$, the distinguished extensions agree on all of $P$.
+Their linear parts therefore agree and belong to $D_v\cap D_w$.
+The overlaps are null. Summing the image volumes proves \eqref{e:jac},
+with zero terms for vertices on $F$.
+
+For any $v\in P$ the pyramids with apex $v$ over the facets give
+\[
+           \sum_F |F|p_F(v)=d|P|.
+\]
+One may first use an interior apex and then take a limit. Multiply
+\eqref{e:jac} by $|F|$, sum over $F$, and use $\sum_v|D_v|=|B_P|$.
+\end{proof}
+
+\subsection{Equality along a flag}
+
+Applying Lemma~\ref{l:whole} to each facet and multiplying
+\eqref{e:global} by $d((d-1)!)^2$ gives \eqref{e:rec-intro}.
+In particular, if $D(P)=\Phi(P)-W(P)$, then
+\begin{align}
+ D(P)&=\Delta(P)+\sum_F D(F),\label{e:def}\\
+ \Delta(P)&=\sum_F\bigl(1-r(F,P)\bigr)W(F)\notag\\
+  &= d((d-1)!)^2\sum_F |F|\,|\E(F)\setminus\res_F\E(P)| .
+   \label{e:local}
+\end{align}
+Here the flag recursion follows by fixing the penultimate face.
+The defect is zero at a point. All summands in \eqref{e:local} are
+nonnegative, which proves \eqref{e:winter} by induction.
+
+Call a polytope \emph{sharp} if it satisfies condition~(ii) of
+Theorem~\ref{t:main}. This property passes to faces. Indeed, an effect
+on a face of a face may first be extended to the whole polytope and
+then restricted. It is also preserved by affine equivalence.
+
+\begin{proposition}\label{p:equiv}
+A polytope $P$ is sharp if and only if $D(P)=0$.
+\end{proposition}
+\begin{proof}
+The image $\res_F\E(P)$ is compact. If it omits a point of $\E(F)$,
+it omits a relatively open ball in $\A(F)$ contained in $\E(F)$.
+To obtain such a ball, move the missed point a sufficiently short
+distance towards the constant $1/2$. Hence $r(F,P)=1$ precisely when
+every effect on $F$ extends to $P$.
+
+The recursion \eqref{e:def} now says that equality holds precisely when
+every facet has equality and every facet effect extends. Apply induction
+to the facets. Every proper face is contained in a facet, and the two
+successive extensions compose. The converse follows by inheritance
+of sharpness and the same recursion.
+\end{proof}
+
+\begin{remark}\label{r:flags}
+Iterating the weighted recursion gives a formula that makes the
+multiplicity of each local loss explicit. If
+$\mathcal C=(F_0\subset\cdots\subset F_d=P)$ ranges over flags, then
+\[
+       W(P)=\sum_{\mathcal C}\prod_{j=1}^d r(F_{j-1},F_j).
+\]
+Alternatively, put $\Delta(\text{point})=0$. Iterating \eqref{e:def}
+gives $D(P)=\sum_{Q\subseteq P}c(Q,P)\Delta(Q)$, where the sum is over
+nonempty faces and $c(Q,P)$ counts saturated chains from $Q$ to $P$,
+including the chain of length zero when $Q=P$.
+\end{remark}
+
+\section{Extrema and binary affine functions}\label{s:binary}
+
+We use two consequences of sharpness throughout the proof. The first
+allows us to detect failure using only two extreme values of one affine
+function. The second constrains the vertex coordinates.
+
+\begin{lemma}[Extremum test]\label{l:coverage}
+Let $F$ be a facet of $Q$. Every effect on $F$ extends to $Q$ if and
+only if every affine function on $Q$ attains its minimum or its maximum
+at some point of $F$. It suffices to test functions taking distinct
+values at all vertices of $Q$.
+\end{lemma}
+\begin{proof}
+Suppose extension holds and let $u$ be affine. Extend $u|_F$ with range
+contained in $[\min_F u,\max_F u]$, using a constant extension if
+necessary. Adding a multiple of $p_F$ recovers $u$. For a nonnegative
+multiple the minimum is attained on $F$, and for a nonpositive multiple
+the maximum is attained there.
+
+Conversely, let $f$ be any affine extension of an effect on $F$.
+For $f+s p_F$ to be an effect we need
+\[
+    \max_{v\notin F}\frac{-f(v)}{p_F(v)}
+    \ \le\ s\ \le\
+    \min_{v\notin F}\frac{1-f(v)}{p_F(v)},
+\]
+where $v$ ranges over vertices. If the left endpoint exceeds the right
+one, any $s$ strictly between them gives a value below zero and a value
+above one off $F$. Both extrema miss $F$. These strict inequalities
+persist under a sufficiently small perturbation that separates all
+vertex values.
+\end{proof}
+
+We say that $F$ \emph{meets the extremum test} in $Q$ when the condition
+of the lemma holds. Sharpness is equivalent to the test for every
+facet of every positive-dimensional face, by composition. An effect
+is \emph{binary} if it takes only the values zero and one on vertices.
+
+\begin{lemma}\label{l:binary}
+On a sharp polytope the extreme points of the effect polytope are
+exactly the binary effects. Every binary effect on a face has a binary
+extension.
+\end{lemma}
+\begin{proof}
+A binary effect is extreme, since its value at each vertex is extreme
+in $[0,1]$. More generally, an effect $f$ is extreme precisely when
+the vertices where $f$ is zero or one affinely span the polytope.
+Indeed, a midpoint decomposition has to agree at all those vertices.
+Conversely, if they fail to span, add and subtract a sufficiently small
+multiple of a nonzero affine function vanishing on them. There are
+only finitely many other vertices to check.
+
+For the converse on a sharp polytope $Q$, induct on dimension. The
+case of a point is immediate. Let $f$ be extreme, and suppose that
+$t=f(v)$ lies strictly between zero and one at a vertex $v$. Write
+$U=\{f=0\}$ and $V=\{f=1\}$ in $Q$. Both are nonempty by the spanning
+criterion. Suppose an incident facet $J$ at $v$ omits a point of $U$
+and a point of $V$. The only effect extending $f|_J$ is $f$ itself,
+since a nonzero multiple of $p_J$ violates one bound or the other.
+If $f|_J$ were a nontrivial midpoint, extend its two summands to $Q$.
+Their average would have to be $f$, contradicting extremality. Thus
+$f|_J$ is extreme and is binary by induction, contrary to $f(v)=t$.
+
+It follows that each facet through $v$ contains all of $U$ or all of
+$V$. Express $v$ as an affine combination of vertices in $U\cup V$.
+The coefficients on $V$ sum to $t$. Grouping the terms gives
+\[
+        v=(1-t)a+tb,\qquad a\in\aff U,\quad b\in\aff V .
+\]
+Each incident facet hyperplane contains one of $a,b$ and also $v$,
+hence contains both. Their intersection in $\aff Q$ is $\{v\}$, an
+impossibility since $f(a)=0$ and $f(b)=1$.
+
+Finally the fibre of the restriction map over a binary effect on a
+face is a nonempty face of $\E(Q)$. An extreme point of this fibre
+is extreme in $\E(Q)$, so it is a binary extension.
+\end{proof}
+
+For a facet $F$ of $P$ divide $p_F$ by its maximum on $P$ to obtain
+the \emph{normalized slack} $s_F$. Its zero vertices and any maximizer
+affinely span $P$. Lemma~\ref{l:binary} thus gives the following
+consequences.
+
+\begin{corollary}\label{c:twolayers}
+Every sharp polytope is two-level. With any facet as bottom, it has
+coordinates
+\begin{equation}\label{e:layers}
+    P=\conv\bigl((F,0)\cup(A,1)\bigr),\qquad
+    P_t=(1-t)F+tA\quad (0\le t\le 1),
+\end{equation}
+where $P_t=\{z:(z,t)\in P\}$, height is the normalized slack, and
+$A$ is a nonempty polytope, possibly of smaller dimension than $F$.
+For every horizontal covector $u$ and every binary effect $b$ on $F$,
+\begin{equation}\label{e:width}
+        w_A(u)\le w_F(u),\qquad
+        \dot b(x-y)\in\{-1,0,1\}\quad(x,y\in\V(A)),
+\end{equation}
+where $\dot b$ is the linear part of $b$.
+\end{corollary}
+\begin{proof}
+Binary slack gives the layers. A range-preserving extension of $u|_F$
+differs from $u$ on the top by a constant, proving the width inequality.
+Use a binary extension of $b$ for the second assertion.
+\end{proof}
+
+Translating $A$ alone is an affine shear $(z,t)\mapsto(z+ta,t)$.
+We shall use this freedom repeatedly. We shall also use that the
+normalized facet slacks of a positive-dimensional polytope span its
+space of affine functions. Their linear parts span the dual by
+boundedness. The pyramid identity in the proof of
+Proposition~\ref{p:jac}, now regarded as a function of its apex,
+expresses a nonzero constant as a linear combination of the slacks.
+For a point we use the constant one instead.
+
+\section{Products, joins and the induction}\label{s:induction}
+
+We now turn from the volume identity to the classification of sharp
+polytopes. We first record how the two operations on Hanner polytopes
+affect their faces.
+
+\subsection{Joining two faces}
+
+A \emph{join} $Y*Z$ is the convex hull of disjoint affine copies of
+$Y,Z$ with dimension $\dim Y+\dim Z+1$. Equivalently, affine functions
+on $Y$ and $Z$ can be prescribed independently and then extend uniquely
+to their join. One way to see the equivalence is to homogenize points
+by adjoining a last coordinate one. The two resulting linear spans
+are independent exactly when the dimension formula holds. In
+particular, a partition of the vertices of a polytope gives a join
+whenever the spans of the homogenized parts are independent. We use
+the same convention for more than two parts.
+
+A product is called nontrivial if both factors have positive dimension.
+A join is nontrivial if both factors are nonempty. In face formulas
+we use the conventions $\dim\varnothing=-1$ and
+$Y*\varnothing=Y$, so that the empty face serves as the facet of a
+point.
+
+\begin{lemma}\label{l:class}
+The class $\HH$ is generated from points and Hanner polytopes by
+products and joins. All its members are sharp.
+\end{lemma}
+\begin{proof}
+Faces of a product are products of faces. In a free sum the maximum
+of a covector is the larger of its two maxima on the summands. For a
+proper face this number is positive. If the maxima agree, the face is
+the join of the two maximizing faces. Indeed the summands lie in
+complementary spaces, and the common positive supporting level makes
+their affine hulls independent in the join sense. If the maxima differ,
+the face comes from just one summand. This proves the generation
+assertion in one direction.
+
+Conversely, products of Hanner faces are Hanner faces. To realize a
+join, first realize each part as a proper face of a Hanner polytope,
+multiplying its ambient polytope by a segment and using an endpoint
+if necessary. Normalize the two exposing covectors to maximum one
+and take the free sum of the ambient polytopes.
+
+For sharpness we apply Lemma~\ref{l:coverage} on every face.
+In a product the maximum and minimum project to maxima and minima on
+each factor, and every facet restricts just one factor. Thus products
+of sharp polytopes are sharp. In a join every facet contains a whole
+part and a facet of the other part. If the two generic extrema are in
+different parts, each facet meets one of them. If both are in one
+part, the test in that part suffices. All faces of the join are joins
+of faces, so this proves closure under joins as well.
+
+In a free sum of two origin-symmetric sharp polytopes, a generic
+objective has opposite extrema in a single summand. Every facet is
+the join of facets of both summands, by the dimension formula.
+The extremum test in the chosen summand therefore applies. All proper
+faces are sharp by the join argument. Starting with a segment proves
+the result.
+\end{proof}
+
+Two elementary facts will help recognize the last operation in a
+construction. First, a nontrivial join of dimension at least two has
+no disjoint facets. Facets containing the same part meet, and disjoint
+facets of the two different types would require both parts to have
+empty facets, giving a segment. Secondly, a nontrivial product is
+never a nontrivial join. Each product edge is contained in a
+parallelogram two-face, obtained by choosing an incident edge in
+another factor. An edge between parts of a join lies only in
+triangular two-faces. These facts use the face descriptions just
+proved.
+
+\subsection{The order of the induction}\label{s:plan}
+
+At dimension $d$ we assume Theorem~\ref{t:main} and
+Corollary~\ref{t:symm} in smaller dimensions. We first prove that a
+centrally symmetric sharp $d$-polytope is Hanner. We then consider a
+general sharp $d$-polytope outside $\HH$. Such a polytope has no
+nontrivial product or join decomposition, since the factors in either
+case are equivalent to proper faces and Lemma~\ref{l:class} applies.
+
+Here is the reason for organizing the proof around a \emph{facet}.
+By induction each facet already belongs to $\HH$. Consequently it is
+a product, a centrally symmetric polytope or a join, where we give
+priority to a nontrivial product if several descriptions apply. The proof uses a different feature of each facet type.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Facet type & Information used & Sections\\
+\midrule
+Product & Widths in distinct factors & \ref{s:induction}--\ref{s:products}\\
+Centrally symmetric & Opposite facet pairs & \ref{s:centralfacet}\\
+Join & Independent affine data on each part & \ref{s:join}--\ref{s:signs}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each case forces symmetry, a decomposition of the entire polytope,
+or a violation of the extremum test. Points and segments supply the initial cases.
+
+\subsection{A product at one height}
+
+Let $P$ be sharp with layers as in \eqref{e:layers}, and suppose
+$F=\prod_{i=1}^m F_i$ with $m\ge2$. Split factors until each $F_i$
+has positive dimension and no nontrivial product decomposition.
+Choose product coordinates $z=(z_1,\ldots,z_m)$, and let $A_i$ be
+the projection of $A$ to the $i$th space. Put
+\[
+             K_i=\conv\bigl((F_i,0)\cup(A_i,1)\bigr).
+\]
+Projecting discards other coordinates but retains the height.
+The following assertion is stronger than the fact that the $K_i$
+are projections.
+
+\begin{lemma}\label{l:slice}
+For $0\le t\le 1$,
+\begin{equation}\label{e:product}
+       P_t=\prod_{i=1}^m (K_i)_t
+           =\prod_{i=1}^m\bigl((1-t)F_i+tA_i\bigr).
+\end{equation}
+Each $K_i$ is affinely equivalent to a proper face of $P$.
+If some $K_i$ is a nontrivial product, then $P$ is a nontrivial product.
+\end{lemma}
+\begin{proof}
+An affine function on a product is a constant plus a sum of linear
+functions on the factors. If it is binary on vertices, each varying
+factor contributes width one. Since widths add, it can vary on at
+most one factor. Restrict each normalized facet slack of $P$ to the
+bottom. It is binary by Corollary~\ref{c:twolayers}. Thus the full
+inequality involves only $t$ and at most one $z_i$. At fixed height
+the inequalities separate and the slice is a product of its projections.
+Projecting the convex hull of the two layers gives the asserted formula
+for each projection.
+
+Fix $i$. For $j\ne i$ choose a covector $u_j$ with unique maxima
+$b_j$ on $F_j$ and $a_j$ on $A_j$, using the same covector on the
+two layers. On $P$ maximize the affine function
+\[
+    \sum_{j\ne i}
+       \bigl(u_j(z_j)-(1-t)u_j(b_j)-t u_j(a_j)\bigr).
+\]
+It is at most zero. By \eqref{e:product} its zero face has every
+$z_j=(1-t)b_j+ta_j$ for $j\ne i$, and leaves $(z_i,t)$ free in $K_i$.
+The inserted coordinates are affine in $t$. This gives an affine
+copy of $K_i$ and the face is proper since at least one other
+bottom factor has positive dimension.
+
+Finally suppose $K_i=U\times V$ up to affine equivalence. Its bottom
+facet has the form $U'\times V$ after interchanging factors. The
+indecomposability of $F_i$ forces $U'$ to be a point, so $U$ is a
+segment. The other layer is therefore a translate of $F_i$.
+Subtracting $t$ times that translation from $z_i$ splits $F_i$
+off $P$ by \eqref{e:product}. The remaining factor still has the
+height coordinate.
+\end{proof}
+
+\section{The symmetric case}\label{s:sym}
+
+Translate the centre of $P$ to zero and assume $d\ge2$. We will need
+the symmetric step even for the classification without symmetry.
+The point of using the polar is that a free sum becomes a product,
+in which two edges through a vertex determine a square up to affine
+equivalence.
+
+\begin{lemma}\label{l:squares}
+Let $e_1,\ldots,e_4$ be a basis. The convex hull $S$ of the squares
+$[0,e_1]+[0,e_3]$ and $[0,e_2]+[0,e_4]$ is not sharp.
+\end{lemma}
+\begin{proof}
+The inequality $x_2+x_3\le1$ is valid. Equality defines a facet with
+the four affinely independent vertices $e_2,e_3,e_2+e_4,e_1+e_3$.
+The objective
+\[
+               x_1-x_4+\tfrac12(x_2-x_3)
+\]
+has values $1/2,-1/2,-1/2,1/2$ there, in the displayed order.
+It has values $1$ and $-1$ at $e_1$ and $e_4$. This violates
+Lemma~\ref{l:coverage}.
+\end{proof}
+
+\begin{proposition}\label{p:central}
+Under the induction hypothesis of Section~\ref{s:plan}, every
+origin-symmetric sharp $d$-polytope is Hanner.
+\end{proposition}
+\begin{proof}
+The polar $P^\circ$ is sharp. In fact the flag count is invariant
+under polarity by reversing chains of proper faces, and
+\[
+   W(P)=2^{-d}(d!)^2|P|\,|P^\circ|=W(P^\circ).
+\]
+Apply Proposition~\ref{p:equiv}. We also use that the polar of a
+Hanner polytope is Hanner, since polarity interchanges products
+and free sums.
+
+Fix a facet $F$. Symmetry and the two-level property imply
+$P=\conv(F\cup(-F))$. If $F$ is centrally symmetric, then $-F$ is
+a translate of $F$ and $P$ is a prism. The symmetric induction
+hypothesis for $F$ applies.
+
+If $F=Y*Z$ is a nontrivial join, work in coordinates in which $F$
+has height one. Then the linear spans of $Y$ and $Z$ are independent,
+since height provides the homogenizing coordinate. Thus
+\[
+          P=\conv(\pm Y)\free\conv(\pm Z).
+\]
+The two factors of the dual product are equivalent to proper faces
+of $P^\circ$. They are symmetric and sharp. Induction and polarity
+settle this case.
+
+By Lemma~\ref{l:class} and the induction hypothesis, the remaining
+case is the product facet of Lemma~\ref{l:slice}. Choose heights
+$1,-1$ and horizontal coordinates in which the layers are $F,-F$.
+Then the $K_i$ are centred, sharp and of smaller dimension, hence
+Hanner. If any is a product, so is $P$. Both factors of $P$ are
+centrally symmetric by projection and sharp as copies of faces, so
+we can again use induction.
+
+Assume, therefore, that none is a product. Each $K_i$ has dimension
+at least two and must be a nontrivial free sum. In dimension two a
+Hanner polygon is a parallelogram, already a product. Thus $K_i$
+has dimension at least three, and $K_i^\circ$ is a nontrivial
+product. Write $h$ for the height covector. The two-layer product
+formula says that $P$ is the intersection of the inverse images of
+the $K_i$ under the projections keeping height. Consequently
+\begin{equation}\label{e:polars}
+                  P^\circ=\conv\bigcup_i K_i^\circ ,
+\end{equation}
+where we embed each dual using its own block and the common line
+$\R h$. Indeed, taking the polar of the right side recovers precisely
+those inverse images intersected together.
+
+The covector $h$ is a vertex of each $K_i^\circ$, since the layer
+at height one is a facet of $K_i$. In two different dual products
+choose a parallelogram face through $h$ by taking an edge through
+the given vertex in each of two factors and fixing the rest.
+These faces are proper by the dimension bound. In the remaining
+blocks choose just $\{h\}$. Each chosen face has an exposing linear
+functional of maximum one, because zero is interior in its block.
+These functionals all take the value one at $h$. They therefore
+agree on the common line and define a single linear functional on
+the whole dual space by adding their horizontal parts and using
+the common height coefficient once.
+
+By \eqref{e:polars} its maximizing face is the convex hull of the
+two parallelograms. Their direction spaces are independent. Indeed
+the intersection lies on $\R h$ and in the kernel of the exposing
+functional, which takes value one at $h$. Translate by $-h$ and use
+the four edge vectors as a basis. We have obtained the polytope of
+Lemma~\ref{l:squares} as a face of the sharp polytope $P^\circ$,
+a contradiction.
+\end{proof}
+
+\section{How a loss of width constrains a different factor}\label{s:products}
+
+Suppose from now on that $P$ is a sharp $d$-polytope outside $\HH$,
+with the induction hypothesis of Section~\ref{s:plan}. By
+Proposition~\ref{p:central} it is not centrally symmetric. It cannot be
+a nontrivial product or a nontrivial join. We will rule out each
+possible type of facet.
+
+Suppose first that $P$ has a product facet, with the notation of
+Lemma~\ref{l:slice}. In particular none of the $K_i$ is a nontrivial
+product. Call a face of $K_i$ \emph{mixed} if it meets both layers.
+We allow $K_i$ itself. For any mixed face its bottom and top mean its
+intersections with the two layers. Both are faces, but neither is
+assumed at this stage to be a facet.
+
+The key point is that we may compare the range of an objective in one
+factor with the drop of width in another. This comparison will be used
+on a face of $P$ which may have smaller dimension than $P$.
+
+\begin{lemma}\label{l:drop}
+Suppose $w_{A_j}(u)<w_{F_j}(u)$ for some $u$ and $j$. Let $i\ne j$,
+let $Q$ be a mixed face of $K_i$ with bottom $C$, and let $L$ be a
+mixed facet of $Q$. If $B=L\cap C$ is nonempty then
+$\dim C-\dim B\le1$.
+\end{lemma}
+\begin{proof}
+Write $\pi_i(z,t)=(z_i,t)$. The inverse images of $Q,L$ in $P$ are
+faces $\widehat Q,\widehat L$, since exposing affine functions pull
+back and $\pi_i(P)=K_i$. The same projection maps these faces onto
+$Q,L$, respectively. At each height $0<t<1$,
+\[
+     \widehat Q_t=Q_t\times\prod_{\ell\ne i}(K_\ell)_t,\qquad
+     \widehat L_t=L_t\times\prod_{\ell\ne i}(K_\ell)_t ,
+\]
+with the natural ordering of coordinates. A polytope meeting both
+layers has its relative interior projected onto $(0,1)$ by height.
+Indeed, joining a relative interior point to points of heights zero
+and one reaches each intermediate height in the relative interior.
+Consequently the slice has dimension one less than the polytope.
+Subtracting the two dimension formulas shows that $\widehat L$ is a
+facet of $\widehat Q$. We only used interior slices for this step.
+
+Suppose $\dim C-\dim B\ge2$. Choose two distinct facets of $C$
+containing $B$. The difference $g$ of their normalized slacks vanishes
+on $B$ and has strictly positive and strictly negative values on $C$.
+Extend $g$ affinely to the $i$th horizontal space without any range
+constraint. Let $C'$ be the top of $Q$ in those coordinates.
+On $\widehat Q$ consider $g(z_i)+M u(z_j)$, where $M>0$.
+Its ranges on the bottom and top are intervals of lengths
+\[
+       \osc_C g+M w_{F_j}(u),\qquad
+       \osc_{C'}g+M w_{A_j}(u)
+\]
+respectively. Here $\osc$ denotes the difference between maximum and
+minimum. For $M$ large the first interval is strictly longer.
+Adding a multiple of $t$ places the second interval strictly inside
+the first. Every extremum now lies on the bottom. On the bottom of
+$\widehat L$ the first term is zero, so neither bottom extremum is
+attained there. This contradicts the extremum test for the facet
+$\widehat L$ of the sharp face $\widehat Q$.
+\end{proof}
+
+The next elementary observation isolates the only descent we need
+inside a join.
+
+\begin{lemma}\label{l:descent}
+Let $Y\in\HH$ have two layers at heights zero and one. Assume that
+the bottom is a facet and the top has positive dimension. There is a
+mixed face $R$ of $Y$ of dimension at least two in which both layers
+are facets.
+\end{lemma}
+\begin{proof}
+If $Y$ is centrally symmetric its top is opposite its bottom and
+we can take $R=Y$. If $Y=U\times V$ is a nontrivial product, the
+bottom is $U'\times V$ up to interchanging factors. Height depends
+only on $U$, since it is constant on this facet. Some edge of $U$
+goes from $U'$ to its complement, by connectivity of the graph of a
+polytope. Its product with any edge of $V$ is the required face.
+
+In the remaining case $Y$ is a nontrivial join $U*V$, by
+Lemma~\ref{l:class}. Write the bottom as $U'*V$ with $U'$ a facet of
+$U$. All top vertices are in $U$. The positive dimension of the top
+excludes $U$ being a point or a segment. In particular $U'$ is
+nonempty and $U$ has the same top. Continue inside $U$, which is a
+proper face. The dimension decreases, so the process terminates.
+\end{proof}
+
+\begin{proposition}\label{p:noproduct}
+The putative counterexample $P$ has no nontrivial product facet.
+\end{proposition}
+\begin{proof}
+Suppose there is a strict loss of width in block $j$ as in
+Lemma~\ref{l:drop}. We show that every $A_i$ with $i\ne j$ is a point.
+Fix such an $i$ and suppose $\dim A_i>0$. By Lemma~\ref{l:slice}
+and induction $K_i\in\HH$, and it is not a product.
+
+If $K_i$ is centrally symmetric, then it is Hanner. Its dimension is
+at least three since every Hanner polygon is a product. In a nontrivial
+free sum representation of $K_i$ centred at zero the bottom facet
+has the form $G*H$, where $G,H$ are facets of the two summands.
+Arrange that $\dim G>0$. The facet $(-G)*H$ is mixed, because $-G$
+is on the layer opposite $G$. Its intersection with the bottom is $H$,
+of codimension $\dim G+1$ in $G*H$. Apply Lemma~\ref{l:drop} with
+$Q=K_i$.
+
+Otherwise $K_i=Y*Z$ is a nontrivial join, with bottom $Y'*Z$.
+All top vertices belong to $Y$ and the hypothesis on $A_i$ makes
+$Y'$ nonempty. Take $R$ from Lemma~\ref{l:descent} inside $Y$ and
+a vertex $z$ of $Z$. Let $R_0,R_1$ denote its two layer facets. Then
+\[
+          Q=R*\{z\},\qquad L=R_1*\{z\},\qquad C=R_0*\{z\}
+\]
+give a mixed face, its mixed facet and the bottom of that face in the notation of
+Lemma~\ref{l:drop}. Here $C\cap L=\{z\}$ has codimension $\dim R\ge2$
+in $C$. This is again impossible.
+
+We have proved the assertion about $A_i$. A point top has a strict
+width loss since its bottom factor has positive dimension. Using one
+of these other factors in place of $j$ forces $A_j$ to be a point
+as well. Formula~\eqref{e:product} now makes $P$ a pyramid, a
+nontrivial join.
+
+It remains to consider equality of widths in every direction in every
+factor. Each $A_i$ is then full-dimensional in its horizontal space,
+since otherwise some nonzero covector would have zero width on it.
+Thus $K_i$ has two disjoint facets. Its dimension is at least two, so
+it cannot be a join. Since it is not a product, it is centrally
+symmetric by Lemma~\ref{l:class}. Each centre has height $1/2$.
+Combining their horizontal coordinates gives a common centre for
+$P$ by \eqref{e:product}, a final contradiction.
+\end{proof}
+
+\section{A centrally symmetric facet}\label{s:centralfacet}
+
+The preceding argument allows us to assume that a centrally symmetric
+facet is product-indecomposable. In this case the facet's opposite
+pairs of supporting planes detect whether the top is a point or a
+translate of the bottom.
+
+\begin{proposition}\label{p:nocentral}
+The putative counterexample $P$ has no centrally symmetric facet.
+\end{proposition}
+\begin{proof}
+Assume $F=-F$ after centring the bottom in \eqref{e:layers}.
+Choose one normalized slack $h$ from each opposite pair of facet
+slacks of $F$. Its mate is $1-h$ and $h(-v)=1-h(v)$. For each $h$
+fix a binary effect $\widetilde h$ on $P$ extending it. On the top
+we have $\widetilde h(z,1)=h(z)+c_h$ for a constant $c_h$.
+
+Divide these pairs into those for which $\dot h$ varies on $A$ and
+those for which it is constant. For a varying pair both level sets
+$\{\widetilde h=0\}$ and $\{\widetilde h=1\}$ are facets of $P$.
+Each contains a facet of $F$ and a top vertex, so it has the required
+dimension. Let a horizontal covector have unique maximizers $v$ on
+$F$ and $a$ on $A$. Its unique minimizer on $F$ is $-v$. Adding a
+large positive multiple of height gives a unique maximum at $(a,1)$
+and a unique minimum at $(-v,0)$. By Lemma~\ref{l:coverage} these
+two extrema must meet both level facets. Hence
+\begin{equation}\label{e:matching}
+       \widetilde h(a,1)=1-h(-v)=h(v),
+              \qquad \dot h(a-v)=-c_h
+\end{equation}
+for every varying pair.
+
+Let $U$ be the span of the varying normals $\dot h$ and $Z$ the span
+of the constant ones. Together they span the horizontal dual space.
+For any $u\in U$, \eqref{e:matching} makes $u(a-v)$ independent of
+the choice of the maximizing pair $(v,a)$. If $u$ is also in $Z$,
+then $u(a)$ is constant on $A$, so $u(v)$ is constant on all bottom
+vertices. Each such vertex occurs, since the open set of covectors
+exposing it contains one with a unique maximizer on $A$. Thus $u=0$.
+
+In coordinates dual to $U\oplus Z$ the facet inequalities of $F$
+separate into two groups. If both spaces were nonzero they would
+define a nontrivial Cartesian product, contrary to
+Proposition~\ref{p:noproduct}. When $U=0$ the top is a point and
+$P$ is a pyramid. When $Z=0$ equation~\eqref{e:matching} determines
+one fixed vector $a-v$ for every maximizing pair. Each top vertex
+also occurs in such a pair, by the same open-set argument. The top
+is a translate of the bottom and $P$ is a prism. Both are excluded.
+\end{proof}
+
+\section{What can lie above a join?}\label{s:join}
+
+By the preceding two propositions and the induction hypothesis, each
+facet of $P$ must now be a nontrivial join. Fix one and write
+\[
+                  F=F_1*\cdots *F_k,\qquad k\ge2,
+\]
+splitting until no part is a nontrivial join. Parts may be points.
+A nonempty set of vertices is to be selected in each $F_i$.
+We shall show that the top is a translate of the convex hull of the
+selected vertices or of its reflection. This is the only step in which
+two parts behave differently from three or more.
+
+\subsection{Coordinates adapted to the join}
+
+Put $V_i=\A(F_i)^*$ and write $\delta_p$ for evaluation at $p\in F_i$,
+viewed as a vector in the $i$th summand of $V=\bigoplus_i V_i$.
+For $z=(z_i)\in V$ let
+\[
+       m_i(z)=z_i(\one),\qquad
+       m(z)=(m_1(z),\ldots,m_k(z)),\qquad
+       H=\left\{z:\sum_i m_i(z)=1\right\}.
+\]
+We call $m_i$ the mass in block $i$. Since affine functions on the
+parts can be prescribed independently, $F$ is realized in $H$ as the
+convex hull of the vertex evaluations. This realizes its entire
+affine span, by dimension. We identify the top $A$ with a subset of
+the same horizontal affine space $H$ using \eqref{e:layers}.
+A tuple $b=(b_i)$ of affine functions on the parts acts on $V$ by
+$z\mapsto\sum_i z_i(b_i)$. Its restriction to $F$ is an effect if
+and only if $b_i\in\E(F_i)$ for each $i$.
+
+\begin{lemma}\label{l:root}
+For distinct $x,y\in\V(A)$ exactly one of the following holds.
+\begin{enumerate}
+\item The difference $x-y$ is supported in one block and $m(x)=m(y)$.
+\item For different blocks $i,j$,
+\[
+             x-y=\delta_p-\delta_q,\quad
+             p\in\V(F_i),\quad q\in\V(F_j).
+\]
+In this case $m(x)-m(y)=e_i-e_j$, where $e_i$ are the coordinate
+vectors of $\R^k$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write $d=x-y$ and form the nonnegative numbers
+\[
+       \alpha_i=\max_{b\in\E(F_i)}d_i(b),\qquad
+       \beta_i=-\min_{b\in\E(F_i)}d_i(b).
+\]
+The extrema are attained at binary effects by Lemma~\ref{l:binary},
+since $F_i$ is sharp. Extend such an effect by zero on the other parts
+of the join. The resulting effect on $F$ is binary, so
+\eqref{e:width} makes the two numbers integers. Complementation gives
+$d_i(\one)=\alpha_i-\beta_i$. Hence the sums of the two sets of
+numbers agree. Choosing a maximizing effect in every block at once
+and using the width inequality gives
+\[
+                 \sum_i\alpha_i=\sum_i\beta_i\le1.
+\]
+The common sum cannot vanish since the effects span all affine
+functions and $d\ne0$. Both sums equal one.
+
+If the contributions occur in the same block we get the first
+alternative. Otherwise the positive block defines a functional of
+mass one which is nonnegative on all nonnegative affine functions,
+by rescaling them into the effect interval. Such a functional is
+evaluation at a point of $F_i$. Indeed its values on affine coordinates
+determine a point in $\aff F_i$, and the facet inequalities put this
+point in $F_i$. Every normalized facet slack takes a binary value at
+that point by \eqref{e:width}. In a convex representation by vertices,
+every contributing vertex must have exactly the same values on all
+those slacks. Since they separate points, the representation is a
+single vertex. For a point part the assertion is immediate. Apply
+the same argument to the negative of the other block.
+\end{proof}
+
+\subsection{Organizing the mass vectors}
+
+Partition the top vertices into classes of equal mass vector.
+Within any one class all differences are supported in the same
+block, unless the class is a singleton. Indeed, two differences
+from one fixed point supported in distinct blocks would have a
+difference supported in two blocks, contrary to Lemma~\ref{l:root}.
+
+We record why no block can be constant on the entire top. If $A$ is
+a point then $P$ is a pyramid. Otherwise let $I$ be the nonempty set
+of varying blocks. Translate the top inside $H$ to set all its
+constant blocks to zero, compensating the mass by a translation in
+one varying block. By the shear observation after
+Corollary~\ref{c:twolayers} this does not change the affine type of
+$P$. In $V\oplus\R$, with the extra coordinate denoting height, all
+points have total mass one. The top together with the bottom parts in
+$I$ is supported in $(\bigoplus_{i\in I}V_i)\oplus\R$. The remaining
+bottom parts lie in the complementary summands. Their spans are
+independent and total mass is a homogenizing coordinate. If any
+block were constant, this would be a nontrivial join decomposition
+of $P$. In particular there is more than one mass class.
+
+Subtract one of the mass vectors from all of them. By
+Lemma~\ref{l:root} each resulting nonzero vector is a root $e_i-e_j$,
+and the difference of any two distinct roots in this list is a root.
+Two such roots must have a common positive index or a common negative
+index, by inspecting the coordinates. If two have the same positive
+index and different negative indices, a third must share their
+positive index. The reversed statement is identical. Including the
+subtracted vector again, we may therefore write the mass vectors as
+\begin{equation}\label{e:classes}
+              b+\sigma e_i\quad (i\in I),\qquad \sigma\in\{1,-1\},
+\end{equation}
+for a set of class indices $I$ and a common $b$. This also works for just
+two classes. A block outside $I$ is constant across different classes
+by Lemma~\ref{l:root}, and hence within a class by comparison with any
+other class. We conclude that $I=\{1,\ldots,k\}$.
+
+For $k\ge3$ consider block $i$. All top points outside class $i$
+have the same $i$th coordinate. This follows first across two distinct
+outside classes by Lemma~\ref{l:root}, then within one by comparison
+with a second outside class. Denote the common coordinate by $c_i$.
+For each $x$ in class $i$, comparison with any other class now gives
+\[
+                       x=c+\sigma\delta_p,\qquad p\in\V(F_i),
+                 \quad c=(c_1,\ldots,c_k).
+\]
+The formula includes the other coordinates because $x$ lies outside
+all other classes.
+
+\subsection{The two-part exception}\label{s:double}
+
+Suppose $k=2$. Name the classes $X,Y$ so that $m(x)-m(y)=e_1-e_2$
+for $x\in X$, $y\in Y$. If $X$ varies only in the first block and
+$Y$ only in the second, subtract the first coordinate common to $Y$
+and the second common to $X$. Lemma~\ref{l:root} leaves positive
+vertex evaluations in the respective parts. If the roles of the
+blocks are interchanged, it leaves negative evaluations with the
+class labels interchanged. A singleton can be assigned either block.
+
+The only unresolved case occurs when both classes vary in the same
+block. Relabel the blocks and interchange the
+classes together if needed so that this is the first block. The
+second coordinate of each class is constant. Lemma~\ref{l:root}
+therefore gives
+\begin{equation}\label{e:double}
+           x-y=\delta_{r(x,y)}-\delta_q,\qquad
+           r(x,y)\in\V(F_1),\quad q\in\V(F_2)
+\end{equation}
+with $q$ fixed. Pairwise comparisons alone do not yet give the
+desired description. We now use extension from a different face.
+
+\begin{lemma}\label{l:double}
+The case in \eqref{e:double} with both classes varying in the first
+block is impossible.
+\end{lemma}
+\begin{proof}
+Choose binary effects $a,b$ on $F_1$ detecting variation in $Y,X$,
+respectively. They exist since binary effects span $\A(F_1)$.
+In \eqref{e:double} the array $a(r(x,y))$ is a sum of a function
+of $x$ and a function of $y$. All entries are binary. Variation in
+$y$ therefore uses the full width one and leaves no variation in $x$.
+The same reasoning for $b$ gives
+\[
+             a(r(x,y))=A_y,\qquad b(r(x,y))=B_x ,
+\]
+where both families attain zero and one. Choose $x_i,y_i$ with
+$B_{x_i}=A_{y_i}=i$ for $i=0,1$, and write $r_{ij}=r(x_i,y_j)$.
+
+The table prescribes two affine functions on $P$. The first will
+expose the face on which the second fails to extend as an effect.
+\[
+\begin{array}{c@{\qquad}cc@{\qquad}cc}
+ \toprule
+ &\multicolumn{2}{c}{\text{bottom}}&\multicolumn{2}{c}{\text{top}}\\
+ &F_1&F_2&x\in X&y\in Y\\
+ \midrule
+ h&a&0&1&1-A_y\\
+ g&b&1&B_x-1&0\\
+ \bottomrule
+\end{array}
+\]
+To check affinity, first extend the data in the two bottom columns
+with height coefficient zero. The required top differences across classes
+are $A_y$ and $B_x-1$, exactly the differences given by
+\eqref{e:double}. Since each point of $X$ is compared with every
+point of $Y$, there is just one additive constant left on the top
+for each function. A multiple of height supplies it.
+
+The function $h$ is an effect. On the face $Z=\{h=0\}$ the function
+$g$ is also an effect, since the top vertices there are in $Y$.
+Use points in the appropriate layers in the following affine identity,
+suppressing evaluation signs on bottom vertices.
+\begin{equation}\label{e:four}
+              r_{11}-x_0=r_{10}-r_{00}+q-y_1 .
+\end{equation}
+Indeed $r_{11}-q=x_1-y_1$ and $r_{10}-r_{00}=x_1-x_0$ in
+horizontal coordinates. The heights agree as well. The four points
+on the right of \eqref{e:four} belong to $Z$. Every affine extension
+of $g|_Z$ must therefore have difference $1-0+1-0=2$ on the left.
+This is impossible for an effect. The proof imposed no dimension
+condition on $F_2$.
+\end{proof}
+
+We have proved the following description, which we state in ordinary
+horizontal coordinates to keep track of translations in both signs.
+
+\begin{proposition}\label{p:orientation}
+Under the standing counterexample assumptions, there are nonempty
+sets $S_i\subseteq\V(F_i)$ and a sign $\sigma\in\{1,-1\}$ such that,
+after a shear,
+\[
+         A=\sigma C,\qquad
+         C=\conv\bigcup_i S_i=(\conv S_1)*\cdots*(\conv S_k).
+\]
+Here the sign is applied after fixing an origin in $\aff F$.
+\end{proposition}
+\begin{proof}
+The class argument and Lemma~\ref{l:double} give all top vertices
+as $c+\sigma\delta_p$, with at least one point selected in each
+part. If $o\in H$ is the horizontal origin, this reads
+$x-o=c+(\sigma-1)o+\sigma(\delta_p-o)$. The vector
+$c+(\sigma-1)o$ has total mass zero. Remove it by a shear and take
+convex hulls.
+\end{proof}
+
+\section{The two orientations}\label{s:signs}
+
+We finish the induction by showing that no vertex of $F$ can be
+omitted in Proposition~\ref{p:orientation}. Both signs give the same
+widths. Extension from a suitable face distinguishes them.
+
+We use the following elementary convention. An affine function $u$
+on the bottom can be assigned values $\sigma u(z)+b$ at all the
+corresponding top points $(\sigma z,1)$, for any common constant $b$.
+Indeed the affine function on the whole space is
+\[
+                  u(w)+t\bigl(b+(\sigma-1)u(0)\bigr).
+\]
+For a reflected top the correction to the constant term is essential.
+
+\subsection{The reflected top}
+
+Suppose $A=-C$ and that in one part $B=F_i$ the selected vertices
+form a proper subset $S=S_i$. We claim that some facet $G$ of $B$
+misses both a selected vertex $z$ and an omitted vertex $x$.
+If this fails, each facet slack is supported on just one side of
+the partition $S,\V(B)\setminus S$. Since the slacks span $\A(B)$,
+zeroing the coordinates on either side preserves the space of affine
+values on $\V(B)$. Any affine function on the hull of one side
+extends affinely to $\aff B$, and we can now zero the other side.
+Thus affine functions on the two hulls could be prescribed
+independently. This would split $B$ as a nontrivial join. Notice
+that the assumption of a proper selection makes $\dim B>0$.
+
+Let $a$ be the normalized slack of $G$ in $B$. On the bottom use
+$a$ on $B$ and one on all other parts. On the top assign the
+complementary values. This defines an effect by the convention above.
+Its zero face $Z$ has bottom $G$ and contains the reflected copies of
+$z$ and of any selected vertex $y$ in another part. We used here that
+$a(z)=a(x)=1$ by two-levelness of $B$.
+
+Choose an affine function $u$ on $B$ with $u(x)>1$ and with all
+other vertex values in $[0,1]$. To do so, strictly expose $x$ and
+rescale the values at the remaining vertices into $[0,1]$ with
+maximum one. If they are constant, set them to zero and set the
+value at $x$ to two. Put $u=0$ on the other parts and use complementary
+values on the top. The resulting affine function restricts to an
+effect on $Z$, since $x$ has no top copy.
+
+Suppose this effect extends to an effect on $P$ with bottom values $v$.
+On $B$ we have $v=u+c a$ for some $c$, since $v$ and $u$ agree on
+the facet $G$. Comparing the two specified top copies cancels the
+height coefficient. Thus
+\[
+            v(z)-v(y)=u(z)-u(y),\qquad c=v(y)\ge0 .
+\]
+It follows that $v(x)=u(x)+c>1$, a contradiction. Therefore $C=F$,
+and $\conv((F,0)\cup(-F,1))$ is centrally symmetric.
+
+\subsection{The unreflected top}
+
+Suppose $A=C$. Now every selected vertex has a vertical copy on the
+top. We first show that selection is given by a single affine
+indicator on the bottom.
+
+\begin{lemma}\label{l:indicator}
+If $C\ne F$, there is an affine function $h$ on $F$ equal to one
+on all selected vertices and zero on all omitted vertices.
+\end{lemma}
+\begin{proof}
+Write the normalized facet slacks of $P$ as $h(w)+ct$. Both bottom
+and top vertex values are binary. A negative $c$ forces $c=-1$ and
+$h=1$ at every selected vertex. There must be such an inequality,
+since otherwise the intersection of all facet half-spaces would be
+unbounded upwards. Inequalities with $c\ge0$ hold automatically at
+$(w,1)$ for $w\in F$. It follows that
+\begin{equation}\label{e:intersect}
+      C=\{w\in F:h(w)=1\text{ for every normalized slack }h-t\}.
+\end{equation}
+
+Fix one such slack $h-t$. For an omitted vertex $x\in F_i$, choose
+another slack $k'-t$ with $k'(x)=0$ by \eqref{e:intersect}.
+Indeed $x$ cannot be in the convex hull of the other vertices.
+Suppose $h(x)=1$. Prescribe an affine objective on the bottom by
+taking $h-k'$ on $F_i$ and $-2h$ on the other parts, and add $t/2$.
+The objective takes value one at $x$ and minus two at a selected
+bottom vertex in a different part. On the bottom of the facet
+$\{h-t=0\}$ its values lie in $[-1,0]$. On the top its vertex
+values are $1/2$ and $-3/2$, since $h=k'=1$ on all selected vertices.
+The facet thus misses both extrema. Lemma~\ref{l:coverage} gives a
+contradiction, proving $h(x)=0$ for every omitted vertex.
+\end{proof}
+
+Assume that $S_i$ is a proper selection in $F_i$. Let $h_i$ agree
+with the indicator $h$ of Lemma~\ref{l:indicator} on $F_i$ and be zero on all other parts,
+using zero height coefficient. Then $Z=\{h_i=0\}$ is a face. Take
+any $b\in\E(F_i)$, put it equal to zero on the other parts and
+consider $b+t$ on $Z$. It is an effect there. In fact the only
+top vertices in $Z$ are above selected vertices of other parts.
+
+An extending effect has height coefficient one, because $Z$ contains
+a vertical pair from another part, with prescribed values zero and
+one. Its bottom values must therefore vanish on every selected vertex
+of $F_i$ and coincide with $b$ at every omitted vertex there. In
+$\A(F_i)^*$ consider the two spans
+\[
+        U=\lin\{\delta_p:p\in S_i\},\qquad
+        V'=\lin\{\delta_p:p\in\V(F_i)\setminus S_i\}.
+\]
+For $\xi\in U\cap V'$ evaluation on the bottom restriction to $F_i$
+gives both zero and $\xi(b)$. As $b$ ranges over a spanning set, this
+forces $\xi=0$. Independence of the two homogenized spans splits
+$F_i$ as a nontrivial join, which is impossible. Thus $C=F$ and
+$P$ is a prism.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{t:main}
+and Corollary~\ref{t:symm}]
+The reflected case would give central symmetry, already settled in
+Proposition~\ref{p:central}. The unreflected case would give a product.
+This rules out the last possible facet of a counterexample. The
+induction of Section~\ref{s:plan} proves that every sharp polytope
+lies in $\HH$ and that every centrally symmetric sharp polytope is
+Hanner up to translation. The converse is Lemma~\ref{l:class}.
+Proposition~\ref{p:equiv} supplies the equivalence with equality
+and the factor $2^d$ in the symmetric statement follows from
+$P-P=2P$.
+\end{proof}
+
+For instance, in dimension two a sharp quadrilateral must have each
+pair of opposite edges parallel by two-levelness. Every parallelogram
+is a product of segments up to affine equivalence. This proves the
+claim about quadrilaterals in the introduction.
+
+\section{Two facet inequalities detect a positive deficit}\label{s:test}
+
+The structural proof is complete. We now return to the quantitative
+question suggested by Figure~\ref{fig:trap}. For a two-level
+polytope, how large a portion of a face's effect body must be lost
+if any extension fails? We shall find a pair of vertices above a
+facet at which the prescribed difference of values is two.
+
+\subsection{An obstruction from incidences}
+
+For a facet $A$ of a two-level polytope $P$ the vector of values of
+$s_A$ on $\V(P)$ is the indicator of $\V(P)\setminus\V(A)$. We call
+this vector a slack row. If $J$ is a facet of a positive-dimensional
+face $F$, then $s_J$ on $F$ is the restriction of some global slack
+$s_A$. Indeed choose a vertex of $F$ outside $J$ and a facet $A$ of
+$P$ containing $J$ but missing that vertex. Such an $A$ exists because
+a face is the intersection of the facets containing it. Maximality
+gives $F\cap A=J$, and the values off $J$ are one. This also proves
+that two-levelness passes to faces.
+
+\begin{lemma}\label{l:two}
+For a two-level polytope $P$, failure of sharpness is equivalent to
+the existence of the configuration \eqref{e:forbid}. In case of failure
+one can choose $Q$ inclusion-minimal among nonsharp faces and find
+$x,y\in\V(Q)\setminus\V(F)$ such that
+\begin{equation}\label{e:witness}
+      g=s_A+s_B,\qquad g|_F\in\E(F),\qquad g(x)-g(y)=2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+If \eqref{e:forbid} holds, choose $x$ outside $F,A,B$ and $y$ in
+$A\cap B$ outside $F$, both vertices of $Q$. Then $g$ satisfies
+\eqref{e:witness}, since its two rows cannot both equal one on a
+vertex of $F$. Any affine function on $Q$ agreeing with $g$ on $F$
+differs from it by a multiple of the normalized slack of $F$ in $Q$.
+This slack equals one at $x$ and $y$. The difference two is therefore
+unavoidable, precluding an effect extension.
+
+Conversely, let $Q$ be an inclusion-minimal nonsharp face of $P$.
+Some facet $F$ of $Q$ has an effect which fails to extend to $Q$,
+since extension through each successive facet would give sharpness.
+The image of the restriction map on effects is convex, so some
+extreme effect $f$ on $F$ fails to extend. It is binary by
+Lemma~\ref{l:binary}, and it is nonconstant.
+
+We can write $f$ as a sum of normalized facet slacks of $F$ with
+pairwise disjoint supports on $\V(F)$. To see this, choose a facet of
+$F$ containing the zero face of $f$. Its slack is one only where $f$
+is one. Subtract the slack. The remainder is still binary and has
+strictly smaller support. It retains the original zero vertices, so
+iteration terminates at zero.
+
+Lift each summand to one slack row of $P$ and sum the lifts, obtaining
+an affine function $G$. On $Q$ all extensions of $f$ have the form
+$G|_Q+c s_F$, where $s_F$ is the normalized slack in $Q$. On vertices
+outside $F$ this adds the same constant. No shift into $[0,1]$ is
+possible, so $G(x)-G(y)>1$ for two such vertices. The rows are binary.
+At least two rows must increase from zero at $y$ to one at $x$.
+Their supports on $F$ are disjoint, giving the required facets $A,B$
+and \eqref{e:forbid}.
+\end{proof}
+
+In Lemma~\ref{l:squares} the obstruction can be seen in the same
+coordinates. With $F=\{x_2+x_3=1\}$ in $S$, use the two functions
+$x_1$ and $1-x_3-x_4$. They are nonnegative on $S$ and each zero set
+is a facet. For the first use $0,e_2,e_3,e_4$, and for the second
+use $e_3,e_4,e_1+e_3,e_2+e_4$. Their sum is binary on $F$ and takes
+values two and zero at $e_1,e_4$. Thus the same four-dimensional
+example explains the incidence obstruction and the symmetric
+induction.
+
+\subsection{From one pair of rows to volume loss}
+
+\begin{lemma}\label{l:cap}
+For the pair $F\subset Q$ in \eqref{e:witness}, with $q=\dim Q$,
+\[
+                        1-r(F,Q)\ge 2^{-q}.
+\]
+\end{lemma}
+\begin{proof}
+Define a linear functional $\varphi$ on $\A(F)$ by taking the
+difference of the values at $x,y$ of any affine extension to $Q$.
+It is well defined by the equal heights of $x,y$, and it vanishes on
+constants. It has value two at $f_0=g|_F$. Every extendible effect
+belongs to the strip $|\varphi|\le1$.
+
+The involution $f\mapsto1-f$ preserves $\E(F)$ and reverses
+$\varphi$. The half $\varphi\ge0$ of the effect body therefore has
+half its volume. The homothety
+\[
+                 f\longmapsto \tfrac12(f_0+f)
+\]
+takes this half into the cap $\varphi\ge1$ of the same body. Its
+volume factor is $2^{-q}$, since $\dim\A(F)=q$. Reflecting supplies
+the same lower bound for the opposite cap. As the cutting hyperplanes
+are null, the two caps together have at least the stated fraction
+outside the strip.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:inc}]
+The characterization follows from Theorem~\ref{t:main},
+Corollary~\ref{c:twolayers} and Lemma~\ref{l:two}. In case of failure
+take the minimal $Q$ there. Its facet $F$ is sharp, so
+$W(F)=\Phi(F)\ge q!$. The last inequality follows by induction since
+an $r$-polytope has at least $r+1$ facets. By \eqref{e:local} and
+Lemma~\ref{l:cap},
+\[
+                        \Delta(Q)\ge 2^{-q} q!.
+\]
+There are at least $(d-q)!$ saturated chains from $Q$ to $P$. For
+example, in each positive codimension $s$ there are at least $s$
+facets of the current polytope containing $Q$, since their normals
+span the annihilator of the direction space of $Q$. Descend one
+facet at a time. With the multiplicity in Remark~\ref{r:flags}
+we obtain
+\[
+       D(P)\ge \frac{(d-q)!\,q!}{2^q}
+          =\frac{d!}{\binom dq 2^q}
+          \ge\frac{d!}{3^d},
+\]
+using the binomial theorem in the last step.
+\end{proof}
+
+\subsection{Returning to the trapezoid}
+We can now check the normalization and the role of two-levelness in
+one example. For $0<r\le1$ set
+\[
+     P_r=\conv\{(-1,0),(1,0),(-r,1),(r,1)\}.
+\]
+The short base $F$ is the top one. As in Example~\ref{ex:trap}, its
+extendible pairs satisfy $|a-b|\le r$. The two excluded triangles have
+combined area $(1-r)^2$ in endpoint coordinates. Since $W(F)=2$, the
+contribution of $F$ to \eqref{e:local} is $2(1-r)^2$.
+
+Does this account for the whole deficit? We can compute it directly.
+The area of $P_r$ is $1+r$. Testing vertex differences against
+$(u,v)$ gives
+\[
+    (P_r-P_r)^\circ
+      =\{(u,v):2|u|\le1,\ (1+r)|u|+|v|\le1\}.
+\]
+The first bound comes from the long base and the second from
+differences between the two layers. Hence
+\[
+     |(P_r-P_r)^\circ|
+         =4\int_0^{1/2}\bigl(1-(1+r)u\bigr)\,du
+         =\frac{3-r}{2}.
+\]
+The four edges give eight flags, so
+\[
+    \Phi(P_r)-W(P_r)=8-2(1+r)(3-r)=2(1-r)^2 .
+\]
+Thus the entire loss occurs at the short base. Taking $r=1/2$
+recovers Figure~\ref{fig:trap} up to an affine change of coordinates.
+Letting $r$ tend to one from below shows that no positive uniform gap
+can hold for all quadrilaterals, even with fixed face lattice.
+
+\clearpage
+\section{Scope of the formal verification}\label{s:formal}
+
+The main statements can be checked in the
+\href{\leanrepo/Lean}{Lean source at revision \texttt{cd16445}} with
+Lean~4.33.1 and \href{https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474}{mathlib revision \texttt{0df444a}}.
+The links below point to the files at that revision. Declaration
+names are relative to the namespace \texttt{Winter}.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Statement & File & Declaration\\
+\midrule
+\eqref{e:winter} & \leanfile{WinterAllFaces} & \texttt{all\_flag\_inequality}\\
+Prop.~\ref{p:equiv} & \leanfile{WinterAllFaces} & \texttt{all\_flag\_equality\_iff}\\
+Thm.~\ref{t:main}, (ii)$\Leftrightarrow$(iii) & \leanfile{WinterClassification} & \texttt{extension\_iff\_hannerFace}\\
+Thm.~\ref{t:main}, (i)$\Leftrightarrow$(iii) & \leanfile{WinterClassification} & \texttt{conjecture\_3\_ii}\\
+Cor.~\ref{t:symm} & \leanfile{WinterClassification} & \texttt{conjecture\_3\_i}\\
+Thm.~\ref{t:inc}, criterion & \leanfile{WinterIncidence} & \texttt{hannerFace\_iff\_incidence}\\
+Thm.~\ref{t:inc}, gap & \leanfile{WinterFlagGap} & \texttt{two\_level\_flag\_gap}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Conventions.}
+The volume statements are for a finite hull spanning a real
+finite-dimensional Euclidean space. An embedded polytope of smaller
+dimension must first be put in intrinsic coordinates. The extension
+theorem only needs a nonempty finite hull. The file
+\leanfile{WinterAllFaces} identifies convex faces defined by the
+open-segment property with exposed faces, compares the corresponding
+maximal chains and verifies the affine equivalence on spans used in
+the definition of $\HH$.
+
+\paragraph{Proof routes.}
+The formal classification uses a least counterexample, affine
+retractions and a criterion matching vertices across layers. In
+Sections~\ref{s:induction}--\ref{s:centralfacet} we give direct arguments
+with parallel slices and spaces of facet normals. The table records
+the common conclusions. Some intermediate arguments in the text
+therefore have no literal counterpart in Lean. The mathematical proof
+above can be read independently of the code.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Aprile}
+M.~Aprile, M.~Conforti, Y.~Faenza, S.~Fiorini, T.~Huynh and
+M.~Macchia,
+Slack matrices, $k$-products, and $2$-level polytopes,
+\emph{Discrete Appl. Math.} \textbf{354} (2024), 199--213.
+\DOI{10.1016/j.dam.2022.07.028}.
+
+\bibitem{Asimow}
+L.~Asimow,
+\href{https://msp.org/pjm/1970/35-1/pjm-v35-n1-p03-s.pdf}{Extensions of continuous affine functions},
+\emph{Pacific J. Math.} \textbf{35} (1970), 11--21.
+
+\bibitem{FVW}
+D.~Faifman, C.~Vernicos and C.~Walsh,
+Volume growth of Funk geometry and the flags of polytopes,
+\emph{Geom. Topol.} \textbf{29} (2025), 3773--3811.
+\DOI{10.2140/gt.2025.29.3773}.
+
+\bibitem{Hanner}
+O.~Hanner, Intersections of translates of convex bodies,
+\emph{Math. Scand.} \textbf{4} (1956), 65--87.
+\DOI{10.7146/math.scand.a-10456}.
+
+\bibitem{LX}
+Y.~Lian and F.~Xue, A note on consequences of Mahler's inequalities,
+preprint (2026), \arX{2610.34396}.
+
+\bibitem{Lima}
+{\AA}.~Lima, Intersection properties of balls in spaces of compact operators,
+\emph{Ann. Inst. Fourier (Grenoble)} \textbf{28} (1978), no.~3, 35--65.
+\DOI{10.5802/aif.700}.
+
+\bibitem{Winter}
+M.~Winter, A relation between Mahler volume and flag number for convex
+polytopes, preprint (2026), \arX{2610.09990}.
+\end{thebibliography}
+\end{document}
