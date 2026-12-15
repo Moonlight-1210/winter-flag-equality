@@ -1,6 +1,6 @@
 # Five scalar observations and a rank-two operator
 
-*Research note, 15 December 2026. All spaces are real. [NumericalFive.lean](../Lean/NumericalFive.lean) checks the sequence-space result, the exact radius and the robust inequalities below. The transfer to a compact convex set uses an additional paper argument.*
+*Research note, 15 December 2026. All spaces are real. [NumericalFive.lean](../Lean/NumericalFive.lean) checks the sequence-space result, the exact radius and the robust inequalities below. For the related system of interval means the compact convex realization is proved in [NumericalRealization.lean](../Lean/NumericalRealization.lean).*
 
 ## 1. Statement
 

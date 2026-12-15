@@ -1,6 +1,6 @@
 # Simultaneous constraints and finite interpolation below one half
 
-*Research draft, 15 December 2026. All spaces are real. Sections 1–3 have Lean counterparts. Section 4 is a mathematical proof using the verified finite inequalities. The last section discusses scope and priority.*
+*Research draft, 15 December 2026. All spaces are real. Sections 1–4 present the three-observation argument. Sections 6–7 improve the endpoint and give a machine-checked realization on a fixed extreme boundary. Section 5 specifies the scope of the formalization.*
 
 ## 1. A dimension-free interval
 
@@ -19,9 +19,9 @@ Assume $X\ne0$. Let $R:X\to Z$ be bounded and $q_i$ continuous scalar functional
 $$
                    [9/20,\ 10/21].
 $$
-Three constraints suffice for the upper bound. A norm-one operator of rank two whose cube vanishes witnesses the upper estimate. In particular the minimum $1/2$ in the scalar atomless example of [the first note](NumericalIndex.md) does not extend to this class.
+Three constraints suffice for the upper bound. A norm-one operator of rank two whose cube vanishes witnesses the upper estimate. In particular the minimum $1/2$ in the scalar atomless example of [the first note](NumericalIndex.md) does not extend to this class. Section 6 lowers the upper bound to $28/59$ using five observations.
 
-**Theorem 2.** There is a compact metrizable convex set $K$ such that every nonempty finite set of extreme points spans an exposed simplex face, these are all the nonempty finite-dimensional faces, and every affine effect on any of them extends to a continuous affine effect on $K$. Yet $9/20\le n(A(K))\le10/21$. Here $A(K)$ carries the supremum norm. The topology of the extreme boundary, the poset of finite-dimensional faces, their affine types and the extension property can all be kept fixed while the numerical index varies through $[10/21,1]$.
+**Theorem 2.** There is a compact metrizable convex set $K$ such that every nonempty finite set of extreme points spans an exposed simplex face, these are all the nonempty finite-dimensional faces, and every affine effect on any of them extends to a continuous affine effect on $K$. Yet $9/20\le n(A(K))\le10/21$. Here $A(K)$ carries the supremum norm. The topology of the extreme boundary, the poset of finite-dimensional faces, their affine types and the extension property can all be kept fixed while the numerical index varies through $[10/21,1]$. The stronger result in Section 7 realizes every value in $[28/59,1]$ with these properties.
 
 ## 2. The coordinate estimate
 
@@ -120,11 +120,21 @@ $$
 $$
 The robust estimate and the active-coordinate argument imply $v(T)\le10/21$. The base estimate and the cube property give $n(X_1)\ge9/20$. At $s=0$ the isolated functionals have norms at most $1+2\delta$ with respect to the base norm. Therefore $\|T\|\le(1+2\delta)v(T)$ on $X_0$.
 
-**Affine realization.** Let $K_s$ be the state space of $X_s$, with the weak-star topology. It is compact metrizable by separability. Each state is represented by a probability measure on $\Omega$ by norm-preserving extension to $C(\Omega)$. The canonical copy of $X_s$ is all of $A(K_s)$. Indeed it is isometric and closed. A signed measure separating a missing continuous affine function from this copy would have positive and negative parts of equal mass and equal barycenters after normalization. They integrate every continuous affine function equally, by approximation with finite probabilities. This is impossible.
+**Affine realization.** Here is the argument used in the formalization. For any closed real unital subspace $X\subset C(\Omega)$ with strict finite interpolation, write $\delta_\omega$ for evaluation and let $K$ be their weak-star closed convex hull in $X^*$. This equals the state space $\{p:\|p\|\le1,\ p(1)=1\}$. Indeed for each such $p$ and $u\in X$,
+$$
+ p(u)+\|u\|\le\|u+\|u\|\mathbf1\|=\max_\Omega u+\|u\|.
+$$
+Separation proves the inclusion in $K$, and the reverse inclusion follows by convexity and closedness. Compactness follows by Banach–Alaoglu, and metrizability from separability of $X$.
 
-The extreme states are precisely evaluations. Every evaluation is exposed by the strict interpolation already proved. Conversely the representing probability of an extreme state is concentrated on evaluations equal to that state. For if a continuous affine coordinate has nonconstant values with positive probability, splitting at an intermediate level gives a nontrivial decomposition of the state. A countable dense family of coordinates suffices. The resulting evaluation map is a homeomorphism of $\Omega$ onto the extreme boundary.
+Evaluation embeds $X$ isometrically in $A(K)$. To prove surjectivity, fix $f\in A(K)$ and $\varepsilon>0$. Its graph and the translate of the graph by $(0,\varepsilon)$ are disjoint compact convex sets in the product of $X^*$ with the weak-star topology and $\mathbb R$. Separation yields $u\in X$ and $c,d\in\mathbb R$ such that
+$$
+     p(u)+cf(p)<d<p(u)+c(f(p)+\varepsilon)\qquad(p\in K).
+$$
+In particular $c>0$, and $(d\mathbf1-u)/c$ approximates $f$ uniformly within $\varepsilon$. Completeness gives the assertion.
 
-Each finite set of evaluations is linearly independent and its convex hull is exposed by prescribing 1 exactly there. Any nonempty finite-dimensional face $F$ equals $K_s\cap\operatorname{aff}F$: for a relative interior point of $F$, every point of that intersection can be continued through it a little way into $F$, so the face condition applies. Thus $F$ is compact and its extreme points are extreme in $K_s$. There are only finitely many by independence. This proves the assertion on all finite-dimensional faces, and interpolation extends their effects by rescaling.
+Every extreme state is an evaluation by Milman's converse. For a direct argument, a point outside the compact set of evaluations is excluded by each member of a suitable finite cover of that set by relatively open half-spaces whose closures still exclude the point. Intersect the closed half-spaces with $K$. Their union has compact convex hull, since it is a finite union of compact convex sets before taking the hull. This hull must equal $K$, so its extreme points lie in the union. Conversely strict interpolation at a singleton exposes the evaluation there. Interpolation of coordinate vectors proves linear independence of the evaluations, hence also injectivity. Compactness gives a homeomorphism of $\Omega$ onto the extreme boundary.
+
+Prescribe one on a finite nonempty subset of $\Omega$ and strict inequality elsewhere. All extreme points of the maximizing face lie among these evaluations, so Krein–Milman identifies the face with their simplex. For any nonempty face $F$ one has $F=K\cap\operatorname{span}F$. Indeed every $p$ in the intersection can be written as $ax-by$ with $x,y\in F$, $a,b>0$. Evaluating at the order unit gives $a-b=1$. The equality $x=(p+by)/a$ now implies $p\in F$. In finite affine dimension the span is finite-dimensional and closed, hence $F$ is compact. Its extreme points belong to the independent evaluation family, so there are finitely many. Krein–Milman gives the claimed classification without assuming closedness. Rescaling the values of an affine effect at these vertices to $[-1,1]$, interpolating, and rescaling back gives its extension.
 
 **Filling the interval.** The norm on the fixed vector space $Z$ varies continuously in $s$ in uniform multiplicative distance, since the differences of the isolated functionals are bounded by a constant times $|s-s'|$ on its unit ball. For completeness here is a quantitative proof of continuity. Let $\|T\|=1$, $\|x\|=1$, $h>0$, $y=x+hTx$ and take a norming functional $\phi$ at $y$. Then
 $$
@@ -145,7 +155,9 @@ Consequently these spaces realize every numerical index from $10/21$ to $1/(1+2\
 
 ## 5. Scope
 
-The lower bound concerns systems satisfying all three hypotheses of Theorem 1. We have no universal lower bound under finite interpolation alone. The sequence construction in Section 3 and the integral construction in Section 4 are different spaces. The former, including completeness, is formalized. For the latter the robust finite inequalities and uniform numerical estimate are machine checked. For the five-coordinate version below, [NumericalMeanFive](../Lean/NumericalMeanFive.lean) also proves completeness, inclusion of the constants, strict finite interpolation and the numerical bounds. The state-space interpretation is a paper proof.
+The lower bound concerns systems satisfying all three hypotheses of Theorem 1. We have no universal positive lower bound under finite interpolation alone. The three-observation sequence construction in Section 3 and the integral construction in Section 4 are different spaces. Lean checks the sequence example, including completeness. For the integral model [NumericalMean](../Lean/NumericalMean.lean) and [NumericalMeanGraph](../Lean/NumericalMeanGraph.lean) prove the underlying interpolation and operator estimates. The specialization with a complete path of state spaces uses five observations. The separate three-observation integral model and the optional switch to scalar graphs at the end of Section 4 are paper arguments.
+
+The machine-checked state-space argument applies to closed real unital function systems with the indicated interpolation property. [NumericalMilman](../Lean/NumericalMilman.lean) and [NumericalStates](../Lean/NumericalStates.lean) identify the states and the extreme boundary. [NumericalStateFaces](../Lean/NumericalStateFaces.lean) classifies finite-dimensional faces and extends their effects. [NumericalKadison](../Lean/NumericalKadison.lean) identifies the entire space of continuous affine functions by separating graphs, and [NumericalContinuity](../Lean/NumericalContinuity.lean) verifies the quantitative continuity estimate. The proof uses no assertion about arbitrary infinite-dimensional faces.
 
 The relation of numerical index to rich subspaces of continuous functions, lushness and duality has been studied by [Boyko, Kadets, Martín and Werner](https://page.mi.fu-berlin.de/werner/preprints/miguelvovakostya.pdf) and [Kadets, Martín, Merí and Shepelska](https://www.ugr.es/~mmartins/Curriculum/Papers/2009-KadetsMartinMeriShepelska.pdf). Our comparison concerns exact finite interpolation including isolated points and a uniform bound under the specified simultaneous constraints. No priority claim is made for the perturbation or continuity principles. The novelty of the quantitative statements remains under review.
 
@@ -154,10 +166,14 @@ The relation of numerical index to rich subspaces of continuous functions, lushn
 
 The [five-coordinate version](../Lean/NumericalFive.lean) sharpens the upper endpoint to $28/59$. Take the same construction with $\ell_\infty^5$, $r=28/59$, $A=59/28$ and two pairs of rows with $(B,C)=(58/33,29/40),(15/11,14/15)$. The second scalar coordinate maps to the cube in direction $(0,-1,1,-1,1)$, multiplied by $r$. The verified tolerance is $1/50000$. The numerical radius of the displayed sequence operator equals $r$ since taking the constant input $(1,0,0)$ also forces this lower bound by the base estimate. Equality of the **space index** with $r$ is open here.
 
-In Section 4 one can therefore use $|J|=20$, five isolated points and $\delta=1/100000$. All five functionals have value one on the order unit. The constant vector construction still realizes the enlarged cube, and on output constant functions all perturbations again cancel. The same paper proof realizes $[28/59,1]$ with a common extreme boundary consisting of forty interval copies and five isolated points.
+In Section 4 one can therefore use $|J|=20$, five isolated points and $\delta=1/100000$. All five functionals have value one on the order unit. The constant vector construction still realizes the enlarged cube, and on output constant functions all perturbations again cancel. [NumericalMeanFive](../Lean/NumericalMeanFive.lean) verifies completeness, constants, interpolation and the index bounds for the resulting integral model.
 
 
 ## 7. A direct path to the entire interval
 
 In the five-coordinate model replace the fixed $\delta$ in the graph equation by $s\delta$, retaining the factor $s$ on the original perturbation. At $s=0$ the extra constraints are redundant and the base estimate gives numerical index one. At every positive $s$ the strict margin on the intervals survives, and at $s=1$ the upper estimate is unchanged. By continuity the path realizes $[28/59,1)$ at positive parameters. Use the whole $C(\Omega)$ for the endpoint one. This avoids switching to the scalar example in the last step. [NumericalMeanPath](../Lean/NumericalMeanPath.lean) and [NumericalBoundary](../Lean/NumericalBoundary.lean) prove the assertion for closed unital subspaces of the same real continuous-function space with strict finite interpolation. The fixed-perturbation path is retained for the [common extension profile](ThresholdFaces.md).
+
+**Realization theorem.** Let $\Omega$ be the disjoint union of forty closed unit intervals and five isolated points. For every $r\in[28/59,1]$ there is a compact metrizable convex set $K_r$ with $n(A(K_r))=r$. Its extreme boundary is homeomorphic to $\Omega$ and affinely independent. The map sending a finite subset of $\Omega$ to the convex hull of its evaluations is an order isomorphism onto the finite-dimensional faces, including the empty face. Every nonempty such face is an exposed simplex and each of its affine effects extends to a continuous affine effect on $K_r$.
+
+Apply the state-space construction of Section 4 to these closed unital subspaces. The statement follows from the isometric identification with $A(K_r)$ and the finite-face classification. The Lean theorem is `Winter.Numerical.Five.realization` in [NumericalRealization](../Lean/NumericalRealization.lean). It is existential in the parameter realizing the requested index. No equality $n(X_1)=28/59$ or classification of all possible numerical indices is asserted.
 
