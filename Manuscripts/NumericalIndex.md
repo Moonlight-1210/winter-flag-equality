@@ -124,3 +124,8 @@ If \(M\) is compact metrizable, every measure has total signed mass one and the 
 
 The scalar and simultaneous bounds use the same two segments. In (5) the additional step is to cancel the other isolated outputs of a near norming image. Neither a claim of priority nor a lower bound for arbitrary spaces with finite interpolation alone is intended.
 
+
+## 5. Later checks and improvements
+
+[The scalar graph theorem](../Lean/NumericalAtomless.lean) now proves (3) in Lean for a sign density against a finite weakly regular Borel measure with null singletons. The first lower estimate for multiple constraints in (5) has been [improved to 9/20](../Lean/NumericalImproved.lean). [NumericalThreshold](NumericalThreshold.md) supplies operator witnesses below one half, with a separate paper argument on preservation of finite-dimensional faces.
+

@@ -60,10 +60,21 @@ The [62-module build](../Checks/e74a690/README.md) predates the final steps.
 
 * [WinterTwoLevel](../Lean/WinterTwoLevel.lean) lifts a facet row from an arbitrary face. [WinterEffectExtreme](../Lean/WinterEffectExtreme.lean) proves the convex hull and lifting criteria for extreme effects in the ambient affine function space.
 * [WinterRowPair](../Lean/WinterRowPair.lean), [WinterForbidden](../Lean/WinterForbidden.lean) and [WinterIncidence](../Lean/WinterIncidence.lean) prove a local cost-two certificate and the incidence classification. [WinterFlagLower](../Lean/WinterFlagLower.lean) establishes the flag and interval counts. [WinterPropagation](../Lean/WinterPropagation.lean) includes the factorial propagation inequality under a counting hypothesis and the binomial estimate.
-* [NumericalBall](../Lean/NumericalBall.lean) proves a slab estimate without norm attainment and a graph norm lower bound. [NumericalGraph](../Lean/NumericalGraph.lean) gives equality for the index and the rank-one index under the graph and functional hypotheses. [NumericalAffine](../Lean/NumericalAffine.lean) derives numerical index one from extension on actual finite hulls. [NumericalSimultaneous](../Lean/NumericalSimultaneous.lean) proves the uniform lower bound $(5-\sqrt{17})/2$ under the three hypotheses stated in the numerical-index note. These results do not yet formalize the measure-theoretic verification of those hypotheses in the function-space examples.
+* [NumericalBall](../Lean/NumericalBall.lean) proves a slab estimate without norm attainment and a graph norm lower bound. [NumericalGraph](../Lean/NumericalGraph.lean) gives equality for the index and the rank-one index under the graph and functional hypotheses. [NumericalAffine](../Lean/NumericalAffine.lean) derives numerical index one from extension on actual finite hulls. [NumericalSimultaneous](../Lean/NumericalSimultaneous.lean) proves the uniform lower bound $(5-\sqrt{17})/2$ under the three hypotheses stated in the numerical-index note. The scalar measure-theoretic case is handled in the subsequent modules below.
 
 
 [WinterCaps](../Lean/WinterCaps.lean) proves the volume lost by cutting off two caps and transfers this loss to a facet step. [WinterChainLoss](../Lean/WinterChainLoss.lean) discharges the counting hypothesis. [WinterFlagGap](../Lean/WinterFlagGap.lean) supplies **two_level_flag_gap** and **two_level_rigidity**. The additional hypothesis beyond the finite spanning presentation and exclusion of Hanner faces is two-levelness. The dimension-only bound is absolute.
 
 [WinterCartesian](../Lean/WinterCartesian.lean) gives the binary matching criterion for Cartesian decompositions on two-level configurations. [NumericalBump](../Lean/NumericalBump.lean) gives the base estimate for a graph norm with a local perturbation hypothesis.
+
+
+## Checked snapshots and subsequent extensions
+
+The [96-module build](../Checks/73bf4e0/README.md) covers the classification, incidence criterion and flag gap, with zero warnings and 407 axiom reports. The first attempt at an earlier classification snapshot stopped because a word in an English comment triggered the proof-escape scanner. The comment was rephrased and the entire 96-module archive was checked from scratch with the same scanner.
+
+The following results were checked separately with the same Lean and mathlib versions.
+
+* [WinterIntrinsicBound](../Lean/WinterIntrinsicBound.lean) bounds the extension norm by $\max(1,\lfloor d/2\rfloor)$, with $d$ the actual affine dimension. [WinterEvenExtremal](../Lean/WinterEvenExtremal.lean) and [WinterHalfGap](../Lean/WinterHalfGap.lean) prove the extremal row criterion and the half-unit improvement when that criterion fails.
+* [NumericalAtomless](../Lean/NumericalAtomless.lean) proves the exact scalar formula for a measurable sign times a finite weakly regular Borel measure with null singletons on a compact Hausdorff space. The result applies to the closed graph of the integral on continuous functions, for total variation greater than one.
+* [NumericalImproved](../Lean/NumericalImproved.lean) proves the lower bound $9/20$ for simultaneous constraints. [NumericalThree](../Lean/NumericalThree.lean) and [NumericalFive](../Lean/NumericalFive.lean) produce actual real Banach spaces satisfying the hypotheses with indices at most $10/21$ and $28/59$, respectively. The exact $28/59$ value concerns the witness operator's numerical radius. The corresponding index bounds need no assumption of attainment.
 

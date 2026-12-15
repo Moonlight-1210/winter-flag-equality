@@ -75,7 +75,7 @@ theorem deleted_description (hn : Norming R q) (i : I) (x : X) :
   exact ⟨fun h => ⟨⟨h.1,fun j _ => h.2 j⟩,h.2 i⟩,fun h => ⟨h.1.1,
     fun j => if e : j = i then e.symm ▸ h.2 else h.1.2 j e⟩⟩
 
-private theorem near_coordinate (hn : Norming R q) {T : X →L[ℝ] X}
+theorem near_coordinate (hn : Norming R q) {T : X →L[ℝ] X}
     (hT : ‖T‖ = 1) {r : ℝ} (hr : r < 1) (hbase : ‖R.comp T‖ ≤ r) :
     ∃ i : I, ∃ x : X, ‖x‖ ≤ 1 ∧ r < q i (T x) := by
   obtain ⟨x,hx,hx'⟩ := T.exists_lt_apply_of_lt_opNorm (hr.trans_eq hT.symm)
@@ -89,7 +89,7 @@ private theorem near_coordinate (hn : Norming R q) {T : X →L[ℝ] X}
   · exact ⟨i,x,hx.le,hi⟩
   exact ⟨i,-x,by simpa using hx.le,by rw [map_neg,map_neg]; linarith⟩
 
-private theorem cancelling_vector (hn : Norming R q) (ha : CubeApprox q)
+theorem cancelling_vector (hn : Norming R q) (ha : CubeApprox q)
     {T : X →L[ℝ] X} (hT : ‖T‖ = 1) (hbase : ‖R.comp T‖ ≤ radius T)
     (i : I) {x : X} (hx : ‖x‖ ≤ 1) {ε c : ℝ}
     (hε : 0 < ε) (hc : 0 < c) (hc' : radius T + 2*c = 1) :
@@ -225,5 +225,6 @@ theorem simultaneous_index [Nontrivial X] (hn : Norming R q) (ha : CubeApprox q)
 #print axioms simultaneous_poly
 #print axioms simultaneous_index
 end Winter.Numerical
+
 
 

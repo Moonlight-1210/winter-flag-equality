@@ -1,6 +1,6 @@
 # Winter's flag inequality and affine extension
 
-**15 December 2026.** The [Lean classification theorem](Lean/WinterClassification.lean) now compiles locally, including the necessity direction. The manuscript is an unrefereed research draft. Mathematical priority and correspondence with the intended definitions are under review.
+**15 December 2026.** [Winter's two equality conjectures](Lean/WinterClassification.lean) and the two-level defect bound passed a [clean 96-module Lean build](Checks/73bf4e0/README.md) with zero warnings. The manuscript is an unrefereed research draft. Mathematical priority and correspondence with the intended definitions are under review.
 
 The question is [Martin Winter, Conjecture 3(ii), page 2](https://arxiv.org/pdf/2610.09990). For a real polytope of dimension $d$, does equality in
 $$
@@ -10,6 +10,7 @@ characterize the nonempty faces of Hanner polytopes up to affine equivalence?
 
 ## Reading order
 
+* [Extension bounds](Manuscripts/ExtensionDimension.md) gives the sharp dimension estimate and a second gap near the even-dimensional maximum. [Simultaneous constraints](Manuscripts/NumericalThreshold.md) treats numerical indices below one half and finite interpolation. The latter state-space construction is a paper proof.
 * [Incidence criterion](Manuscripts/Incidence.md) gives a finite test using two global facets and one cover in the face lattice. The test and the exact local cost-two certificate are formalized in [WinterIncidence](Lean/WinterIncidence.lean) and [WinterForbidden](Lean/WinterForbidden.lean). [WinterFlagGap](Lean/WinterFlagGap.lean) proves an absolute defect of at least $n!/3^n$ for all two-level $n$-polytopes outside the equality class. [Quantitative bounds](Manuscripts/Quantitative.md) also develops the extension norm estimates.
 * [Definition audit](Manuscripts/DefAudit.md) compares the original conjecture with the flag, Hanner and affine-equivalence definitions.
 * [Revised proof](Manuscripts/WinterRevision.md) develops the restriction-image formula, a symmetric induction using polar squares, a two-block obstruction and the two orientations.
@@ -28,7 +29,7 @@ The Lean source uses **Lean 4.33.1** and [mathlib at 0df444a](https://github.com
 ./Lean/Verify.ps1 -Packages '/path/to/.lake/packages' -BuildRoot './build-check'
 ```
 
-See the [archived clean check of 62 modules](Checks/e74a690/README.md), including per-file hashes and printed axioms. The source checker compiles local imports in dependency order in a fresh directory, records source hashes and checks for proof escapes. The files include explicit axiom reports. Inspect the hypotheses of each theorem. A successful build checks the statements as written.
+See the [archived clean check of 96 modules](Checks/73bf4e0/README.md), including per-file hashes and printed axioms. The source checker compiles local imports in dependency order in a fresh directory, records source hashes and checks for proof escapes. The files include explicit axiom reports. Inspect the hypotheses of each theorem. A successful build checks the statements as written.
 
 The principal geometric results are [Winter.flag_inequality and Winter.flag_equality_iff](Lean/WinterTheorem.lean). For any finite spanning presentation of a real Euclidean polytope, the bound holds, and equality holds exactly when every affine function on a nonempty exposed face with values in $[0,1]$ extends to an affine function with the same bounds on the whole polytope. The flag count is the cardinality of the type of maximal chains of these faces. Redundant generators are permitted. Moreover [Winter.HannerFace.equality](Lean/WinterHannerFace.lean) proves sufficiency for affine copies of nonempty faces of Hanner polytopes, allowing a different ambient dimension. [Winter.reduction](Lean/WinterReduction.lean) reduces a possible failure of necessity to two facet configurations. [Winter.extension_iff_hannerFace](Lean/WinterClassification.lean) now eliminates both possibilities. [Winter.conjecture_3_ii](Lean/WinterClassification.lean) proves the equivalence for full-dimensional finite hulls, counting maximal chains of all nonempty convex extreme subsets. [WinterAllFaces](Lean/WinterAllFaces.lean) proves that this equals the exposed-face count. The [verification inventory](Manuscripts/Verification.md) gives dependencies and conventions.
 
