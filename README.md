@@ -10,7 +10,7 @@ characterize the nonempty faces of Hanner polytopes up to affine equivalence?
 
 ## Research manuscript
 
-[**Equality in Winter's flag inequality and affine extension on polytopes**](JLMS/WinterEquality.pdf) is a 21-page working draft with a complete geometric argument, a worked example and a table linking the main results to Lean. See the [single-file LaTeX source](JLMS/WinterEquality.tex) and [reading guide](JLMS/README.md). The formal statements in the article are pinned to the clean [257-module check](Checks/cd16445/README.md).
+[**Equality in Winter's flag inequality and affine extension on polytopes**](JLMS/WinterEquality.pdf) is a 21-page working draft with a complete geometric argument, a worked example and a table linking the main results to Lean. See the [single-file LaTeX source](JLMS/WinterEquality.tex) and [reading guide](JLMS/README.md). The formal statements in the article are pinned to the clean [257-module check](Checks/cd16445/README.md). Zenodo preprint archive: [doi:10.5281/zenodo.25237831](https://doi.org/10.5281/zenodo.25237831).
 
 ## Reading order
 
